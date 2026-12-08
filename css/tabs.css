@@ -1,0 +1,353 @@
+/* ==============================================================
+   مونیو — استایل تب‌ها، فرم‌ها و ویجت‌ها (تم بامزه)
+   ============================================================== */
+
+/* --------------------------------------------- سربرگ پنل ---- */
+
+.pane-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.pane-title {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--maroon);
+  margin: 0;
+}
+.pane-sub { color: var(--ink-2); font-size: 12.5px; font-weight: 600; }
+.flex-title { margin: 0 0 4px; border-bottom: none; }
+
+.split-row { display: flex; gap: 16px; align-items: flex-start; }
+.split-row .split-main { flex: 1; min-width: 0; }
+.pie-frame {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--paper-2) 100%);
+}
+.pie-canvas { display: block; max-width: 100%; }
+.market-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--orange);
+  margin-bottom: 12px;
+}
+.form-note { margin: 14px 2px 6px; line-height: 2; color: var(--ink-2); font-size: 12px; }
+.report-desc { color: var(--ink-2); line-height: 2; margin-bottom: 14px; font-weight: 600; }
+.status-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.status-note { color: var(--ink-2); font-size: 11.5px; font-weight: 600; }
+.error-text {
+  color: #8F1026;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin: 8px 0;
+  background: #FFF1F3;
+  border: 2px solid rgba(162, 2, 34, 0.25);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+}
+.control-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+/* ------------------------------------- فیلدهای عددی ---- */
+
+.num-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.num-input {
+  width: 100%;
+  min-width: 130px;
+  text-align: left;
+  direction: ltr;
+}
+.num-wrap.has-suffix .num-input { padding-left: 120px; }
+.num-suffix {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+  pointer-events: none;
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ------------------------------------- تاریخ شمسی ---- */
+
+.jalali-edit { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.jalali-part { display: flex; align-items: center; gap: 4px; }
+.jalali-label { font-size: 11px; font-weight: 700; color: var(--maroon-900); }
+.jalali-sep { color: var(--ink-muted); font-weight: 800; }
+.jalali-ampm { font-size: 11px; font-weight: 700; color: var(--ink-2); }
+.jalali-input {
+  width: 48px;
+  text-align: center;
+  padding: 9px 4px !important;
+  direction: ltr;
+}
+.btn-today { padding: 7px 14px; font-size: 12.5px; }
+
+/* ------------------------------------- کامبوی سهم ---- */
+
+.combo-wrap { position: relative; }
+.combo-input { width: 100%; }
+.combo-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  left: 0;
+  max-height: 200px;
+  overflow-y: auto;
+  background: #fff;
+  border: 2px solid rgba(162, 2, 34, 0.16);
+  border-radius: var(--radius-sm);
+  z-index: 120;
+  box-shadow: var(--shadow-lg);
+  animation: popIn 0.14s ease both;
+}
+.combo-item {
+  padding: 9px 13px;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(162, 2, 34, 0.07);
+}
+.combo-item:last-child { border-bottom: none; }
+.combo-item:hover { background: rgba(238, 176, 93, 0.22); color: var(--maroon); }
+
+/* ------------------------------------- رادیوباتن ---- */
+
+.radio-row { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.radio { display: flex; align-items: center; gap: 7px; cursor: pointer; font-size: 13px; font-weight: 600; }
+.radio input[type="radio"] { accent-color: var(--maroon); width: 16px; height: 16px; }
+
+/* ------------------------------------- جدول‌ها ---- */
+
+.cell-center { text-align: center; }
+.cell-actions { text-align: center; white-space: nowrap; }
+.cell-actions .btn { padding: 6px 13px; font-size: 12px; margin: 2px; }
+.btn-cell { display: inline-flex; gap: 6px; align-items: center; }
+.table-empty { text-align: center; }
+.num-cell { direction: ltr; text-align: center; }
+.num, .num-input, .num-cell, .num-suffix { font-variant-numeric: tabular-nums; }
+
+/* ------------------------------------- اسپینر کوچک ---- */
+
+.spinner-dot {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  border-radius: 50%;
+  border: 3px solid rgba(162, 2, 34, 0.16);
+  border-top-color: var(--orange);
+}
+.spinner-dot.spinning { animation: spin 0.8s linear infinite; }
+
+/* ------------------------------------- شبکهٔ کارت‌ها ---- */
+
+.cards-columns { display: flex; flex-direction: column; gap: 16px; }
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+/* ------------------------------------- نمودارها ---- */
+
+.chart-stage { display: flex; justify-content: center; align-items: center; padding: 10px; margin-top: 12px; }
+.chart-canvas { width: 100%; max-width: 1000px; height: auto; border-radius: var(--radius-sm); }
+.chart-stock-label { display: inline-flex; align-items: center; gap: 8px; }
+
+/* ------------------------------------- هوش مصنوعی ---- */
+
+.ai-frame { margin-top: 10px; }
+.ai-chat {
+  height: 340px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 6px;
+}
+.ai-row { display: flex; align-items: flex-end; gap: 8px; animation: chatPop 0.22s ease both; }
+.ai-row.user { justify-content: flex-start; }
+.ai-row.assistant { justify-content: flex-end; }
+/* آواتار بیرونی‌ترین سمت هر حباب (مونیو: کاربر راست، دستیار چپ) */
+.ai-row.assistant .ai-ava { order: 2; }
+.ai-ava {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  line-height: 1;
+  background: rgba(238, 176, 93, 0.3);
+  border: 2px solid rgba(210, 103, 7, 0.35);
+  user-select: none;
+}
+.ai-row.assistant .ai-ava {
+  background: rgba(3, 159, 184, 0.16);
+  border-color: rgba(3, 159, 184, 0.4);
+}
+.ai-bubble {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  max-width: 84%;
+}
+/* حباب حالا داخل «پیچ» است؛ محدودیت عرض از پیچ می‌آید */
+.ai-bubble .ai-msg-user,
+.ai-bubble .ai-msg-ai,
+.ai-bubble .ai-msg-error { max-width: 100%; }
+.ai-row.user .ai-bubble { align-items: flex-start; }
+.ai-row.assistant .ai-bubble { align-items: flex-end; }
+.ai-time {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  padding: 0 8px;
+  line-height: 1.4;
+}
+.ai-msg-user, .ai-msg-error { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ai-msg-ai { overflow-wrap: anywhere; }
+.ai-typing-bubble { display: inline-flex; align-items: center; padding: 12px 16px; }
+/* چیپ‌های پیشنهادی زیر خوش‌آمد */
+.ai-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-inline-end: 44px; }
+.ai-chip {
+  border: 2px dashed rgba(3, 159, 184, 0.5);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.ai-chip:hover { background: rgba(3, 159, 184, 0.1); transform: translateY(-2px); }
+.ai-chip:active { transform: scale(0.95); }
+.ai-input-row { display: flex; gap: 10px; margin-top: 12px; align-items: stretch; }
+.ai-input-row textarea { flex: 1; height: 64px; resize: none; }
+.ai-input-row .btn { height: 64px; min-width: 116px; }
+
+/* ------------------------------------- قلک: پیشرفت ---- */
+
+.goal-progress { min-width: 160px; }
+
+/* ------------------------------------- دیالوگ بکاپ ---- */
+
+.dlg-backup {
+  width: min(660px, calc(100vw - 40px));
+  background: #fff;
+  border: 3px solid #fff;
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-xl);
+}
+.dlg-backup::before {
+  content: "";
+  display: block;
+  height: 8px;
+  margin: -20px -20px 16px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--grad-teal);
+}
+.dlg-backup-head { font-size: 12.5px; color: var(--ink-2); font-weight: 600; line-height: 2; margin-bottom: 14px; }
+.backup-table { max-height: 300px; background: #fff; }
+.backup-row { cursor: pointer; }
+.backup-row.selected {
+  background-color: rgba(3, 159, 184, 0.14) !important;
+  outline: 2px solid var(--teal);
+}
+.div-preview { color: var(--maroon-900); font-weight: 800; line-height: 2; }
+
+/* ------------------------------------- تکمیلی ---- */
+
+.stat-label {
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.combo-select { width: 100%; cursor: pointer; }
+.num-edit, .readonly-money { position: relative; width: 100%; }
+.readonly-money input { width: 100%; }
+.brand-titles { display: flex; flex-direction: column; gap: 1px; }
+
+.chart-empty {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 18px;
+  min-height: 220px;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 2;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(238, 176, 93, 0.12), transparent 68%),
+    #FFFDF9;
+  border: 2.5px dashed rgba(238, 176, 93, 0.55);
+  border-radius: 22px;
+}
+/* چهرهٔ بامزه برای حالت خالی نمودارها */
+.chart-empty::before {
+  content: "📊";
+  font-size: 38px;
+  line-height: 1;
+  filter: drop-shadow(0 10px 14px rgba(101, 8, 26, 0.18));
+  animation: floatY 3.8s ease-in-out infinite;
+}
+
+.btn-sm { padding: 6px 13px; font-size: 12px; border-radius: var(--radius-full); }
+.data-table td .btn { padding: 5px 12px; font-size: 12px; margin: 1px; }
+.status-text { font-size: 12px; }
+
+.goal-progress-bar {
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: rgba(162, 2, 34, 0.1);
+  overflow: hidden;
+  margin-top: 6px;
+}
+.goal-progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--grad-rainbow);
+  transition: width 0.4s cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+
+@media (max-width: 900px) {
+  .split-row { flex-direction: column; }
+  .pie-frame { align-self: center; }
+  .tab-btn { padding: 8px 13px; font-size: 12.5px; }
+  .tab-panes { margin: 8px; }
+  .tab-pane { padding: 14px; }
+  .mode-headline { font-size: 28px; }
+  .mode-card { min-height: 220px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-row { animation: none; }
+  .ai-chip:hover { transform: none; }
+}

@@ -1,0 +1,626 @@
+/* ==============================================================
+   مونیو — لایهٔ بامزه (Playful layer)
+   ---------------------------------------------------------------
+   روی css/monio.css سوار می‌شود و ظاهر «آموزش مالی» را برای بچه‌ها
+   شادتر می‌کند: فونت نمایشی گرد، دکمه‌های قرصی، آیکون‌های رنگی منو،
+   انیمیشن‌های کوچک و گوشه‌های نرم‌تر. هیچ انتخابی از بخش سرمایه نمی‌گیرد.
+   ============================================================== */
+
+#monioRoot {
+  --font-display: "Baloo Bhaijaan 2", "Vazirmatn", "Tahoma", sans-serif;
+  --radius-sm: 12px;
+  --radius: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 36px;
+  --shadow-sm: 0 2px 8px rgba(101, 8, 26, 0.07);
+  --shadow: 0 12px 26px -14px rgba(101, 8, 26, 0.22);
+  --shadow-lg: 0 26px 50px -22px rgba(101, 8, 26, 0.28);
+  --shadow-xl: 0 40px 90px -30px rgba(101, 8, 26, 0.4);
+  --ring-soft: 0 0 0 4px rgba(238, 176, 93, 0.35);
+}
+
+@keyframes monioWiggle {
+  0%, 100% { transform: translateY(-2px) rotate(0); }
+  30% { transform: translateY(-3px) rotate(-1.8deg); }
+  65% { transform: translateY(-3px) rotate(1.8deg); }
+}
+@keyframes monioStripes { to { background-position: 36px 0; } }
+@keyframes monioBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-12px) scale(1.06); }
+}
+@keyframes monioRainbow { to { background-position: 300% 0; } }
+@keyframes monioSparkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50% { opacity: 0.9; transform: scale(1.1); }
+}
+
+/* ---------------------------------------------------- فونت نمایشی ---- */
+
+#monioRoot h1,
+#monioRoot h2,
+#monioRoot h3,
+#monioRoot h4,
+#monioRoot .brand-name,
+#monioRoot .topbar-title,
+#monioRoot .card-title,
+#monioRoot .hero-title,
+#monioRoot .hero-sub,
+#monioRoot .landing-title,
+#monioRoot .landing-sub,
+#monioRoot .stat-value,
+#monioRoot .modal-title,
+#monioRoot .chapter-title,
+#monioRoot .empty-title,
+#monioRoot .game2d-overlay-card h3,
+#monioRoot .badge,
+#monioRoot .btn,
+#monioRoot .nav-item,
+#monioRoot .quiz-option,
+#monioRoot .decision-btn,
+#monioRoot .pill,
+#monioRoot .toast {
+  font-family: var(--font-display);
+  letter-spacing: 0.1px;
+}
+
+/* --------------------------------------------- آیکون‌های رنگی منو ---- */
+
+#monioRoot .nav-icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  border-radius: 11px;
+  background: var(--bg-alt);
+  box-shadow: inset 0 0 0 1px rgba(162, 2, 34, 0.06);
+  transition: transform var(--transition), background var(--transition);
+}
+#monioRoot .nav-item[data-nav="dashboard"] .nav-icon { background: rgba(162, 2, 34, 0.14); }
+#monioRoot .nav-item[data-nav="learn"] .nav-icon { background: rgba(3, 159, 184, 0.16); }
+#monioRoot .nav-item[data-nav="finance"] .nav-icon { background: rgba(43, 106, 15, 0.16); }
+#monioRoot .nav-item[data-nav="goals"] .nav-icon { background: rgba(238, 176, 93, 0.22); }
+#monioRoot .nav-item[data-nav="games"] .nav-icon { background: rgba(64, 26, 135, 0.14); }
+#monioRoot .nav-item[data-nav="analysis"] .nav-icon { background: rgba(2, 75, 177, 0.14); }
+#monioRoot .nav-item[data-nav="achievements"] .nav-icon { background: rgba(210, 103, 7, 0.16); }
+#monioRoot .nav-item[data-nav="certificates"] .nav-icon { background: rgba(214, 147, 118, 0.24); }
+#monioRoot .nav-item[data-nav="parent"] .nav-icon { background: rgba(3, 159, 184, 0.12); }
+#monioRoot .nav-item[data-nav="profile"] .nav-icon { background: rgba(123, 84, 201, 0.16); }
+#monioRoot .nav-item:hover .nav-icon { transform: scale(1.14) rotate(-6deg); }
+#monioRoot .nav-item.active .nav-icon {
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: none;
+  transform: scale(1.06);
+}
+
+/* ------------------------------------------------- دکمه‌های قرصی ---- */
+
+#monioRoot .btn { border-radius: var(--radius-full); padding: 12px 24px; }
+#monioRoot .btn-sm { border-radius: var(--radius-full); padding: 8px 16px; }
+#monioRoot .btn-lg { border-radius: var(--radius-full); padding: 15px 34px; }
+#monioRoot .btn:hover:not(:disabled) { animation: monioWiggle 0.5s ease-in-out; }
+#monioRoot .icon-btn { border-radius: 15px; }
+#monioRoot .icon-btn:hover { animation: monioWiggle 0.5s ease-in-out; }
+
+/* --------------------------------------------------- کارت‌های شاد ---- */
+
+#monioRoot .stat-card::after,
+#monioRoot .goal-card::before,
+#monioRoot .feature::before,
+#monioRoot .chapter-block::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--grad-primary);
+  opacity: 0.85;
+  pointer-events: none;
+}
+#monioRoot .grid > .stat-card:nth-child(4n+1)::after,
+#monioRoot .grid > .feature:nth-child(4n+1)::before { background: var(--grad-info); }
+#monioRoot .grid > .stat-card:nth-child(4n+2)::after,
+#monioRoot .grid > .feature:nth-child(4n+2)::before { background: var(--grad-warm); }
+#monioRoot .grid > .stat-card:nth-child(4n+3)::after,
+#monioRoot .grid > .feature:nth-child(4n+3)::before { background: var(--grad-success); }
+#monioRoot .grid > .stat-card:nth-child(4n+4)::after,
+#monioRoot .grid > .feature:nth-child(4n+4)::before { background: var(--grad-achievement); }
+#monioRoot .goal-card,
+#monioRoot .feature,
+#monioRoot .chapter-block { position: relative; overflow: hidden; }
+
+#monioRoot .card:hover { border-color: rgba(162, 2, 34, 0.18); }
+#monioRoot .card-title-icon {
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(238, 176, 93, 0.35), rgba(162, 2, 34, 0.14));
+  box-shadow: 0 6px 14px -8px rgba(101, 8, 26, 0.5);
+}
+#monioRoot .stat-icon { animation: monioBounce 3.4s ease-in-out infinite; }
+#monioRoot .empty-icon { animation: monioBounce 2.8s ease-in-out infinite; }
+
+/* ------------------------------------------- نوارهای پیشرفت شاد ---- */
+
+#monioRoot .progress-fill {
+  position: relative;
+  overflow: hidden;
+}
+#monioRoot .progress-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.42) 0 8px, transparent 8px 18px);
+  animation: monioStripes 0.9s linear infinite;
+}
+
+/* -------------------------------------------------- چاشنی و تزئین ---- */
+
+#monioRoot .topbar-title::before {
+  background: var(--grad-rainbow);
+  background-size: 300% 100%;
+  animation: monioRainbow 4s linear infinite;
+}
+#monioRoot .stat-icon { filter: drop-shadow(0 8px 12px rgba(101, 8, 26, 0.18)); }
+#monioRoot .card-title-icon { font-size: 17px; }
+#monioRoot .badge {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 2px 6px rgba(101, 8, 26, 0.08);
+}
+#monioRoot .certificate { box-shadow: var(--shadow-lg); }
+#monioRoot .modal { border-radius: var(--radius-lg); }
+#monioRoot .toast { border-radius: var(--radius); }
+#monioRoot .mobile-nav .nav-item.active { color: var(--primary); }
+#monioRoot .mobile-nav .nav-item.active .nav-icon { background: rgba(162, 2, 34, 0.14); }
+
+/* کلیدهای مبحث یادگیری: متن درشت‌تر و دوستانه‌تر */
+#monioRoot .lesson-name { font-family: var(--font-display); font-weight: 700; font-size: 14.5px; }
+#monioRoot .chapter-title { font-size: 16.5px; }
+#monioRoot .pane-title,
+#monioRoot .section-title { font-family: var(--font-display); }
+
+/* اهداف پس‌انداز: آیکون و مبلغ‌ها */
+#monioRoot .goal-icon {
+  font-size: 30px;
+  line-height: 1.2;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: rgba(238, 176, 93, 0.22);
+  animation: monioBounce 3.2s ease-in-out infinite;
+}
+#monioRoot .goal-amounts { display: flex; flex-direction: column; gap: 3px; font-weight: 700; color: var(--text-2); }
+
+/* ------------------------------------------------ آواتارهای تصویری ---- */
+
+#monioRoot .avatar-pic { padding: 0; overflow: hidden; background: var(--bg-alt); }
+#monioRoot .avatar-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+#monioRoot .avatar-sm { width: 26px; height: 26px; }
+#monioRoot .avatar-sm:hover { transform: none; }
+
+#monioRoot .avatar-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+  gap: 10px;
+  max-height: 250px;
+  overflow-y: auto;
+  padding: 6px;
+  background: var(--bg-alt);
+  border-radius: var(--radius);
+}
+#monioRoot .avatar-opt {
+  padding: 0;
+  line-height: 0;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+#monioRoot .avatar-opt img { width: 100%; aspect-ratio: 1 / 1; border-radius: 50%; display: block; object-fit: cover; }
+#monioRoot .avatar-opt:hover { transform: scale(1.08); }
+#monioRoot .avatar-opt.selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(162, 2, 34, 0.16);
+}
+
+/* انتخابگر تاریخ شمسی داخل پنجره‌های مونیو */
+#monioRoot .jalali-edit { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+#monioRoot .jalali-input {
+  width: 62px;
+  padding: 10px 8px;
+  text-align: center;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 12px);
+}
+#monioRoot .jalali-input:focus { border-color: var(--primary); }
+#monioRoot .jalali-edit > span { color: var(--text-muted); font-weight: 700; }
+
+/* -------------------------------------- گفت‌وگو با مربی مونیو ---- */
+/* کارت چت: سربخش رنگی، حباب‌های نرم و کادر نوشتنِ چسبیده به پایین */
+
+#monioRoot .coach-card {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1.5px solid rgba(3, 159, 184, 0.18);
+  box-shadow: 0 18px 40px -24px rgba(101, 8, 26, 0.35);
+}
+#monioRoot .coach-card.is-busy .coach-ava { animation: monioWiggle 1.2s ease-in-out infinite; }
+
+#monioRoot .coach-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 14px;
+  background:
+    radial-gradient(circle at 92% 0%, rgba(238, 176, 93, 0.35) 0, transparent 55%),
+    radial-gradient(circle at 0% 100%, rgba(56, 198, 221, 0.22) 0, transparent 60%),
+    linear-gradient(135deg, #FFFDF9, #F6FBF6);
+  border-bottom: 1.5px solid var(--border);
+}
+#monioRoot .coach-who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+#monioRoot .coach-ava {
+  width: 42px; height: 42px; flex: none;
+  display: grid; place-items: center;
+  font-size: 21px; line-height: 1;
+  border-radius: 15px;
+  background: #fff;
+  border: 1.5px solid rgba(123, 183, 109, 0.55);
+  box-shadow: 0 6px 14px -8px rgba(43, 106, 15, 0.6);
+}
+#monioRoot .coach-id { min-width: 0; }
+#monioRoot .coach-name {
+  font-family: var(--font-display);
+  font-weight: 800; font-size: 14.5px; line-height: 1.7;
+  color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#monioRoot .coach-state {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 10.5px; font-weight: 700; color: var(--text-muted);
+}
+#monioRoot .coach-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--border-strong); flex: none;
+}
+#monioRoot .coach-dot.is-live {
+  background: #35b23f;
+  animation: coachPulse 2.2s ease-out infinite;
+}
+@keyframes coachPulse {
+  0% { box-shadow: 0 0 0 0 rgba(53, 178, 63, 0.5); }
+  70% { box-shadow: 0 0 0 6px rgba(53, 178, 63, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(53, 178, 63, 0); }
+}
+
+#monioRoot .coach-reset {
+  display: inline-flex; align-items: center; gap: 5px;
+  flex: none;
+  padding: 8px 11px;
+  font-family: inherit;
+  font-size: 11px; font-weight: 800;
+  color: var(--text-2);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+#monioRoot .coach-reset:hover { color: var(--info); border-color: rgba(3, 159, 184, 0.5); }
+#monioRoot .coach-reset:active { transform: scale(0.95); }
+#monioRoot .coach-reset-ico { font-size: 13px; line-height: 1; }
+
+#monioRoot .coach-note {
+  margin: 0;
+  padding: 10px 16px 0;
+  font-size: 11px; line-height: 1.9;
+  color: var(--text-muted);
+}
+
+#monioRoot .coach-body { display: flex; flex-direction: column; padding: 12px 14px 14px; }
+#monioRoot .coach-chat-wrap { position: relative; }
+/* سایهٔ محو بالای پیام‌ها: نشانهٔ اینکه پیام‌های قبلی بالاتر هستند */
+#monioRoot .coach-chat-wrap::before {
+  content: '';
+  position: absolute;
+  top: 1.5px; left: 1.5px; right: 1.5px;
+  height: 26px;
+  border-radius: 19px 19px 0 0;
+  background: linear-gradient(180deg, #FFFCF8 20%, rgba(255, 252, 248, 0));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 1;
+}
+#monioRoot .coach-chat-wrap.is-scrolled::before { opacity: 1; }
+
+/* ---------- ناحیهٔ پیام‌ها ---------- */
+
+#monioRoot .ai-chat {
+  height: clamp(230px, 44vh, 400px);
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 14px 12px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: linear-gradient(180deg, #FFFDFB 0%, rgba(239, 230, 218, 0.55) 100%);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  box-shadow: inset 0 2px 8px rgba(31, 27, 24, 0.05);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(162, 2, 34, 0.25) transparent;
+}
+#monioRoot .ai-chat::-webkit-scrollbar { width: 6px; }
+#monioRoot .ai-chat::-webkit-scrollbar-thumb {
+  background: rgba(162, 2, 34, 0.22);
+  border-radius: 999px;
+}
+
+#monioRoot .ai-row { display: flex; align-items: flex-start; gap: 8px; }
+#monioRoot .ai-row.user { justify-content: flex-end; }
+#monioRoot .ai-row.assistant { justify-content: flex-start; }
+#monioRoot .ai-row.user .ai-ava { order: 2; }
+#monioRoot .ai-row.assistant .ai-ava { order: 0; }
+
+#monioRoot .ai-ava {
+  width: 30px; height: 30px; flex: none;
+  display: grid; place-items: center;
+  margin-top: 2px;
+  font-size: 15px; line-height: 1;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(238, 176, 93, 0.35), rgba(210, 103, 7, 0.18));
+  border: 1.5px solid rgba(210, 103, 7, 0.35);
+  box-shadow: 0 4px 10px -8px rgba(101, 8, 26, 0.9);
+  user-select: none;
+}
+#monioRoot .ai-row.assistant .ai-ava {
+  background: linear-gradient(135deg, rgba(123, 183, 109, 0.35), rgba(3, 159, 184, 0.2));
+  border-color: rgba(3, 159, 184, 0.4);
+}
+
+#monioRoot .ai-bubble {
+  display: flex; flex-direction: column; gap: 4px;
+  min-width: 0; max-width: 80%;
+}
+#monioRoot .ai-row.user .ai-bubble { align-items: flex-end; }
+#monioRoot .ai-row.assistant .ai-bubble { align-items: flex-start; }
+
+#monioRoot .ai-msg-user,
+#monioRoot .ai-msg-ai,
+#monioRoot .ai-msg-error {
+  max-width: 100%;
+  padding: 11px 14px;
+  font-size: 13px; line-height: 1.95;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#monioRoot .ai-msg-user {
+  font-weight: 600;
+  color: #4A2502;
+  background: linear-gradient(135deg, #FBE3BE, #F6C98B);
+  border: 1.5px solid rgba(210, 103, 7, 0.45);
+  border-radius: 18px 18px 18px 5px;
+}
+#monioRoot .ai-msg-ai {
+  color: var(--text);
+  background: #fff;
+  border: 1.5px solid rgba(3, 159, 184, 0.3);
+  border-radius: 18px 18px 5px 18px;
+  box-shadow: 0 6px 16px -14px rgba(31, 27, 24, 0.8);
+}
+#monioRoot .ai-msg-error {
+  color: var(--primary);
+  background: #FFF1F3;
+  border: 1.5px solid rgba(162, 2, 34, 0.35);
+  border-radius: 16px;
+}
+#monioRoot .ai-time {
+  font-size: 9.5px; font-weight: 600;
+  color: var(--text-muted);
+  padding: 0 6px;
+}
+
+/* دکمهٔ کپی پاسخ — فقط وقتی روی پیام باشی دیده می‌شود */
+#monioRoot .ai-tools { display: flex; gap: 6px; opacity: 0; transition: opacity 0.18s ease; }
+#monioRoot .ai-row:hover .ai-tools,
+#monioRoot .ai-tools:focus-within { opacity: 1; }
+/* روی صفحهٔ لمسی «hover» نداریم؛ دکمهٔ کپی همیشه دیده شود */
+@media (hover: none) {
+  #monioRoot .ai-tools { opacity: 1; }
+}
+#monioRoot .ai-copy {
+  padding: 4px 9px;
+  font-family: inherit;
+  font-size: 10px; font-weight: 700;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+#monioRoot .ai-copy:hover {
+  color: var(--info);
+  border-color: rgba(3, 159, 184, 0.45);
+  background: #fff;
+}
+
+#monioRoot .ai-typing-bubble { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; }
+#monioRoot .ai-typing-label { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+#monioRoot .ai-typing { display: inline-flex; gap: 4px; }
+#monioRoot .ai-typing i {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--info);
+  animation: typingBounce 1s infinite ease-in-out;
+}
+#monioRoot .ai-typing i:nth-child(2) { animation-delay: 0.15s; }
+#monioRoot .ai-typing i:nth-child(3) { animation-delay: 0.3s; }
+
+/* ---------- پیشنهادهای شروع گفت‌وگو ---------- */
+
+#monioRoot .ai-chips-row { align-items: stretch; }
+#monioRoot .ai-chips {
+  display: flex; flex-direction: column; gap: 8px;
+  width: 100%;
+  margin: 2px 0 0;
+  margin-inline-start: 38px;
+}
+#monioRoot .ai-chips-label {
+  font-size: 10.5px; font-weight: 800;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+#monioRoot .ai-chip {
+  width: 100%;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 12px;
+  text-align: start;
+  font-family: inherit;
+  font-size: 12.5px; font-weight: 700; line-height: 1.8;
+  color: var(--text);
+  background: #fff;
+  border: 1.5px solid rgba(3, 159, 184, 0.32);
+  border-radius: 14px;
+  box-shadow: 0 4px 12px -10px rgba(31, 27, 24, 0.8);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+#monioRoot .ai-chip::after { content: '←'; font-size: 12px; color: var(--info); opacity: 0.75; }
+#monioRoot .ai-chip:hover {
+  border-color: rgba(3, 159, 184, 0.65);
+  background: rgba(56, 198, 221, 0.08);
+  transform: translateY(-1px);
+}
+#monioRoot .ai-chip:active { transform: scale(0.985); }
+
+/* دکمهٔ «برو به آخرین پیام» */
+#monioRoot .coach-jump {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  font-family: inherit;
+  font-size: 15px; font-weight: 800;
+  color: var(--text-2);
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+  box-shadow: 0 10px 20px -10px rgba(31, 27, 24, 0.7);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  cursor: pointer;
+}
+#monioRoot .coach-jump.is-on { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+
+/* ---------- کادر نوشتن ---------- */
+
+#monioRoot .coach-composer {
+  margin-top: 10px;
+  padding: 8px 10px;
+  /* کادر نوشتن هرگز فشرده نمی‌شود؛ وگرنه در ارتفاع کم، بردر وسط کادر
+   * بسته می‌شد و دکمهٔ ارسال بیرون از آن می‌افتاد. */
+  flex: 0 0 auto;
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 6px 18px -16px rgba(31, 27, 24, 0.9);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+#monioRoot .coach-composer:focus-within {
+  border-color: rgba(3, 159, 184, 0.42);
+  box-shadow: 0 0 0 3px rgba(56, 198, 221, 0.1);
+}
+#monioRoot .coach-input {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  max-height: 132px;
+  padding: 8px 8px 4px;
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  resize: none;
+  outline: none;
+  overflow-y: auto;
+}
+#monioRoot .coach-input::placeholder { color: var(--text-muted); }
+
+#monioRoot .coach-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 0 4px;
+  /* دکمهٔ ارسال کمی پایین‌تر از کادر متن و با فاصله از بردر می‌نشیند */
+  margin-top: 6px;
+}
+#monioRoot .coach-foot .status-row { display: flex; align-items: center; gap: 6px; margin: 0; }
+#monioRoot .coach-foot .spinner-dot {
+  width: 13px; height: 13px;
+  border-width: 2px;
+  border-color: rgba(162, 2, 34, 0.14);
+  border-top-color: var(--info);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+#monioRoot .coach-foot .spinner-dot.spinning { opacity: 1; }
+#monioRoot .coach-foot .status-note {
+  font-size: 10.5px; font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+#monioRoot .coach-send {
+  display: inline-flex; align-items: center; gap: 6px;
+  flex: none;
+  padding: 9px 14px;
+  font-family: inherit;
+  font-size: 12.5px; font-weight: 800;
+  color: #fff;
+  background: var(--grad-warm);
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 8px 16px -10px rgba(210, 103, 7, 0.9);
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+}
+#monioRoot .coach-send:hover:not(:disabled) { transform: translateY(-1px); }
+#monioRoot .coach-send:active:not(:disabled) { transform: scale(0.96); }
+#monioRoot .coach-send:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+#monioRoot .coach-send-ico { font-size: 11px; line-height: 1; transform: scaleX(-1); }
+
+#monioRoot .coach-hint {
+  margin-top: 7px;
+  text-align: center;
+  font-size: 10px; font-weight: 600;
+  color: var(--text-muted);
+}
+
+@media (max-width: 380px) {
+  #monioRoot .coach-name { font-size: 13.5px; }
+  #monioRoot .coach-reset { padding: 8px 9px; }
+  #monioRoot .coach-reset-txt { display: none; }
+  #monioRoot .coach-ava { width: 38px; height: 38px; font-size: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #monioRoot .btn:hover:not(:disabled),
+  #monioRoot .icon-btn:hover,
+  #monioRoot .stat-icon,
+  #monioRoot .empty-icon,
+  #monioRoot .topbar-title::before,
+  #monioRoot .progress-fill::after,
+  #monioRoot .coach-dot.is-live,
+  #monioRoot .coach-card.is-busy .coach-ava,
+  #monioRoot .ai-typing i { animation: none !important; }
+}

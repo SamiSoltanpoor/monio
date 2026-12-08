@@ -1,0 +1,296 @@
+/* ==========================================================================
+   mobile.css — بهینه‌سازی کل برنامه برای گوشی (بعد از همهٔ استایل‌ها بارگذاری می‌شود)
+   ========================================================================== */
+
+/* ---- پایه برای همهٔ دستگاه‌های لمسی ---- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+button, a, [role="button"], select, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+/* دکمهٔ جمع‌شوندهٔ پیام/پشتیبانی: در دسکتاپ مخفی است */
+.comm-dock-toggle { display: none; }
+
+@media (max-width: 640px) {
+
+  /* ---------- فرم‌ها: خوانا، با کادر مشخص، و بدون زوم خودکار iOS ---------- */
+  #app input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]),
+  #app select, #app textarea,
+  #financeApp input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]),
+  #financeApp select, #financeApp textarea,
+  #monioRoot input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]),
+  #monioRoot select, #monioRoot textarea,
+  .comm-sheet input, .comm-sheet textarea {
+    font-size: 16px !important;
+    min-height: 46px;
+    background-color: #fff !important;
+    border: 1.5px solid rgba(101, 8, 26, .22) !important;
+    border-radius: 13px !important;
+    box-shadow: none !important;
+  }
+  #app textarea, #financeApp textarea, #monioRoot textarea { min-height: 88px; }
+  #app input:focus, #app select:focus, #app textarea:focus,
+  #financeApp input:focus, #financeApp select:focus, #financeApp textarea:focus,
+  #monioRoot input:focus, #monioRoot select:focus, #monioRoot textarea:focus {
+    border-color: #D26707 !important; box-shadow: 0 0 0 3px rgba(210, 103, 7, .18) !important; outline: none;
+  }
+  #app label, #financeApp label { font-size: 13px; }
+
+  /* ---------- اندازهٔ دکمه‌های لمسی (حداقل ~۴۰ پیکسل) ---------- */
+  .fp-ico-btn, .fp-modal-close, .comm-close, .adm-icon-btn { min-width: 40px; min-height: 40px; }
+  .fp-btn.small, .fp-btn.sm, .fp-range-toggle, .fp-chip, .tab-btn { min-height: 40px; }
+  .fp-btn.danger.small { min-width: 40px; }
+  #app .btn, #app .btn-sm { min-height: 42px; }
+
+  /* ---------- پوسته‌ها: فضای خالی پایین تا دکمهٔ شناور روی محتوا نیفتد ---------- */
+  #app, #financeApp { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+
+  /* ---------- بخش خرج و درآمد ---------- */
+  .fp-top { padding: 14px !important; gap: 10px !important; }
+  .fp-top .fp-h1 { font-size: 20px; }
+  .fp-top .fp-eyebrow { font-size: 11px; }
+  .fp-topbtns { gap: 7px !important; }
+  .fp-topbtns .fp-btn { min-height: 42px; padding-block: 8px; font-size: 12.5px; }
+  .fp-grid.kpi { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  .fp-grid.kpi .fp-kpi { padding: 12px 12px 10px; min-height: 0; }
+  .fp-kpi-label { font-size: 11.5px; }
+  .fp-kpi-value { font-size: 17px !important; line-height: 1.5; word-break: break-word; }
+  .fp-kpi-sub { font-size: 10.5px; line-height: 1.7; }
+  .fp-kpi::before, .fp-kpi::after { transform: scale(.7); }
+  .fp-grid.two, .fp-grid.three, .fp-grid.auto { grid-template-columns: 1fr !important; }
+  .fp-card { padding: 14px 12px; border-radius: 18px; }
+  .fp-card-head { gap: 8px; flex-wrap: wrap; }
+
+  /* نوار فیلتر تراکنش‌ها: دو ستونه به‌جای فیلدهای بریده‌شده */
+  .fp-toolbar { gap: 8px; }
+  .fp-toolbar .fp-input, .fp-toolbar .fp-select { flex: 1 1 calc(50% - 8px); min-width: 0 !important; width: auto; }
+  .fp-toolbar .grow { flex: 1 1 100%; }
+  .fp-toolbar .fp-btn { flex: 1 1 auto; }
+
+  /* جدول‌های عریض داخل کارت اسکرول افقی نرم داشته باشند */
+  .fp-table-wrap, .fp-card .table-wrap { -webkit-overflow-scrolling: touch; }
+
+  /* مودال‌ها: تمام‌عرض از پایین، با فضای امن */
+  .fp-overlay { padding: 0 !important; align-items: flex-end !important; }
+  .fp-modal { width: 100% !important; max-width: none !important; max-height: 92dvh; border-radius: 22px 22px 0 0 !important; }
+  .fp-modal-foot { padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+
+  /* ---------- پرتفوی (بورس) ---------- */
+  .stats-grid, .cards-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  .stat-card { padding: 14px 12px !important; min-height: 0; }
+  .stat-card .stat-value, .stat-card .money-value, .stat-card strong { font-size: 17px; }
+  #app .tab-pane, #app .pane { padding-bottom: 12px; }
+
+  /* ---------- آموزش مالی ---------- */
+  #monioRoot .grid.grid-3:has(> .stat-card) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px; }
+  #monioRoot .grid.grid-3:has(> .stat-card) .stat-card { padding: 12px 6px; }
+  #monioRoot .grid.grid-3:has(> .stat-card) .stat-icon { font-size: 20px; }
+  #monioRoot .grid.grid-3:has(> .stat-card) .stat-value { font-size: 18px; }
+  #monioRoot .grid.grid-3:has(> .stat-card) .stat-label { font-size: 10.5px; }
+  #monioRoot .grid.grid-3:not(:has(> .stat-card)) { grid-template-columns: 1fr 1fr !important; }
+  #monioRoot .content { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
+
+  /* ---------- دکمهٔ شناور پیام و پشتیبانی (جمع‌شونده) ---------- */
+  .comm-dock {
+    left: 12px !important; right: auto !important;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+    flex-direction: column-reverse !important; align-items: flex-start !important; gap: 10px !important;
+  }
+  body.monio-mode .comm-dock { bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important; }
+  .comm-dock-toggle {
+    position: relative; display: grid; place-items: center; width: 46px; height: 46px; padding: 0;
+    border: 2px solid #fff; border-radius: 50%; cursor: pointer; font-size: 20px; line-height: 1;
+    background: var(--grad-primary, linear-gradient(135deg, #A20222, #D26707)); color: #fff;
+    box-shadow: 0 10px 22px -8px rgba(101, 8, 26, .55);
+  }
+  .comm-dock-toggle .comm-fab-badge { top: -8px !important; right: -6px !important; }
+  .comm-dock:not(.open) .comm-fab { display: none !important; }
+  .comm-dock.open .comm-fab {
+    display: inline-flex !important; width: auto !important; height: 46px !important; padding: 0 16px 0 14px !important; gap: 8px;
+  }
+  .comm-dock.open .comm-fab .comm-fab-txt { max-width: none !important; opacity: 1 !important; }
+  .comm-dock.open .comm-fab:hover { transform: none; }
+  /* وقتی خود دکمهٔ جمع‌شونده شمارنده دارد، نشانگر داخل دکمه‌ها تکراری نیست */
+
+  /* ---------- پنجره‌های پیام / چت ---------- */
+  .comm-overlay { padding: 0 !important; align-items: flex-end !important; }
+  .comm-sheet { width: 100% !important; max-width: none !important; border-radius: 24px 24px 0 0 !important; }
+  .comm-compose, .comm-foot { padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+
+  /* ---------- صفحهٔ ورود و انتخاب برنامه ---------- */
+  #loginScreen { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .mode-screen { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+
+  /* ---------- متن‌های خیلی ریز ---------- */
+  .brand-sub, .mode-brand-sub, .about-chip, .badge, .pill { font-size: 11px; }
+}
+
+/* گوشی‌های خیلی باریک */
+@media (max-width: 360px) {
+  .fp-kpi-value { font-size: 15px !important; }
+  .fp-topbtns .fp-btn { font-size: 11.5px; padding-inline: 4px; }
+  #monioRoot .mobile-nav .nav-btn span, #monioRoot .mobile-nav button span { font-size: 10px; }
+}
+
+/* گوشی در حالت افقی: مودال‌ها و پنجره‌ها از ارتفاع صفحه بیرون نزنند */
+@media (max-height: 480px) and (orientation: landscape) {
+  .fp-modal, .comm-sheet { max-height: 96dvh !important; }
+  .comm-dock { bottom: 8px !important; }
+}
+
+/* ---- صفحهٔ انتخاب برنامه در گوشی: تصاویر کوچک‌تر تا کارت‌های بیشتری دیده شود ---- */
+@media (max-width: 640px) {
+  .mode-brand-text small { font-size: 10.5px !important; }
+  .mode-card-badge { font-size: 11px !important; }
+  .mode-card-media img { max-height: 128px; width: auto; margin-inline: auto; display: block; object-fit: contain; }
+  .mode-card { padding-block: 16px; }
+  .mode-card .mode-card-title, .mode-card h2 { font-size: 20px; }
+}
+
+/* ==========================================================================
+   بهبودهای دسکتاپ و تبلت (بازبینی کلی UI/UX)
+   ========================================================================== */
+
+/* فیلدهای فرم روی کارت‌های شیشه‌ای تقریباً نامرئی بودند؛ حالا کادر و پس‌زمینهٔ مشخص دارند */
+#app input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]),
+#app select, #app textarea,
+#financeApp input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]),
+#financeApp select, #financeApp textarea,
+#monioRoot input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]),
+#monioRoot select, #monioRoot textarea,
+.comm-sheet input, .comm-sheet textarea {
+  background-color: #fff !important;
+  border: 1.5px solid rgba(101, 8, 26, .22) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 2px rgba(101, 8, 26, .05) !important;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+#app input:hover:not(:focus), #app select:hover:not(:focus), #app textarea:hover:not(:focus),
+#financeApp input:hover:not(:focus), #financeApp select:hover:not(:focus), #financeApp textarea:hover:not(:focus) { border-color: rgba(101, 8, 26, .4) !important; }
+#app input:focus-visible, #app select:focus-visible, #app textarea:focus-visible,
+#financeApp input:focus-visible, #financeApp select:focus-visible, #financeApp textarea:focus-visible,
+#monioRoot input:focus-visible, #monioRoot select:focus-visible, #monioRoot textarea:focus-visible {
+  border-color: #D26707 !important; box-shadow: 0 0 0 3px rgba(210, 103, 7, .18) !important; outline: none;
+}
+/* دکمه‌های آیکونی (ویرایش/حذف/بستن) کمی بزرگ‌تر برای کلیک راحت‌تر */
+.fp-ico-btn { min-width: 36px; min-height: 36px; }
+/* کلیدهای صفحه‌کلید: حلقهٔ فوکوس روشن و واضح روی همهٔ دکمه‌ها */
+button:focus-visible, a:focus-visible, [role="button"]:focus-visible, summary:focus-visible { outline: 3px solid rgba(210, 103, 7, .55); outline-offset: 2px; }
+
+@media (min-width: 641px) {
+  /* ۶ کارت شاخص به‌صورت ۳×۲ چیده شود (قبلاً ۴ + ۲ با یک فضای خالی بزرگ) */
+  .fp-grid.kpi { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)) !important; }
+}
+
+/* ============ اصلاح‌های گوشی: ورود، ویدیو و دنیای بازی ============ */
+
+/* glass.css فاصلهٔ محتوا را با !important به ۸px/۴px/۴۰px می‌بندد؛ در گوشی
+   همین باعث می‌شد ته صفحه زیر نوار پایین برود. اینجا فاصلهٔ درست را برمی‌گردانیم. */
+@media (max-width: 768px) {
+  #monioRoot .content {
+    padding: 12px 10px calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  /* صفحهٔ ورود بیرون از #monioRoot است؛ فونت ۱۶ پیکسل جلوی زوم خودکار iOS را می‌گیرد */
+  .login-screen input:not([type=checkbox]):not([type=radio]),
+  .login-card input:not([type=checkbox]):not([type=radio]),
+  .login-screen select, .login-card select {
+    font-size: 16px !important;
+    min-height: 46px;
+  }
+
+  /* دکمه‌های پخش‌کنندهٔ ویدیوی درس و بستن پنجره، لمس‌پذیرتر */
+  #monioRoot .vp-btn { width: 42px; height: 42px; border-radius: 14px; }
+  #monioRoot .vp-play { width: 64px; height: 64px; }
+  #monioRoot .modal-close { width: 40px; height: 40px; min-width: 40px; min-height: 40px; }
+
+  /* دنیای بازی: کلیدهای کم/زیاد ۳۶ پیکسل، نوار بودجهٔ دوستونه و سطح جمع‌وجور */
+  #monioRoot .mg-qty-btn { width: 36px; height: 36px; border-radius: 11px; font-size: 17px; }
+  #monioRoot .mg-budget-value { min-width: 92px; font-size: 12px; }
+  #monioRoot .mg-budget-name { font-size: 11.5px; }
+  #monioRoot .mg-shop-hud { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #monioRoot .mg-shop-hud .mg-hud-chip:last-child { grid-column: 1 / -1; }
+  #monioRoot .mg-level {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 14px;
+    margin-top: 8px;
+  }
+  #monioRoot .mg-level b { font-size: 18px; }
+  #monioRoot .mg-level .mg-level-xp { margin-inline-start: auto; }
+
+  /* کف خوانایی: هیچ متن اطلاعاتی زیر ۱۱ پیکسل نماند */
+  #monioRoot .stat-label,
+  #monioRoot .grid.grid-3:has(> .stat-card) .stat-label,
+  #monioRoot .mg-chip,
+  #monioRoot .mg-card-best,
+  #monioRoot .mg-level-xp,
+  #monioRoot .mg-level-label,
+  #monioRoot .mg-panel-hint,
+  #monioRoot .mg-need-hint,
+  #monioRoot .mg-mission-info span,
+  #monioRoot .mg-mission-prize,
+  #monioRoot .mg-mission-done,
+  #monioRoot .mg-sound-info span,
+  #monioRoot .mg-metric-label,
+  #monioRoot .mg-choice-note,
+  #monioRoot .mg-cart-info span,
+  #monioRoot .mg-cart-total.is-small,
+  #monioRoot .mg-cart-total.is-small b,
+  #monioRoot .mg-prod-unit,
+  #monioRoot .mg-goal-desc,
+  #monioRoot .mg-goal-badge span,
+  #monioRoot .mg-chart-label,
+  #monioRoot .mg-build-note,
+  #monioRoot .mg-build-count,
+  #monioRoot .mg-build-cost,
+  #monioRoot .mg-tag,
+  #monioRoot .mg-alloc-info span,
+  #monioRoot .mg-city-empty,
+  #monioRoot .mg-city-label,
+  #monioRoot .ai-time,
+  #monioRoot .ai-chips-label,
+  #monioRoot .coach-hint,
+  #monioRoot .coach-foot .status-note,
+  #monioRoot .coach-state span,
+  #monioRoot .ai-copy,
+  #monioRoot .status-note,
+  #monioRoot .hub-coin-cap,
+  #monioRoot .hub-day-lb { font-size: 11.5px; }
+  #monioRoot .mg-badge-title { font-size: 11px; line-height: 1.35; overflow-wrap: anywhere; }
+
+  /* کیف پول/مالی: متن‌های ریز و دکمه‌های کوچک همان کف خوانایی و لمس */
+  #financeApp .fp-kpi-sub,
+  #financeApp .fp-rangesum,
+  #financeApp .fp-neutral { font-size: 11.5px; }
+  #financeApp .fp-btn.small { min-height: 44px; padding-inline: 12px; }
+
+  /* دکمههای کوچک بازیها (دریافت سکه، صدا) به حد لمس ۴۰ پیکسل برسند */
+  #monioRoot .mg-btn.is-small { min-height: 40px; padding: 8px 13px; font-size: 12px; }
+  #monioRoot .streak-chip { min-height: 40px; }
+}
+
+/* روی صفحههای لمسی، حالت hover بعد از لمس گیر نمیکند (کارتها بالا نمی‌مانند) */
+@media (hover: none) {
+  #monioRoot .mg-card:hover,
+  #monioRoot .mg-play:hover,
+  #monioRoot .mg-btn:hover:not(:disabled),
+  #monioRoot .mg-topback:hover,
+  #monioRoot .mg-mute:hover,
+  #monioRoot .mg-prod:hover,
+  #monioRoot .mg-goal:hover,
+  #monioRoot .mg-build:hover,
+  #monioRoot .mg-choice:hover,
+  #monioRoot .mg-step-btn:hover,
+  #monioRoot .card-hover:hover,
+  #monioRoot .nav-item:hover,
+  #monioRoot .lesson-row:hover:not(.locked),
+  #monioRoot .quiz-option:hover,
+  #monioRoot .video-play:hover,
+  #monioRoot .decision-btn:hover,
+  #monioRoot .icon-btn:hover,
+  #monioRoot .streak-chip:hover,
+  #monioRoot .profile-chip:hover { transform: none; }
+}

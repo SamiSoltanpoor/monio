@@ -1,0 +1,1049 @@
+/* -*- coding: utf-8 -*-
+ * design-system.css — مونیو / سیستم طراحی «دفترچهٔ پس‌انداز بازیگوش»
+ * ==================================================================
+ * لایهٔ نهایی و مرجع ظاهر کل سایت. بعد از همهٔ استایل‌ها بارگذاری می‌شود
+ * و بر پایهٔ توکن‌های معنایی (OKLCH) ساخته شده است:
+ *
+ *   Brand tokens  →  Semantic tokens  →  Component tokens
+ *
+ * جهت بصری: کاغذ گرم، جوهر تیره، قاب‌های ضخیم، سایه‌های آفست و
+ * برچسب‌های برچسبی (sticker) — حس دفترچهٔ پس‌انداز و بازی، نه گلس عمومی.
+ * هیچ منطق داده‌ای/مالی تغییر نمی‌کند؛ احترام کامل به کاهش حرکت.
+ */
+
+/* ============================================================ توکن‌ها ==== */
+
+:root {
+  /* --- رنگ‌های معنایی (OKLCH) --- */
+  --ds-canvas:        oklch(95.6% 0.023 79);   /* کاغذ گرم */
+  --ds-canvas-2:      oklch(93.5% 0.030 78);
+  --ds-surface:       oklch(99.4% 0.008 85);   /* برگهٔ سفید گرم */
+  --ds-surface-2:     oklch(97.4% 0.019 78);
+  --ds-surface-3:     oklch(94.8% 0.028 76);
+
+  --ds-ink:           oklch(21% 0.045 25);     /* جوهر تیره */
+  --ds-ink-2:         oklch(42% 0.038 28);
+  --ds-ink-muted:     oklch(52% 0.028 32);
+
+  --ds-primary:       oklch(43% 0.185 22);     /* عنابی اصلی */
+  --ds-primary-strong:oklch(34% 0.150 20);
+  --ds-on-primary:    oklch(99% 0.004 80);
+  --ds-accent:        oklch(76% 0.145 68);     /* کهربایی */
+  --ds-accent-strong: oklch(64% 0.150 55);
+  --ds-accent-ink:    oklch(28% 0.070 55);
+  --ds-teal:          oklch(58% 0.105 205);
+  --ds-green:         oklch(52% 0.135 145);
+  --ds-danger:        oklch(52% 0.200 25);
+  --ds-purple:        oklch(45% 0.170 305);
+
+  --ds-line:          oklch(28% 0.05 25 / 0.16);
+  --ds-line-strong:   oklch(28% 0.05 25 / 0.30);
+  --ds-ring:          oklch(76% 0.145 68 / 0.55);
+  --ds-hard:          oklch(28% 0.05 25 / 0.10);
+  --ds-hard-strong:   oklch(28% 0.05 25 / 0.22);
+
+  /* --- تایپوگرافی --- */
+  --ds-font: "Vazirmatn", "Vazir", "IRANSans", "Tahoma", sans-serif;
+  --ds-font-display: "Baloo Bhaijaan 2", "Vazirmatn", "Tahoma", sans-serif;
+  --ds-text-xs: 0.75rem;     /* 12 */
+  --ds-text-sm: 0.8125rem;   /* 13 */
+  --ds-text-base: 0.9375rem; /* 15 */
+  --ds-text-md: 1.0625rem;   /* 17 */
+  --ds-text-lg: 1.25rem;     /* 20 */
+  --ds-text-xl: 1.5rem;      /* 24 */
+
+  /* --- شعاع --- */
+  --ds-radius-sm: 10px;
+  --ds-radius: 14px;
+  --ds-radius-md: 18px;
+  --ds-radius-lg: 24px;
+  --ds-radius-pill: 999px;
+
+  /* --- فاصله --- */
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 24px;
+  --ds-space-6: 32px;
+  --ds-space-7: 48px;
+
+  /* --- حرکت --- */
+  --ds-ease: cubic-bezier(.22, 1, .36, 1);
+  --ds-spring: cubic-bezier(.2, .9, .28, 1.18);
+  --ds-fast: .14s;
+  --ds-mid: .28s;
+}
+
+/* ============================================================ پایه ==== */
+
+html { font-size: 16px; }
+html, body { direction: rtl; }
+
+body {
+  font-family: var(--ds-font);
+  font-size: var(--ds-text-base);
+  line-height: 1.6;
+  color: var(--ds-ink);
+  background-color: var(--ds-canvas);
+  background-image:
+    radial-gradient(1100px 620px at 92% -12%, oklch(80% 0.13 70 / .18), transparent 60%),
+    radial-gradient(820px 560px at 2% 4%, oklch(58% 0.105 205 / .08), transparent 58%),
+    radial-gradient(oklch(28% 0.05 25 / .055) 1px, transparent 1.2px);
+  background-size: auto, auto, 22px 22px;
+  background-attachment: fixed, fixed, scroll;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, .display, .brand-title, .pane-title, .section-title {
+  font-family: var(--ds-font-display);
+  letter-spacing: -.1px;
+}
+
+::selection { background: oklch(76% 0.145 68 / .55); color: var(--ds-ink); }
+
+:focus-visible {
+  outline: 3px solid var(--ds-accent);
+  outline-offset: 2px;
+  border-radius: var(--ds-radius-sm);
+}
+
+/* نوارهای اسکرول ظریف */
+* { scrollbar-width: thin; scrollbar-color: var(--ds-line-strong) transparent; }
+*::-webkit-scrollbar { width: 9px; height: 9px; }
+*::-webkit-scrollbar-thumb {
+  background: var(--ds-line-strong);
+  border-radius: var(--ds-radius-pill);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* ==================================================== پوستهٔ برنامه ==== */
+
+#app, #financeApp {
+  background: transparent;
+}
+/* جایگزینی هاله‌های شیشه‌ای با بافت کاغذ دفتری */
+#app::before, #financeApp::before {
+  background:
+    radial-gradient(900px 560px at 88% -8%, oklch(76% 0.145 68 / .14), transparent 60%),
+    radial-gradient(720px 460px at 4% 6%, oklch(58% 0.105 205 / .07), transparent 60%);
+}
+
+/* ========================================================= نوار برند ==== */
+
+.brand-bar {
+  background: linear-gradient(180deg, var(--ds-surface), var(--ds-surface-2));
+  border-bottom: 2px solid var(--ds-line-strong);
+  box-shadow: 0 1px 0 var(--ds-surface) inset, 0 10px 26px -24px var(--ds-ink);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 12px 18px;
+}
+.brand-bar::after {
+  height: 3px;
+  background: linear-gradient(90deg, var(--ds-primary) 0 33%, var(--ds-accent) 33% 66%, var(--ds-teal) 66% 100%);
+  animation: none;
+  opacity: 1;
+}
+.brand-bar .brand-logo {
+  border-radius: var(--ds-radius);
+  border: 1.5px solid var(--ds-line-strong);
+  background: var(--ds-surface);
+  box-shadow: 3px 3px 0 var(--ds-hard-strong);
+  transform: rotate(-3deg);
+  transition: transform var(--ds-mid) var(--ds-spring);
+}
+.brand-bar .brand-logo:hover { transform: rotate(0deg) scale(1.04); }
+.brand-bar .brand-title {
+  font-size: var(--ds-text-lg);
+  font-weight: 800;
+  color: var(--ds-ink);
+  background: none;
+  -webkit-text-fill-color: var(--ds-ink);
+  letter-spacing: -.3px;
+}
+.brand-bar .brand-subtitle {
+  color: var(--ds-ink-2);
+  font-weight: 700;
+  font-size: var(--ds-text-xs);
+}
+.brand-bar .btn-secondary {
+  border-radius: var(--ds-radius-pill);
+  border: 1.5px solid var(--ds-line-strong);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  box-shadow: 2px 2px 0 var(--ds-hard-strong);
+  min-height: 40px;
+}
+.brand-bar .btn-secondary:hover:not(:disabled) {
+  background: var(--ds-surface-2);
+  border-color: var(--ds-line-strong);
+  color: var(--ds-primary);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ds-hard-strong);
+}
+
+/* چیپ داده‌های محلی */
+.ux-chip {
+  background: var(--ds-surface-2);
+  border: 1.5px solid var(--ds-line);
+  border-radius: var(--ds-radius-pill);
+  color: var(--ds-ink-2);
+  box-shadow: 2px 2px 0 var(--ds-hard);
+}
+.ux-dot { background: var(--ds-green); }
+
+/* =========================================================== نوار تب ==== */
+
+#app .tab-bar, #financeApp .tab-bar {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius);
+  box-shadow: 4px 4px 0 var(--ds-hard);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 6px;
+  gap: 3px;
+}
+.ux-tab-ink {
+  background: var(--ds-ink);
+  border-radius: var(--ds-radius-sm);
+  box-shadow: 3px 3px 0 var(--ds-accent);
+}
+#app .tab-bar .tab-btn, #financeApp .tab-bar .tab-btn {
+  font-family: var(--ds-font-display);
+  font-weight: 700;
+  font-size: var(--ds-text-sm);
+  color: var(--ds-ink-2);
+  border-radius: var(--ds-radius-sm);
+  min-height: 40px;
+  padding: 8px 15px;
+  transition: color var(--ds-fast) ease, background var(--ds-fast) ease;
+}
+#app .tab-bar .tab-btn:hover:not(.active), #financeApp .tab-bar .tab-btn:hover:not(.active) {
+  background: var(--ds-surface-2);
+  color: var(--ds-primary);
+}
+#app .tab-bar.has-ink .tab-btn.active, #financeApp .tab-bar.has-ink .tab-btn.active {
+  color: var(--ds-surface);
+}
+
+/* ========================================================= قاب محتوا ==== */
+
+.tab-panes {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: 7px 7px 0 var(--ds-hard), 0 1px 0 var(--ds-surface) inset;
+}
+.tab-pane { padding: 26px; }
+.tab-pane.active { animation: dsPaneIn var(--ds-mid) var(--ds-ease) both; }
+@keyframes dsPaneIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* سربرگ پنل */
+.pane-head {
+  border-bottom: 1.5px dashed var(--ds-line-strong);
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+}
+.pane-title {
+  color: var(--ds-ink);
+  background: none;
+  -webkit-text-fill-color: var(--ds-ink);
+  font-size: var(--ds-text-xl);
+  font-weight: 800;
+}
+.pane-sub { color: var(--ds-ink-2); font-weight: 700; font-size: var(--ds-text-sm); }
+
+/* عنوان بخش‌ها */
+.section-title {
+  color: var(--ds-ink);
+  font-size: var(--ds-text-md);
+  font-weight: 800;
+  padding: 2px 14px 9px 0;
+  margin: var(--ds-space-5) 0 var(--ds-space-4);
+  border-bottom: 1.5px solid var(--ds-line-strong);
+}
+.section-title::before {
+  inset-inline-start: 0;
+  top: 6px;
+  bottom: auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--ds-accent);
+  box-shadow: 2px 2px 0 var(--ds-hard-strong);
+  transform: rotate(45deg);
+}
+.section-title.flex-title::before { display: none; }
+
+/* ============================================================ کارت‌ها ==== */
+
+.card-frame {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-md);
+  box-shadow: 4px 4px 0 var(--ds-hard), 0 1px 0 var(--ds-surface) inset;
+  padding: 20px;
+  transition: box-shadow var(--ds-mid) var(--ds-ease), transform var(--ds-mid) var(--ds-ease);
+}
+.card-frame:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ds-hard), 0 1px 0 var(--ds-surface) inset;
+  border-color: var(--ds-line-strong);
+}
+
+/* کارت‌های آماری */
+.stat-card {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-md);
+  box-shadow: 4px 4px 0 var(--ds-hard), 0 1px 0 var(--ds-surface) inset;
+  padding: 18px 18px 16px;
+  transition: transform var(--ds-mid) var(--ds-ease), box-shadow var(--ds-mid) var(--ds-ease);
+}
+.stat-card::before {
+  height: 6px;
+  border-radius: 0;
+  box-shadow: none;
+}
+.stat-card::after { display: none; }
+.stat-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ds-hard-strong), 0 1px 0 var(--ds-surface) inset;
+}
+.stat-title, .stat-label {
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-xs);
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.stat-value {
+  font-family: var(--ds-font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--ds-ink);
+  background: none;
+  -webkit-text-fill-color: var(--ds-ink);
+}
+
+/* ============================================================ دکمه‌ها ==== */
+
+.btn {
+  font-family: var(--ds-font-display);
+  font-size: var(--ds-text-sm);
+  font-weight: 800;
+  border-radius: var(--ds-radius-sm);
+  padding: 10px 20px;
+  min-height: 44px;
+  color: var(--ds-on-primary);
+  background: var(--ds-primary);
+  border: 1.5px solid var(--ds-primary-strong);
+  box-shadow: 3px 3px 0 var(--ds-hard-strong);
+  transition: transform var(--ds-fast) var(--ds-spring), box-shadow var(--ds-fast) var(--ds-ease), filter var(--ds-fast) ease;
+}
+.btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--ds-hard-strong);
+  filter: brightness(1.03);
+}
+.btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ds-hard-strong);
+}
+.btn-secondary {
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  border: 1.5px solid var(--ds-line-strong);
+  box-shadow: 3px 3px 0 var(--ds-hard);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--ds-surface-2);
+  border-color: var(--ds-line-strong);
+  color: var(--ds-primary);
+  box-shadow: 5px 5px 0 var(--ds-hard);
+}
+.btn-danger {
+  background: var(--ds-danger);
+  border-color: var(--ds-danger);
+  color: var(--ds-on-primary);
+}
+.btn-row { gap: var(--ds-space-3); }
+.btn-row .btn { min-height: 44px; }
+
+/* ============================================================ فرم‌ها ==== */
+
+.form-grid { gap: var(--ds-space-4); }
+.form-row { gap: var(--ds-space-2); }
+.form-label {
+  font-family: var(--ds-font-display);
+  font-size: var(--ds-text-sm);
+  font-weight: 800;
+  color: var(--ds-ink);
+}
+.form-hint { color: var(--ds-ink-muted); }
+.form-note {
+  color: var(--ds-ink-2);
+  background: var(--ds-surface-2);
+  border: 1.5px dashed var(--ds-line);
+  border-radius: var(--ds-radius);
+  padding: 10px 14px;
+}
+
+input[type="text"], input[type="number"], input[type="password"],
+input[type="search"], input[type="date"], select, textarea {
+  font-family: var(--ds-font);
+  font-size: var(--ds-text-sm);
+  font-weight: 600;
+  color: var(--ds-ink);
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-sm);
+  padding: 10px 12px;
+  min-height: 44px;
+  box-shadow: none;
+  transition: border-color var(--ds-fast) ease, box-shadow var(--ds-fast) ease, background var(--ds-fast) ease;
+}
+input:hover:not(:disabled):not(:focus),
+select:hover:not(:disabled):not(:focus),
+textarea:hover:not(:disabled):not(:focus) {
+  border-color: var(--ds-ink-muted);
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--ds-accent-strong);
+  background: var(--ds-surface);
+  box-shadow: 0 0 0 3px var(--ds-ring);
+  outline: none;
+}
+.readonly-field, input[readonly].readonly-field {
+  background: var(--ds-surface-3);
+  border-color: var(--ds-line);
+  color: var(--ds-ink);
+}
+
+/* ============================================================ جدول‌ها ==== */
+
+#dashTable, #buyTable, #sellTable, #divTable, #finTable, #pigTable {
+  border: 1.5px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+  box-shadow: 3px 3px 0 var(--ds-hard);
+}
+.data-table { font-size: var(--ds-text-sm); border-collapse: separate; border-spacing: 0; }
+.data-table thead th {
+  background: var(--ds-surface-2);
+  color: var(--ds-ink);
+  font-weight: 800;
+  font-size: var(--ds-text-xs);
+  padding: 11px 12px;
+  border-bottom: 1.5px solid var(--ds-line-strong);
+  white-space: nowrap;
+}
+.data-table tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ds-line);
+  color: var(--ds-ink);
+}
+.data-table tbody tr:nth-child(even) { background: var(--ds-surface-2); }
+.data-table tbody tr:hover { background: oklch(76% 0.145 68 / .12); }
+.data-table tbody tr:last-child td { border-bottom: none; }
+.table-empty, .data-table td.table-empty {
+  padding: 24px 14px;
+  text-align: center;
+  color: var(--ds-ink-2);
+  font-weight: 700;
+}
+
+/* =========================================================== نمودارها ==== */
+
+.pie-frame, .chart-stage {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-md);
+  box-shadow: 4px 4px 0 var(--ds-hard);
+  padding: 18px;
+}
+.pie-canvas, .chart-canvas { border-radius: var(--ds-radius); }
+
+/* ======================================================= پنل مالی (fp) ==== */
+
+.fp-shell {
+  --fp-bg: var(--ds-surface);
+  --fp-soft: var(--ds-surface-2);
+  --fp-line: var(--ds-line);
+  --fp-line2: var(--ds-line-strong);
+  --fp-ink: var(--ds-ink);
+  --fp-muted: var(--ds-ink-2);
+  --fp-primary: var(--ds-primary);
+  --fp-primary-2: var(--ds-primary-strong);
+  --fp-gold: var(--ds-accent-strong);
+  --fp-green: var(--ds-green);
+  --fp-red: var(--ds-danger);
+  --fp-teal: var(--ds-teal);
+  --fp-radius: var(--ds-radius);
+}
+
+.fp-top {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: 5px 5px 0 var(--ds-hard), 0 1px 0 var(--ds-surface) inset;
+  overflow: hidden;
+}
+.fp-top::before {
+  height: 4px;
+  background: linear-gradient(90deg, var(--ds-primary) 0 40%, var(--ds-accent) 40% 72%, var(--ds-teal) 72% 100%);
+  opacity: 1;
+}
+.fp-h1 {
+  color: var(--ds-ink);
+  background: none;
+  -webkit-text-fill-color: var(--ds-ink);
+  font-family: var(--ds-font-display);
+  font-weight: 800;
+}
+.fp-sub { color: var(--ds-ink-2); }
+.fp-eyebrow {
+  background: var(--ds-surface-2);
+  border: 1.5px solid var(--ds-line);
+  color: var(--ds-ink-2);
+  border-radius: var(--ds-radius-pill);
+}
+.fp-eyebrow b {
+  background: var(--ds-accent);
+  color: var(--ds-accent-ink);
+}
+
+.fp-nav {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius);
+  box-shadow: 3px 3px 0 var(--ds-hard);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.fp-navbtn {
+  font-family: var(--ds-font-display);
+  font-weight: 700;
+  border-radius: var(--ds-radius-sm);
+  min-height: 40px;
+  color: var(--ds-ink-2);
+}
+.fp-navbtn:hover { background: var(--ds-surface-2); color: var(--ds-primary); }
+.fp-navbtn.active {
+  background: var(--ds-ink);
+  color: var(--ds-surface);
+  border-color: var(--ds-ink);
+  box-shadow: 2px 2px 0 var(--ds-accent);
+}
+.fp-navbtn.active .fp-nbadge { background: var(--ds-accent); color: var(--ds-accent-ink); }
+
+.fp-rangebar {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius);
+}
+.fp-chip {
+  border: 1.5px solid var(--ds-line);
+  background: var(--ds-surface);
+  color: var(--ds-ink-2);
+  border-radius: var(--ds-radius-pill);
+  font-weight: 800;
+}
+.fp-chip:hover { border-color: var(--ds-accent-strong); color: var(--ds-accent-ink); }
+.fp-chip.active {
+  background: var(--ds-accent);
+  border-color: var(--ds-accent-strong);
+  color: var(--ds-accent-ink);
+  box-shadow: 2px 2px 0 var(--ds-hard);
+}
+
+.fp-card {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-md);
+  box-shadow: 4px 4px 0 var(--ds-hard), 0 1px 0 var(--ds-surface) inset;
+}
+.fp-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ds-hard);
+}
+.fp-card-title { color: var(--ds-ink); font-family: var(--ds-font-display); font-weight: 800; }
+
+.fp-kpi {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius);
+  box-shadow: 3px 3px 0 var(--ds-hard);
+}
+.fp-kpi:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--ds-hard);
+}
+.fp-kpi::after { height: 4px; opacity: 1; }
+.fp-kpi-ico {
+  background: var(--ds-surface-2);
+  border: 1.5px solid var(--ds-line);
+  border-radius: var(--ds-radius-sm);
+}
+.fp-kpi-value { color: var(--ds-ink); font-family: var(--ds-font-display); }
+.fp-kpi-label { color: var(--ds-ink-2); }
+
+.fp-chartbox {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius);
+  box-shadow: 3px 3px 0 var(--ds-hard);
+}
+.fp-table-wrap {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius);
+  box-shadow: 3px 3px 0 var(--ds-hard);
+}
+.fp-table thead th {
+  background: var(--ds-surface-2);
+  color: var(--ds-ink);
+  border-bottom: 1.5px solid var(--ds-line-strong);
+}
+.fp-table tbody tr:nth-child(even) { background: var(--ds-surface-2); }
+.fp-table tbody tr:hover { background: oklch(76% 0.145 68 / .12); }
+.fp-table tbody td { border-bottom: 1px solid var(--ds-line); }
+
+.fp-empty {
+  background: var(--ds-surface-2);
+  border: 1.5px dashed var(--ds-line-strong);
+  border-radius: var(--ds-radius);
+}
+.fp-note {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-line);
+  border-radius: var(--ds-radius);
+  box-shadow: 2px 2px 0 var(--ds-hard);
+}
+.fp-note .fp-note-ico { background: var(--ds-surface-2); border: 1px solid var(--ds-line); border-radius: var(--ds-radius-sm); }
+.fp-progress { background: var(--ds-surface-3); border-radius: var(--ds-radius-pill); }
+.fp-progress > i { background: var(--ds-green); border-radius: var(--ds-radius-pill); }
+
+.fp-btn {
+  font-family: var(--ds-font-display);
+  font-weight: 800;
+  border-radius: var(--ds-radius-sm);
+  border: 1.5px solid var(--ds-line-strong);
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  min-height: 40px;
+  box-shadow: 2px 2px 0 var(--ds-hard);
+  transition: transform var(--ds-fast) var(--ds-spring), box-shadow var(--ds-fast) var(--ds-ease), background var(--ds-fast) ease;
+}
+.fp-btn:hover {
+  border-color: var(--ds-line-strong);
+  color: var(--ds-primary);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ds-hard);
+}
+.fp-btn.primary {
+  background: var(--ds-primary);
+  border-color: var(--ds-primary-strong);
+  color: var(--ds-on-primary);
+  box-shadow: 2px 2px 0 var(--ds-hard-strong);
+}
+.fp-btn.primary:hover { background: var(--ds-primary-strong); color: var(--ds-on-primary); }
+
+.fp-input, .fp-select, .fp-textarea {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-sm);
+  color: var(--ds-ink);
+  min-height: 44px;
+}
+.fp-input:focus, .fp-select:focus, .fp-textarea:focus {
+  border-color: var(--ds-accent-strong);
+  box-shadow: 0 0 0 3px var(--ds-ring);
+  outline: none;
+}
+
+.fp-modal {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: 8px 8px 0 var(--ds-hard-strong);
+}
+.fp-modal-head {
+  background: var(--ds-surface-2);
+  border-bottom: 1.5px solid var(--ds-line);
+}
+.fp-overlay { background: oklch(21% 0.045 25 / .38); backdrop-filter: blur(4px); }
+
+/* ================================================ چت هوش مصنوعی ==== */
+
+.ai-frame {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-md);
+  box-shadow: 4px 4px 0 var(--ds-hard);
+}
+.ai-msg-user {
+  background: var(--ds-surface-2);
+  color: var(--ds-ink);
+  border: 1.5px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius) var(--ds-radius) 4px var(--ds-radius);
+  box-shadow: 2px 2px 0 var(--ds-hard);
+}
+.ai-msg-ai {
+  background: var(--ds-surface);
+  color: var(--ds-ink);
+  border: 1.5px solid var(--ds-line);
+  border-radius: var(--ds-radius) var(--ds-radius) var(--ds-radius) 4px;
+  box-shadow: 2px 2px 0 var(--ds-hard);
+}
+.ai-input-row textarea { min-height: 60px; }
+.ai-input-row .btn { min-height: 60px; }
+
+/* ==================================================== نوار وضعیت/توست ==== */
+
+.status-bar {
+  background: var(--ds-surface);
+  border-top: 1.5px solid var(--ds-line-strong);
+  color: var(--ds-ink-2);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  font-weight: 700;
+}
+.status-bar::before {
+  background: linear-gradient(90deg, var(--ds-primary), var(--ds-accent), var(--ds-teal));
+}
+.toast {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius);
+  box-shadow: 5px 5px 0 var(--ds-hard-strong);
+}
+.toast-title { color: var(--ds-ink); }
+.toast-message { color: var(--ds-ink-2); }
+
+#loadingOverlay { background: oklch(95.6% 0.023 79 / .7); backdrop-filter: blur(6px); }
+.overlay-card {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: 6px 6px 0 var(--ds-hard-strong);
+}
+.overlay-spinner circle { stroke: var(--ds-primary); }
+#overlayMsg { color: var(--ds-ink); }
+
+/* =============================================== ورود و انتخاب حالت ==== */
+
+.login-card {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: 8px 8px 0 var(--ds-hard-strong);
+}
+.login-box {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-sm);
+  box-shadow: none;
+}
+.login-box:focus-within {
+  background: var(--ds-surface);
+  border-color: var(--ds-accent-strong);
+  box-shadow: 0 0 0 3px var(--ds-ring);
+}
+.login-input { background: transparent; border: 0; box-shadow: none; }
+.login-btn {
+  font-family: var(--ds-font-display);
+  background: var(--ds-primary);
+  border: 1.5px solid var(--ds-primary-strong);
+  border-radius: var(--ds-radius-sm);
+  box-shadow: 3px 3px 0 var(--ds-hard-strong);
+  min-height: 48px;
+}
+.login-btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ds-hard-strong); }
+.login-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ds-hard-strong); }
+.login-error {
+  background: oklch(52% 0.2 25 / .08);
+  border: 1.5px solid oklch(52% 0.2 25 / .35);
+  color: var(--ds-danger);
+  border-radius: var(--ds-radius-sm);
+}
+
+.mode-card {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: 5px 5px 0 var(--ds-hard);
+  transition: transform var(--ds-mid) var(--ds-spring), box-shadow var(--ds-mid) var(--ds-ease);
+}
+.mode-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 var(--ds-hard-strong);
+}
+.mode-card-go {
+  border-radius: var(--ds-radius-sm);
+  border: 1.5px solid var(--ds-line-strong);
+  box-shadow: 2px 2px 0 var(--ds-hard);
+}
+.mode-card-badge {
+  border-radius: var(--ds-radius-pill);
+  border: 1.5px solid var(--ds-line);
+  box-shadow: 2px 2px 0 var(--ds-hard);
+}
+
+/* ============================================= بخش آموزش (مونیو) ==== */
+
+#monioRoot {
+  --primary: var(--ds-primary);
+  --primary-light: oklch(52% 0.185 22);
+  --primary-dark: var(--ds-primary-strong);
+  --warm-1: oklch(72% 0.10 45);
+  --warm-2: var(--ds-accent);
+  --warm-3: var(--ds-accent-strong);
+  --success: var(--ds-green);
+  --success-light: oklch(72% 0.12 145);
+  --info: var(--ds-teal);
+  --info-light: oklch(72% 0.09 205);
+  --info-dark: oklch(45% 0.14 255);
+  --achievement: var(--ds-purple);
+  --achievement-light: oklch(58% 0.14 305);
+
+  --bg: var(--ds-canvas);
+  --bg-alt: var(--ds-surface-2);
+  --card: var(--ds-surface);
+  --card-hover: var(--ds-surface-2);
+  --elev: var(--ds-surface);
+  --text: var(--ds-ink);
+  --text-2: var(--ds-ink-2);
+  --text-muted: var(--ds-ink-muted);
+  --border: var(--ds-line);
+  --border-strong: var(--ds-line-strong);
+
+  --grad-primary: linear-gradient(135deg, var(--ds-primary) 0%, var(--ds-primary-strong) 100%);
+  --grad-warm: linear-gradient(135deg, var(--ds-accent) 0%, var(--ds-accent-strong) 100%);
+  --grad-success: linear-gradient(135deg, var(--ds-green) 0%, oklch(40% 0.12 145) 100%);
+  --grad-info: linear-gradient(135deg, var(--ds-teal) 0%, oklch(45% 0.14 255) 100%);
+  --grad-achievement: linear-gradient(135deg, var(--ds-purple) 0%, oklch(35% 0.15 305) 100%);
+  --grad-sunset: linear-gradient(135deg, var(--ds-accent) 0%, var(--ds-primary) 100%);
+  --grad-mesh: radial-gradient(at 18% 8%, oklch(76% 0.145 68 / .14) 0%, transparent 52%),
+               radial-gradient(at 84% 88%, oklch(58% 0.105 205 / .10) 0%, transparent 54%),
+               radial-gradient(at 50% 50%, oklch(43% 0.185 22 / .05) 0%, transparent 56%);
+
+  --radius-sm: var(--ds-radius-sm);
+  --radius: var(--ds-radius);
+  --radius-lg: var(--ds-radius-lg);
+  --radius-xl: var(--ds-radius-lg);
+  --radius-full: var(--ds-radius-pill);
+
+  --shadow-sm: 2px 2px 0 var(--ds-hard);
+  --shadow: 3px 3px 0 var(--ds-hard);
+  --shadow-lg: 5px 5px 0 var(--ds-hard);
+  --shadow-xl: 7px 7px 0 var(--ds-hard-strong);
+  --shadow-glow: 0 0 0 3px var(--ds-ring);
+
+  --font: var(--ds-font);
+  --transition: var(--ds-mid) var(--ds-ease);
+  --transition-fast: var(--ds-fast) var(--ds-ease);
+}
+
+#monioRoot { background: var(--ds-canvas); background-image: var(--grad-mesh); }
+#monioRoot .topbar {
+  background: linear-gradient(180deg, var(--ds-surface), var(--ds-surface-2));
+  border-bottom: 1.5px solid var(--ds-line-strong);
+  box-shadow: 0 10px 26px -26px var(--ds-ink);
+  backdrop-filter: none;
+}
+#monioRoot .sidebar {
+  background: var(--ds-surface);
+  border-inline-end: 1.5px solid var(--ds-line-strong);
+}
+#monioRoot .content { padding: 26px; }
+#monioRoot .mobile-nav {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-line-strong);
+  box-shadow: 4px 4px 0 var(--ds-hard);
+  border-radius: var(--ds-radius);
+}
+#monioRoot .icon-btn,
+#monioRoot .streak-chip,
+#monioRoot .profile-chip {
+  border: 1.5px solid var(--ds-line);
+  background: var(--ds-surface);
+  box-shadow: 2px 2px 0 var(--ds-hard);
+}
+
+/* =========================================================== واکنش‌گرا ==== */
+
+@media (max-width: 900px) {
+  body { font-size: 14.5px; }
+  .brand-bar { padding: 10px 12px; }
+  #app .tab-bar, #financeApp .tab-bar { margin: 10px 10px 0; max-width: calc(100% - 20px); }
+  .tab-pane { padding: 18px; }
+  .pane-title { font-size: var(--ds-text-lg); }
+  .stat-value { font-size: 1.25rem; }
+  .stats-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .split-row { flex-direction: column; }
+  .split-row .pie-frame { width: 100%; }
+  .card-frame { padding: 16px; }
+}
+
+@media (max-width: 560px) {
+  .brand-bar .brand-logo { width: 36px; height: 36px; }
+  .brand-bar .brand-title { font-size: var(--ds-text-md); }
+  .brand-bar .btn-secondary { padding: 8px 12px; font-size: 11.5px; }
+  #app .tab-bar, #financeApp .tab-bar { border-radius: 12px; padding: 5px; }
+  #app .tab-bar .tab-btn, #financeApp .tab-bar .tab-btn { padding: 8px 12px; font-size: 12.5px; min-height: 38px; }
+  .tab-pane { padding: 14px; }
+  .card-frame, .stat-card, .fp-card, .fp-kpi { border-radius: var(--ds-radius); }
+  .section-title { font-size: var(--ds-text-base); margin: 18px 0 12px; }
+  .btn { padding: 10px 16px; }
+  .ai-input-row { flex-direction: column; }
+  .ai-input-row .btn { width: 100%; }
+}
+
+/* ======================================================= کاهش حرکت ==== */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .tab-pane.active { animation: none; }
+  .ux-tab-ink { transition: none; }
+}
+
+/* ---- اصلاحات ریز ورود ---- */
+.login-box input.login-input {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  min-height: 0;
+  padding: 4px 6px;
+}
+.login-error:empty { display: none; }
+
+/* ---- تثبیت نوار برند در هر دو پوسته (غلبه بر قواعد قدیمی) ---- */
+#app .brand-bar, #financeApp .brand-bar {
+  background: linear-gradient(180deg, var(--ds-surface), var(--ds-surface-2));
+  border: 0;
+  border-bottom: 2px solid var(--ds-line-strong);
+  border-radius: 0;
+  margin: 0;
+  padding: 12px 18px;
+  box-shadow: 0 1px 0 var(--ds-surface) inset, 0 10px 26px -24px var(--ds-ink);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#app .brand-bar::after, #financeApp .brand-bar::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ds-primary) 0 33%, var(--ds-accent) 33% 66%, var(--ds-teal) 66% 100%);
+  animation: none;
+  opacity: 1;
+}
+#app .brand-bar .brand-title, #financeApp .brand-bar .brand-title {
+  color: var(--ds-ink);
+  background: none;
+  -webkit-text-fill-color: var(--ds-ink);
+  font-family: var(--ds-font-display);
+  font-size: var(--ds-text-lg);
+  font-weight: 800;
+  letter-spacing: -.3px;
+  filter: none;
+}
+#app .brand-bar .brand-subtitle, #financeApp .brand-bar .brand-subtitle {
+  color: var(--ds-ink-2);
+  font-size: var(--ds-text-xs);
+  font-weight: 700;
+}
+#app .brand-bar .brand-logo, #financeApp .brand-bar .brand-logo {
+  border: 1.5px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius);
+  background: var(--ds-surface);
+  box-shadow: 3px 3px 0 var(--ds-hard-strong);
+  transform: rotate(-3deg);
+}
+#app .brand-bar .btn-secondary, #financeApp .brand-bar .btn-secondary {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-line-strong);
+  border-radius: var(--ds-radius-pill);
+  color: var(--ds-ink);
+  box-shadow: 2px 2px 0 var(--ds-hard-strong);
+  min-height: 40px;
+}
+#app .brand-bar .btn-secondary:hover:not(:disabled),
+#financeApp .brand-bar .btn-secondary:hover:not(:disabled) {
+  background: var(--ds-surface-2);
+  border-color: var(--ds-line-strong);
+  color: var(--ds-primary);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ds-hard-strong);
+}
+
+/* ---- پاک‌سازی تزئینات قدیمی قهرمان مالی ---- */
+.fp-top::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  width: auto;
+  font-size: 0;
+  line-height: 0;
+  opacity: 1;
+  transform: none;
+  border-radius: 0;
+  background: linear-gradient(90deg, var(--ds-primary) 0 40%, var(--ds-accent) 40% 72%, var(--ds-teal) 72% 100%);
+  pointer-events: none;
+}
+.fp-top::after { content: none; display: none; }
+
+/* دکمهٔ اصلی قهرمان یکدست با سیستم */
+.fp-topbtns .fp-btn.primary {
+  background: var(--ds-primary);
+  border: 1.5px solid var(--ds-primary-strong);
+  color: var(--ds-on-primary);
+  box-shadow: 2px 2px 0 var(--ds-hard-strong);
+}
+.fp-topbtns .fp-btn.primary:hover {
+  background: var(--ds-primary-strong);
+  color: var(--ds-on-primary);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ds-hard-strong);
+}
+
+/* دکمه‌های ردیف قهرمان مالی همگی یکدست */
+.fp-topbtns .fp-btn {
+  background: var(--ds-surface);
+  border: 1.5px solid var(--ds-line-strong);
+  color: var(--ds-ink);
+  border-radius: var(--ds-radius-sm);
+  box-shadow: 2px 2px 0 var(--ds-hard);
+  font-family: var(--ds-font-display);
+  font-weight: 800;
+  min-height: 42px;
+}
+.fp-topbtns .fp-btn:hover {
+  background: var(--ds-surface-2);
+  border-color: var(--ds-line-strong);
+  color: var(--ds-primary);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ds-hard);
+}
+
+/* ---- هدف لمسی حداقل ۴۴px ---- */
+#app .tab-bar .tab-btn, #financeApp .tab-bar .tab-btn { min-height: 44px; }
+.fp-navbtn, .fp-chip, .fp-btn { min-height: 44px; }
+.brand-bar .btn-secondary { min-height: 44px; }
+@media (max-width: 560px) {
+  #app .tab-bar .tab-btn, #financeApp .tab-bar .tab-btn { min-height: 44px; padding: 9px 12px; }
+  .fp-navbtn, .fp-chip { min-height: 44px; }
+}

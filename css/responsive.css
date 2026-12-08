@@ -1,0 +1,401 @@
+/* ==============================================================
+   مونیو — استایل واکنش‌گرا (تبلت و گوشی)
+   این فایل باید پس از همهٔ استایل‌های برنامه بارگذاری شود.
+   هیچ چیدمانی در گوشی نمی‌شکند: نوارها می‌شکنند، جدول‌ها می‌لغزند،
+   فرم‌ها یک‌ستونه می‌شوند و دکمه‌ها از کادر بیرون نمی‌زنند.
+   ============================================================== */
+
+/* ------------------------------------------------ تبلت (≤ ۹۰۰px) ---- */
+
+@media (max-width: 900px) {
+  .brand-bar {
+    height: auto;
+    flex-wrap: wrap;
+    row-gap: 8px;
+    padding: 10px 14px;
+  }
+  .brand-bar .brand-titles { min-width: 0; flex: 1; }
+  .brand-title { font-size: 22px; }
+  .brand-subtitle { font-size: 11px; }
+  .brand-bar .btn { flex: none; }
+
+  .tab-bar { padding: 8px 10px 2px; gap: 7px; }
+  .tab-btn { padding: 8px 14px; font-size: 13px; }
+  .tab-panes { margin: 8px 10px 10px; }
+  .tab-pane { padding: 16px; }
+
+  .stats-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+
+  /* در حالت ستونی، بچه‌های split-row باید تمام‌عرض شوند (نه جمع‌شده) */
+  .split-row { flex-direction: column; align-items: stretch; }
+  .split-row .split-main { width: 100%; }
+  .pie-frame { display: block; width: 100%; }
+  .pie-frame > * { width: 100%; }
+
+  .mode-headline { font-size: 31px; }
+  .mode-card { max-width: 100%; }
+  .mode-card-desc { max-width: none; }
+
+  .ai-input-row { flex-wrap: wrap; }
+  .ai-input-row .btn { width: 100%; height: 48px; min-width: 0; }
+  .ai-input-row textarea { height: 58px; }
+
+  .dlg-backup { width: min(660px, calc(100vw - 32px)); }
+}
+
+/* ------------------------------------------------- گوشی (≤ ۶۲۰px) ---- */
+
+@media (max-width: 620px) {
+  .brand-bar {
+    gap: 8px;
+    row-gap: 8px;
+    padding: 8px 10px;
+    border-bottom-width: 2px;
+  }
+  .brand-logo { width: 34px !important; height: 34px !important; }
+  .brand-title { font-size: 19px; }
+  .brand-subtitle { display: none; }
+  .brand-bar .btn {
+    padding: 8px 12px;
+    font-size: 12px;
+    box-shadow: none;
+  }
+  .brand-bar .brand-spacer { display: none; }
+
+  .tab-bar {
+    padding: 8px 8px 0;
+    gap: 6px;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: thin;
+  }
+  .tab-btn {
+    flex: none;
+    padding: 8px 13px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .tab-panes { margin: 8px 8px 10px; border-radius: var(--radius); }
+  .tab-pane { padding: 13px 12px; }
+
+  .section-title { font-size: 16px; margin: 16px 0 10px; }
+  .card-frame { padding: 13px; border-radius: var(--radius-sm); }
+  .pane-title { font-size: 19px; }
+  .stat-value { font-size: 18px; }
+  .stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .form-grid { grid-template-columns: 1fr; gap: 12px; }
+  .split-row { gap: 12px; }
+  .control-row { gap: 8px; }
+  .control-row select { flex: 1; min-width: 140px; }
+  .btn { padding: 10px 16px; font-size: 13px; }
+  .btn-row { gap: 8px; }
+  .btn-row .btn { flex: 1 1 auto; }
+
+  .num-input { min-width: 110px; }
+  .jalali-edit { gap: 5px; }
+  .jalali-input { width: 46px; }
+
+  .table-wrap { max-height: 320px; }
+  .data-table { font-size: 11.5px; }
+  .data-table thead th { padding: 9px 7px; font-size: 12px; }
+  .data-table tbody td { padding: 7px 5px; }
+  .data-table td .btn { padding: 5px 9px; font-size: 11px; }
+
+  .pie-frame { width: 100%; }
+  .chart-stage { padding: 4px; }
+
+  .ai-chat { height: 300px; }
+  .ai-msg-user, .ai-msg-ai, .ai-msg-error { max-width: 94%; }
+
+  /* اسپلش */
+  .splash-scene { width: min(560px, 94vw); }
+  .splash-card { padding: 38px 16px 20px; border-radius: 26px; }
+  .splash-logo { width: 84px; height: 84px; border-radius: 26px; }
+  .splash-title { font-size: 27px; margin-top: 14px; gap: 0.24em; }
+  .splash-sub { font-size: 11.5px; line-height: 1.9; }
+  .splash-mascot { width: 58px; height: 58px; font-size: 27px; top: -26px; }
+  .splash-coin { font-size: 24px; }
+  .sc2, .sc4 { display: none; }
+
+  /* ورود و انتخاب برنامه */
+  .mode-screen { padding: 18px 12px 54px; }
+  .mode-topbar { gap: 8px; margin-bottom: 16px; }
+  .mode-brand { padding: 5px 10px 5px 5px; }
+  .mode-brand-logo { width: 30px; height: 30px; }
+  .mode-brand-text b { font-size: 13px; }
+  .mode-brand-text small { font-size: 8.5px; }
+  .mode-about-btn { font-size: 12px; padding: 7px 10px 7px 8px; gap: 6px; }
+  .mode-about-ico { width: 22px; height: 22px; font-size: 11px; }
+  .mode-headline { font-size: 25px; }
+  .mode-sub { font-size: 12px; margin-bottom: 16px; }
+  .mode-cards { gap: 14px; }
+  .mode-card { width: 100%; padding: 32px 14px 16px; gap: 6px; }
+  .mode-card-title { font-size: 19px; }
+  .mode-card-desc { font-size: 12px; line-height: 1.85; }
+  .mode-switch { margin-top: 18px; font-size: 10.5px; padding: 8px 14px; }
+  .dlg-box.about-box { max-height: calc(100vh - 24px); overflow: hidden; border-radius: 26px; }
+  .about-hero { padding: 20px 14px 16px; }
+  .about-hero-logo { width: 64px; height: 64px; border-radius: 20px; }
+  .about-hero-title { font-size: 23px; }
+  .about-hero-sub { font-size: 10.5px; }
+  .about-chip { font-size: 9px; padding: 4px 9px; }
+  .about-scroll { padding: 12px 14px 4px; }
+  .about-close { width: 30px; height: 30px; top: 10px; inset-inline-end: 10px; }
+  .about-lead { gap: 10px; padding: 10px; }
+  .about-lead img { width: 68px; height: 68px; padding: 6px; }
+  .about-lead-name { font-size: 16px; }
+  .about-lead-sub { font-size: 10.5px; }
+  .about-body { padding: 10px 12px; font-size: 11.5px; line-height: 2; }
+  .about-partner { gap: 10px; padding: 9px 10px; }
+  .about-partner img { width: 62px; height: 62px; padding: 5px; }
+  .about-partner img.about-img-round { width: 62px; height: 62px; padding: 0; }
+  .about-partner-name { font-size: 12.5px; }
+  .about-partner-desc { font-size: 10px; }
+  .about-partner-noimg { width: 62px; height: 62px; font-size: 24px; }
+  .about-foot { padding: 10px 14px 14px; }
+  .about-foot .dlg-btn { min-width: 84px; padding: 9px 16px; }
+  .mode-screen::after { font-size: 17px; letter-spacing: 3px; bottom: 10px; }
+  .login-wrap { max-width: 100%; }
+  .login-topbar { margin-bottom: 14px; }
+  .login-secure { display: none; }
+  .login-card { padding: 20px 16px 18px; border-radius: 26px; }
+  .login-logo-ring { border-radius: 28px; }
+  .login-logo { width: 74px; height: 74px; border-radius: 23px; }
+  .login-title { font-size: 22px; }
+  .login-sub { font-size: 11.5px; margin-bottom: 13px; }
+  .login-input { height: 46px; font-size: 13.5px; }
+  .login-btn { font-size: 15.5px; height: 50px; }
+  .login-hint { font-size: 10px; padding: 7px 10px; }
+
+  /* دیالوگ‌ها و توست‌ها */
+  .dlg-box { width: calc(100vw - 24px); padding: 18px; border-radius: 22px; }
+  .dlg-box::before { margin: -18px -18px 14px; border-radius: 22px 22px 0 0; }
+  .dlg-backup { width: calc(100vw - 24px); padding: 16px; }
+  .dlg-backup::before { margin: -16px -16px 14px; }
+  .dlg-title { font-size: 17px; }
+  .dlg-btn { min-width: 0; flex: 1; padding: 11px 16px; font-size: 13px; }
+  .toast { width: auto !important; left: 12px !important; right: 12px !important; }
+  .toast-icon { width: 34px; font-size: 23px; }
+
+  .status-bar { font-size: 11px; padding: 6px 10px; }
+  .overlay-card { padding: 20px 24px; }
+}
+
+/* --------------------------------------- گوشی کوچک (≤ ۳۸۰px) ---- */
+
+@media (max-width: 380px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .brand-title { font-size: 17px; }
+  .brand-bar .btn { padding: 7px 10px; font-size: 11.5px; }
+  .tab-btn { padding: 7px 11px; font-size: 12px; }
+  .mode-headline { font-size: 22px; }
+}
+
+/* ====================== بهبود UI/UX (اصلاحات نهایی) ====================== */
+
+/* کارت‌های انتخاب برنامه: هم‌قد و هم‌تراز */
+.mode-cards { align-items: stretch; }
+.mode-card { justify-content: flex-start; min-height: 0; }
+.mode-card-media { min-height: 126px; display: grid; place-items: center; }
+.mode-card-title { margin-top: 2px; }
+.mode-card-desc { flex: 1; }
+.mode-card:focus-visible, .btn:focus-visible, .tab-btn:focus-visible, .icon-btn:focus-visible {
+  outline: 3px solid rgba(162, 2, 34, 0.45); outline-offset: 3px;
+}
+
+/* نوار برند در گوشی: لوگو + نام در یک ردیف، دکمه‌ها هم‌اندازه در ردیف بعد */
+@media (max-width: 620px) {
+  .brand-bar { flex-wrap: wrap; }
+  .brand-bar .brand-titles { flex: 1 1 calc(100% - 60px); }
+  .brand-bar .btn {
+    flex: 1 1 calc(25% - 8px);
+    min-width: 0;
+    padding: 8px 4px;
+    font-size: 11.5px;
+    white-space: nowrap;
+    text-align: center;
+  }
+  .mode-card-media { min-height: 118px; }
+  .mode-card-media img { max-height: 118px; }
+  .mode-card-go { padding: 7px 13px; font-size: 11px; }
+}
+
+/* تب‌های بالا: نشانهٔ اسکرول و اسکرول نرم */
+.tab-bar { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+
+/* چیپ پروفایل مونیو در گوشی: جمع‌وجور و بدون بریدگی */
+@media (max-width: 900px) {
+  #monioRoot .topbar { gap: 8px; padding-inline: 12px; }
+  #monioRoot .topbar-actions { gap: 6px; }
+  #monioRoot .profile-chip { height: 42px; min-width: 42px; padding: 2px; justify-content: center; max-width: 56px; }
+  #monioRoot .icon-btn { width: 40px; height: 40px; }
+}
+
+@media (max-width: 900px) {
+  #monioRoot .profile-chip { height: 40px; min-width: 40px; max-width: 48px; }
+}
+/* کارت‌های شاخص بازار: شاخص کل تمام‌عرض، تغییر و درصد کنار هم */
+@media (max-width: 620px) {
+  #mktBourseCards, #mktFarabourseCards { grid-template-columns: 1fr 1fr; gap: 10px; }
+  #mktBourseCards > :first-child, #mktFarabourseCards > :first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  #monioRoot .profile-chip { width: 40px; height: 40px; padding: 0; border-radius: 50%; }
+  #monioRoot .chip-login { padding: 0; justify-content: center; width: 100%; }
+}
+
+/* ================== صیقل نهایی UI/UX — لمس و گوشی ================== */
+
+/* دکمه‌ها روی نمایشگر لمسی تأخیر ۳۰۰ میلی‌ثانیه‌ای نداشته باشند */
+.tab-btn, .btn, .btn-chip, .icon-btn, .mode-card, .mode-about-btn, .login-btn,
+.login-eye, .dlg-btn, .more-item, #monioRoot .nav-item, #monioRoot .card-hover {
+  touch-action: manipulation;
+}
+
+/* روی دستگاه لمسی، افکت‌های :hover بعد از لمس «گیر» نکنند */
+@media (hover: none) {
+  .tab-btn:hover:not(.active), .tab-btn:hover:not(.on),
+  .mode-card:hover, .mode-about-btn:hover,
+  #monioRoot .nav-item:hover, #monioRoot .card-hover:hover { transform: none; }
+  .stat-card:hover { transform: none; }
+  .stat-card:hover::after { transform: none; opacity: 0.75; }
+  .login-btn:hover { transform: none; }
+  .login-btn:hover::before { left: -80%; }
+}
+
+/* نوار تب‌های افقی: نشانهٔ لبه‌ها + اسنپ (کلاس‌ها را main.js می‌گذارد) */
+@media (max-width: 620px) {
+  .tab-bar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 18px;
+    padding-bottom: 4px;
+  }
+  .tab-bar::-webkit-scrollbar { display: none; }
+  .tab-btn { scroll-snap-align: center; }
+
+  .tab-bar.tabs-scrollable.tabs-at-start {
+    -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 34px), transparent 100%);
+    mask-image: linear-gradient(to left, #000 calc(100% - 34px), transparent 100%);
+  }
+  .tab-bar.tabs-scrollable:not(.tabs-at-start):not(.tabs-at-end) {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 34px, #000 calc(100% - 34px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 34px, #000 calc(100% - 34px), transparent 100%);
+  }
+  .tab-bar.tabs-scrollable.tabs-at-end {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 34px);
+    mask-image: linear-gradient(to right, transparent 0, #000 34px);
+  }
+
+  /* نوار برند کمی جمع‌وجورتر تا فضای محتوا بیشتر شود */
+  .brand-bar { padding: 7px 10px 6px; }
+  .brand-bar .btn { padding: 7px 4px; }
+
+  /* نوار وضعیت پایین صفحه روی گوشی‌های دارای نوچ */
+  .status-bar { padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+  .data-table input[type="checkbox"] { width: 20px; height: 20px; }
+
+  /* جلوگیری از زوم خودکار iOS روی فوکوس ورودی‌ها */
+  .num-input, .login-input,
+  #monioRoot input[type="text"], #monioRoot input[type="number"],
+  #monioRoot input[type="password"], #monioRoot input[type="email"],
+  #monioRoot textarea, .ai-input textarea { font-size: 16px; }
+  .jalali-input { font-size: 14px; }
+}
+
+/* ارتفاع واقعی صفحه در مرورگرهای موبایل (نوار آدرس جمع/باز شونده) */
+@supports (height: 100dvh) {
+  #app.visible, #financeApp.visible { height: 100dvh; }
+}
+
+/* ---------- مونیو: نوار پایین، نوار بالا و فضای ایمن ---------- */
+
+@media (max-width: 768px) {
+  #monioRoot .mobile-nav {
+    left: 10px;
+    right: 10px;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    padding: 6px 4px;
+    border-radius: 22px;
+    border: 1px solid rgba(101, 8, 26, 0.1);
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    box-shadow: 0 16px 36px -16px rgba(101, 8, 26, 0.45);
+  }
+  #monioRoot .mobile-nav .nav-item {
+    min-width: 0;
+    padding: 6px 2px;
+    gap: 3px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    border-radius: 16px;
+    color: var(--ink-2);
+    transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+  }
+  #monioRoot .mobile-nav .nav-item .nav-icon { font-size: 19px; line-height: 1.15; }
+  #monioRoot .mobile-nav .nav-item.active {
+    color: var(--maroon);
+    background: rgba(162, 2, 34, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(162, 2, 34, 0.12);
+  }
+  #monioRoot .mobile-nav .nav-item.active .nav-icon { transform: translateY(-1px) scale(1.14); }
+
+  #monioRoot .content { padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
+  #monioRoot .toast-wrap { bottom: calc(104px + env(safe-area-inset-bottom)); }
+
+  /* نوار بالا هنگام اسکرول روی محتوا شفاف و بی‌مرز نباشد */
+  #monioRoot .topbar {
+    border-bottom: 1px solid rgba(101, 8, 26, 0.08);
+    background: rgba(255, 253, 250, 0.9);
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+  }
+  #monioRoot { overflow-x: hidden; }
+}
+
+/* ============ صیقل نهایی: هدف لمسی + جا ماندن کادر چت در گوشی ============
+   قاعدهٔ طلایی موبایل: هر چیزی که انگشت باید بزند حداقل ۴۴ پیکسل ارتفاع
+   دارد، و کادر چت در گوشی‌های کوتاه باید طوری کوچک شود که کادر نوشتن
+   بدون اسکرولِ صفحه دیده شود. */
+
+@media (max-width: 620px) {
+  /* هدف‌های لمسی کوچک → ۴۴ پیکسل */
+  .tab-btn { min-height: 44px; }
+  .brand-bar .btn { min-height: 44px; }
+
+  /* چیک‌های پیشنهادی زیر خوش‌آمد چت */
+  .ai-chip { min-height: 44px; padding: 10px 15px; }
+
+  /* رادیوی «وضعیت» سود نقدی: از ۲۰ پیکسل به یک دکمهٔ چِیپ‌مانند قابل لمس */
+  .radio-row { gap: 8px; }
+  .radio {
+    min-height: 44px;
+    padding: 8px 13px;
+    border: 2px solid rgba(162, 2, 34, 0.14);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .radio:has(input:checked) {
+    border-color: var(--teal);
+    background: rgba(3, 159, 184, 0.08);
+  }
+  .radio input[type="radio"] { width: 18px; height: 18px; }
+
+  /* دکمهٔ ✕ پنجرهٔ «درباره ما» و دکمهٔ ارسال مربی مونیو */
+  .about-close { width: 44px; height: 44px; top: 10px; inset-inline-end: 10px; font-size: 16px; }
+  #monioRoot .coach-send { min-height: 44px; }
+  #monioRoot .coach-reset { min-height: 44px; min-width: 44px; }
+  /* دکمهٔ پرش به آخرین پیام و دکمهٔ کپی پاسخ: از ۳۴/۲۴ پیکسل به هدف لمسی ۴۴ */
+  #monioRoot .coach-jump { width: 44px; height: 44px; }
+  .ai-copy { min-width: 44px; min-height: 44px; }
+
+  /* چت: ارتفاع هوشمند تا کادر نوشتن همیشه بالای صفحه دیده شود */
+  .ai-chat { height: clamp(200px, 30vh, 300px); }
+  .ai-input-row { gap: 8px; margin-top: 10px; }
+  .ai-input-row textarea { height: 52px; }
+  .ai-input-row .btn { height: 46px; }
+}

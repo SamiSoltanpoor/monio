@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' http://localhost:* http://127.0.0.1:* https://api.gapgpt.app https://Api.BrsApi.ir https://api.allorigins.win https://corsproxy.io https://api.codetabs.com https://r.jina.ai https://www.tgju.org https://www.shakhesban.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#65081A">
+<title>مونیو | مدیریت پرتفوی و آموزش مالی</title>
+<link rel="icon" href="assets/favicon/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/favicon/favicon-96.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="css/fonts.css?v=20261115a">
+<link rel="stylesheet" href="css/style.css?v=20261124d">
+<link rel="stylesheet" href="css/tabs.css?v=20261115a">
+<link rel="stylesheet" href="css/monio.css?v=20261117b">
+<link rel="stylesheet" href="css/monio-play.css?v=20261124a">
+<link rel="stylesheet" href="css/monio-games.css?v=20261127c">
+<link rel="stylesheet" href="css/monio-games-2d.css?v=20261124b">
+<link rel="stylesheet" href="css/responsive.css?v=20261115a">
+<link rel="stylesheet" href="css/comm.css?v=20261115a">
+<link rel="stylesheet" href="css/finance-pro.css?v=20261115a">
+<link rel="stylesheet" href="css/ux.css?v=20261107a">
+<link rel="stylesheet" href="css/ux-v2.css?v=20261107a">
+<link rel="stylesheet" href="css/design-system.css?v=20261107b">
+<link rel="stylesheet" href="css/glass.css?v=20261130a">
+<link rel="stylesheet" href="css/fx-live.css?v=20261117d">
+<link rel="stylesheet" href="css/mobile.css?v=20261127f">
+<link rel="stylesheet" href="css/toast.css?v=20261116a">
+<link rel="stylesheet" href="css/print.css?v=20261115a">
+<link rel="stylesheet" href="css/soft-hover.css?v=20261129a">
+<link rel="stylesheet" href="css/experience.css?v=20261130a">
+<link rel="stylesheet" href="css/cursor.css?v=20261206c">
+</head>
+<body>
+
+<a class="xp-skip" href="#content">رفتن به محتوای اصلی</a>
+
+<noscript>
+  <div style="position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:24px;background:#F5EAE0;color:#3B0A15;font-family:Tahoma,sans-serif;text-align:center;line-height:1.9">
+    <div>
+      <p style="font-size:20px;font-weight:700;margin:0 0 8px">مونیو به جاوااسکریپت نیاز دارد</p>
+      <p style="margin:0;font-size:14px">لطفاً جاوااسکریپت مرورگر را روشن کن و صفحه را دوباره باز کن.</p>
+    </div>
+  </div>
+</noscript>
+
+<!-- ============================= اسپلش‌اسکرین ============================= -->
+<div id="splash">
+  <div class="splash-scene">
+    <span class="splash-blob sb1"></span>
+    <span class="splash-blob sb2"></span>
+    <span class="splash-blob sb3"></span>
+    <span class="splash-coin sc1">🪙</span>
+    <span class="splash-coin sc2">📈</span>
+    <span class="splash-coin sc3">🐷</span>
+    <span class="splash-coin sc4">🏆</span>
+    <div class="splash-card">
+      <div class="splash-mascot" id="splashMascot">🧠</div>
+      <img class="splash-logo" src="assets/mon.jpg?v=2" alt="مونیو">
+      <div class="splash-title"><strong class="st-monio">مونیو</strong></div>
+      <div class="splash-sub">سواد مالی و مدیریت پول برای کودکان و نوجوانان</div>
+      <div class="splash-progress">
+        <div class="splash-track"><div class="splash-fill" id="splash-fill"></div></div>
+        <div class="splash-pct" id="splash-pct">۰٪</div>
+      </div>
+      <div class="splash-msg" id="splash-msg" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== ورود ============================== -->
+<div id="loginScreen" class="mode-screen login-screen hidden">
+  <span class="mode-blob lb1" aria-hidden="true"></span>
+  <span class="mode-blob lb2" aria-hidden="true"></span>
+  <span class="mode-blob lb3" aria-hidden="true"></span>
+  <div class="mode-wrap login-wrap">
+    <div class="login-topbar">
+      <div class="mode-brand">
+        <span class="mode-brand-logo"><img src="assets/mon.jpg?v=2" alt="مونیو"></span>
+        <span class="mode-brand-text">
+          <b>مونیو</b>
+          <small>سواد مالی برای ۸ تا ۱۸ سال</small>
+        </span>
+      </div>
+      <span class="login-secure"><span aria-hidden="true">🔐</span> ورود به حساب کاربری</span>
+    </div>
+
+    <div class="login-panel">
+      <div class="login-hero" aria-hidden="true">
+        <div class="login-hero-bub">سلام! من مونیو هستم <span class="login-hero-wave">👋</span></div>
+        <div class="login-hero-title">پولت رو<br><span class="login-hero-mark">باهوش</span> خرج کن!</div>
+        <div class="login-hero-desc">با بازی، درس و تمرین یاد می‌گیری پس‌انداز کنی و برای هدفت برنامه بچینی.</div>
+        <div class="login-hero-chips">
+          <span class="login-hero-chip ch-teal"><span aria-hidden="true">🎮</span> بازی</span>
+          <span class="login-hero-chip ch-amber"><span aria-hidden="true">🏆</span> نشان</span>
+          <span class="login-hero-chip ch-green"><span aria-hidden="true">📚</span> درس</span>
+        </div>
+        <div class="login-hero-coins">
+          <span>🪙</span><span>💎</span><span>💰</span><span>🎯</span>
+        </div>
+      </div>
+
+      <div class="login-card" id="loginCard">
+        <div class="login-head">
+          <span class="login-logo-ring">
+            <img class="login-logo" src="assets/mon.jpg?v=2" alt="مونیو">
+            <span class="login-logo-badge" aria-hidden="true">🎓</span>
+          </span>
+        </div>
+        <div class="login-title">خوش آمدی!<span class="login-title-emoji" aria-hidden="true">✨</span></div>
+        <div class="login-sub">نام کاربری و رمزت رو بنویس تا بریم داخل</div>
+        <div class="login-field">
+          <label for="loginUser"><span class="login-label-ico" aria-hidden="true">👤</span> نام کاربری</label>
+          <div class="login-box">
+            <input class="login-input" id="loginUser" type="text" dir="ltr" autocomplete="username" placeholder="username">
+          </div>
+        </div>
+        <div class="login-field">
+          <label for="loginPass"><span class="login-label-ico" aria-hidden="true">🔑</span> رمز عبور</label>
+          <div class="login-box has-eye">
+            <input class="login-input" id="loginPass" type="password" dir="ltr" autocomplete="current-password" placeholder="••••••••">
+            <button class="login-eye" id="loginEye" type="button" aria-label="نمایش رمز عبور" aria-pressed="false">👁️</button>
+          </div>
+        </div>
+        <div class="login-error" id="loginError" role="alert"></div>
+        <button class="login-btn" id="loginBtn" type="button">
+          <span>ورود به مونیو</span>
+          <span class="login-btn-ico" aria-hidden="true">🚀</span>
+        </button>
+        <div class="login-hint">🔑 حساب کاربری خود را از مدیر دریافت کنید.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========================= انتخاب حالت برنامه ========================= -->
+<div id="modeScreen" class="mode-screen hidden">
+  <span class="mode-blob mb1" aria-hidden="true"></span>
+  <span class="mode-blob mb2" aria-hidden="true"></span>
+  <span class="mode-blob mb3" aria-hidden="true"></span>
+  <div class="mode-wrap">
+    <div class="mode-topbar">
+      <div class="mode-topbar-actions">
+      <button class="mode-about-btn" id="modeAdminBtn" type="button" title="رفتن به پنل مدیریت" hidden>
+        <span class="mode-about-ico" aria-hidden="true">🛡️</span>
+        <span class="mode-about-txt">پنل مدیریت</span>
+      </button>
+      <button class="mode-about-btn" id="modeLogoutBtn" type="button" title="خروج از حساب">
+        <span class="mode-about-ico" aria-hidden="true">🚪</span>
+        <span class="mode-about-txt">خروج</span>
+      </button>
+      <button class="mode-about-btn" id="aboutBtn" type="button" aria-haspopup="dialog">
+        <span class="mode-about-ico" aria-hidden="true">💡</span>
+        <span class="mode-about-txt">درباره ما</span>
+        <span class="mode-about-arrow" aria-hidden="true">←</span>
+      </button>
+      </div>
+    </div>
+    <div class="mode-headline">به خونه خوش برگشتید <span class="mode-wave" aria-hidden="true">👋</span></div>
+    <div class="mode-sub">یکی از سه بخش مونیو را انتخاب کن و شروع کن</div>
+    <div class="mode-cards">
+      <button class="mode-card mc-teal" id="modeMarket" type="button">
+        <span class="mode-card-badge" aria-hidden="true">📈 بورس</span>
+        <span class="mode-card-media"><img src="assets/po.webp" width="900" height="502" alt="مدیریت پرتفوی" loading="lazy" decoding="async"></span>
+        <span class="mode-card-title">مدیریت پرتفوی</span>
+        <span class="mode-card-desc">ثبت خرید و فروش بر اساس ارزش بازاری سهام در روز معامله</span>
+        <span class="mode-card-go"><span>بریم شروع کنیم</span><span class="mode-card-go-ico" aria-hidden="true">←</span></span>
+      </button>
+      <button class="mode-card mc-green" id="modeFinance" type="button">
+        <span class="mode-card-badge" aria-hidden="true">💰 پول</span>
+        <span class="mode-card-media"><img src="assets/in.webp" width="900" height="502" alt="خرج و درآمد" loading="lazy" decoding="async"></span>
+        <span class="mode-card-title">خرج و درآمد</span>
+        <span class="mode-card-desc">ثبت درآمد، خرج و سرمایه‌گذاری + قلک پس‌انداز و اهداف مالی</span>
+        <span class="mode-card-go"><span>بریم شروع کنیم</span><span class="mode-card-go-ico" aria-hidden="true">←</span></span>
+      </button>
+      <button class="mode-card mc-sunset" id="modeLearn" type="button">
+        <span class="mode-card-badge" aria-hidden="true">🎓 یادگیری</span>
+        <span class="mode-card-media"><img src="assets/ac.webp" width="900" height="502" alt="آموزش مالی" loading="lazy" decoding="async"></span>
+        <span class="mode-card-title">آموزش مالی</span>
+        <span class="mode-card-desc">سواد مالی برای کودکان و نوجوانان: درس، آزمون، بازی، قلک و گواهی پایان دوره</span>
+        <span class="mode-card-go"><span>بریم شروع کنیم</span><span class="mode-card-go-ico" aria-hidden="true">←</span></span>
+      </button>
+    </div>
+    <div class="mode-switch">✨ هر وقت خواستید با دکمهٔ «بازگشت» به همین صفحه برگردید و برنامهٔ دیگری را باز کنید.</div>
+  </div>
+</div>
+
+<!-- ========================== پنجرهٔ مدیریت پرتفوی ========================== -->
+<div id="app" class="app">
+  <div class="brand-bar" id="brandBar">
+    <div class="brand-logo" style="width:42px;height:42px"><img src="assets/mon.jpg?v=2" alt="مونیو"></div>
+    <div class="brand-titles">
+      <div class="brand-title">مونیو</div>
+      <div class="brand-subtitle">مدیریت هوشمند پرتفوی بورس</div>
+    </div>
+    <div class="brand-spacer"></div>
+    
+    <button class="btn btn-secondary" id="mainBackBtn" title="بازگشت به صفحهٔ انتخاب برنامه">↩️ بازگشت</button>
+  </div>
+
+  <div class="tab-bar" id="mainTabs">
+    <button class="tab-btn active" type="button" data-tab="dashboard">🏠 داشبورد</button>
+    <button class="tab-btn" type="button" data-tab="buy">📥 خرید</button>
+    <button class="tab-btn" type="button" data-tab="sell">📤 فروش</button>
+    <button class="tab-btn" type="button" data-tab="dividend">💰 سود نقدی</button>
+    <button class="tab-btn" type="button" data-tab="charts">📈 نمودارها</button>
+    <button class="tab-btn" type="button" data-tab="currency">💱 ارز و طلا</button>
+    <button class="tab-btn" type="button" data-tab="market_data">📊 بازار</button>
+    <button class="tab-btn" type="button" data-tab="reports">🗂 گزارش‌گیری</button>
+    <button class="tab-btn" type="button" data-tab="ai">🤖 هوش مصنوعی</button>
+  </div>
+
+  <div class="tab-panes" id="mainPanes">
+
+    <!-- -------------------------------- داشبورد -------------------------------- -->
+    <section class="tab-pane active" id="pane-dashboard">
+      <div class="pane-head">
+        <h2 class="pane-title">داشبورد پرتفوی</h2>
+        <span class="pane-sub" id="dashSubtitle"></span>
+      </div>
+      <div class="stats-grid" id="dashCards"></div>
+      <div class="section-title">📊 خلاصه وضعیت به تفکیک سهم</div>
+      <div class="split-row">
+        <div class="split-main" id="dashTable"></div>
+        <div class="card-frame pie-frame">
+          <canvas id="dashPie" class="pie-canvas" width="420" height="420"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- --------------------------------- خرید --------------------------------- -->
+    <section class="tab-pane" id="pane-buy">
+      <div class="section-title">📥 ثبت خرید سهم جدید</div>
+      <div class="card-frame">
+        <div class="form-grid">
+          <div class="form-row"><label class="form-label">نام سهم:</label><div id="buyStock"></div></div>
+          <div class="form-row"><label class="form-label">تعداد کل سهام شرکت:</label><div id="buyShares"></div></div>
+          <div class="form-row"><label class="form-label">تعداد سهام خریداری‌شده:</label><div id="buyQty"></div></div>
+          <div class="form-row"><label class="form-label">ارزش بازار (میلیارد ریال):</label><div id="buyMv"></div></div>
+          <div class="form-row"><label class="form-label">قیمت هر سهم:</label><div id="buyUnit"></div></div>
+          <div class="form-row"><label class="form-label">قیمت کل خرید:</label><div id="buyTotal"></div></div>
+          <div class="form-row"><label class="form-label">تاریخ خرید:</label><div id="buyDate"></div></div>
+          <div class="form-row"><label class="form-label">یادداشت:</label><input id="buyNote" type="text" placeholder="توضیحات اختیاری..."></div>
+        </div>
+        <div class="form-note muted">قیمت هر سهم = «ارزش بازار ÷ تعداد کل سهام شرکت» و قیمت کل خرید = «قیمت هر سهم × تعداد سهام خریداری‌شده» به‌صورت خودکار محاسبه می‌شوند.</div>
+        <div class="btn-row">
+          <button class="btn" id="buySubmit" type="button">✅ ثبت خرید</button>
+          <button class="btn btn-secondary" id="buyClear" type="button">پاک کردن فرم</button>
+        </div>
+      </div>
+      <div class="section-title">📋 سوابق خرید</div>
+      <div id="buyTable"></div>
+    </section>
+
+    <!-- --------------------------------- فروش --------------------------------- -->
+    <section class="tab-pane" id="pane-sell">
+      <div class="section-title">📤 ثبت فروش سهم</div>
+      <div class="card-frame">
+        <div class="form-grid">
+          <div class="form-row"><label class="form-label">نام سهم:</label><div id="sellStock"></div></div>
+          <div class="form-row"><label class="form-label">اطلاعات خرید مرتبط:</label><div id="sellLot"></div></div>
+          <div class="form-row"><label class="form-label">تعداد کل سهام شرکت:</label><div id="sellShares"></div></div>
+          <div class="form-row"><label class="form-label">تعداد سهم فروخته‌شده:</label><div id="sellQty"></div></div>
+          <div class="form-row"><label class="form-label">ارزش بازار (میلیارد ریال):</label><div id="sellMv"></div></div>
+          <div class="form-row"><label class="form-label">قیمت هر سهم فروش:</label><div id="sellUnit"></div></div>
+          <div class="form-row"><label class="form-label">قیمت کل فروش:</label><div id="sellTotal"></div></div>
+          <div class="form-row"><label class="form-label">سود نقدی اضافه‌شده:</label><div class="muted" id="sellDiv">—</div></div>
+          <div class="form-row"><label class="form-label">تاریخ فروش:</label><div id="sellDate"></div></div>
+          <div class="form-row"><label class="form-label">یادداشت:</label><input id="sellNote" type="text" placeholder="توضیحات اختیاری..."></div>
+        </div>
+        <div class="form-note muted">قیمت هر سهم فروش = «ارزش بازار ÷ تعداد کل سهام شرکت» و قیمت کل فروش = «قیمت هر سهم × تعداد سهام فروخته‌شده» به‌صورت خودکار محاسبه می‌شوند.</div>
+        <div class="btn-row">
+          <button class="btn" id="sellSubmit" type="button">✅ ثبت فروش</button>
+          <button class="btn btn-secondary" id="sellClear" type="button">پاک کردن فرم</button>
+        </div>
+      </div>
+      <div class="section-title">📋 سوابق فروش و سود/زیان تحقق‌یافته</div>
+      <div id="sellTable"></div>
+    </section>
+
+    <!-- ------------------------------- سود نقدی ------------------------------- -->
+    <section class="tab-pane" id="pane-dividend">
+      <div class="section-title">💰 ثبت سود نقدی</div>
+      <div class="card-frame">
+        <div class="form-grid">
+          <div class="form-row"><label class="form-label">نام سهم:</label><div id="divStock"></div></div>
+          <div class="form-row"><label class="form-label">تاریخ مجمع (شمسی):</label><div id="divDate"></div></div>
+          <div class="form-row"><label class="form-label">مبلغ کل سود نقدی:</label><div id="divPayout"></div></div>
+          <div class="form-row"><label class="form-label">سود هر سهم (خودکار):</label><div id="divDps"></div></div>
+          <div class="form-row"><label class="form-label">تعداد سهام (خودکار):</label><div id="divQty"></div></div>
+          <div class="form-row"><label class="form-label">سود دریافتی:</label><div id="divPreview" class="div-preview">—</div></div>
+          <div class="form-row"><label class="form-label">وضعیت:</label>
+            <div class="radio-row">
+              <label class="radio"><input type="radio" name="divStatus" value="accrued" checked> تعلق یافته</label>
+              <label class="radio"><input type="radio" name="divStatus" value="paid"> پرداخت شده</label>
+            </div>
+          </div>
+          <div class="form-row"><label class="form-label">یادداشت:</label><input id="divNote" type="text" placeholder="مثلاً: مصوب مجمع عمومی عادی سالیانه..."></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="divSubmit" type="button">✅ ثبت سود نقدی</button>
+          <button class="btn btn-secondary" id="divClear" type="button">پاک کردن فرم / لغو ویرایش</button>
+        </div>
+      </div>
+      <div class="section-title">📋 سوابق سود نقدی</div>
+      <div id="divTable"></div>
+    </section>
+
+    <!-- ------------------------------- نمودارها ------------------------------- -->
+    <section class="tab-pane" id="pane-charts">
+      <div class="section-title">📈 نمودارهای پرتفوی</div>
+      <div class="card-frame">
+        <div class="control-row">
+          <label class="form-label">نوع نمودار:</label>
+          <select id="chartMode">
+            <option value="0">روند خرید/فروش یک سهم</option>
+            <option value="1">مقایسه سود و زیان سهم‌ها</option>
+            <option value="2">روند تجمعی سود/زیان پرتفوی</option>
+          </select>
+          <span id="chartStockLabel" class="chart-stock-label">
+            <label class="form-label">انتخاب سهم:</label>
+            <select id="chartStock"></select>
+          </span>
+          <div class="spacer"></div>
+          <button class="btn btn-secondary" id="chartRefresh" type="button">🔄 به‌روزرسانی نمودار</button>
+        </div>
+      </div>
+      <div class="chart-stage card-frame">
+        <canvas id="chartCanvas" class="chart-canvas" width="1000" height="560"></canvas>
+      </div>
+    </section>
+
+    <!-- ------------------------------ ارز و طلا ------------------------------ -->
+    <section class="tab-pane" id="pane-currency">
+      <div class="pane-head">
+        <div class="section-title flex-title">💱 قیمت لحظه‌ای ارز، طلا و سکه</div>
+        <div class="spacer"></div>
+        <span class="spinner-dot" id="curSpinner"></span>
+        <span class="status-note" id="curStatus"></span>
+        <button class="btn btn-secondary" id="curRefresh" type="button">🔄 به‌روزرسانی</button>
+      </div>
+      <div class="cards-columns">
+        <div class="card-frame">
+          <div class="section-title">ارز</div>
+          <div class="cards-grid" id="curGridCurrency"></div>
+        </div>
+        <div class="card-frame">
+          <div class="section-title">طلا</div>
+          <div class="cards-grid" id="curGridGold"></div>
+        </div>
+        <div class="card-frame">
+          <div class="section-title">سکه</div>
+          <div class="cards-grid" id="curGridCoins"></div>
+        </div>
+      </div>
+      <div class="error-text hidden" id="curError"></div>
+      <div class="status-note">منبع داده: tgju.org — این تب برای مشاهده نیاز به اتصال اینترنت دارد.</div>
+    </section>
+
+    <!-- -------------------------------- بازار -------------------------------- -->
+    <section class="tab-pane" id="pane-market_data">
+      <div class="pane-head">
+        <div class="section-title flex-title">📊 بازار سرمایه</div>
+        <div class="spacer"></div>
+        <span class="spinner-dot" id="mktSpinner"></span>
+        <span class="status-note" id="mktStatus"></span>
+        <button class="btn btn-secondary" id="mktRefresh" type="button">🔄 به‌روزرسانی</button>
+      </div>
+      <div class="card-frame">
+        <div class="market-title">📈 شاخص کل بورس تهران</div>
+        <div class="stats-grid" id="mktBourseCards"></div>
+      </div>
+      <div class="card-frame">
+        <div class="market-title">📈 شاخص کل فرابورس</div>
+        <div class="stats-grid" id="mktFarabourseCards"></div>
+      </div>
+      <div class="card-frame">
+        <div class="market-title">💱 نرخ‌های کلیدی بازار</div>
+        <div class="stats-grid" id="mktRateCards"></div>
+      </div>
+      <div class="card-frame">
+        <div class="market-title">🔎 جست‌وجوی قیمت نماد بورسی</div>
+        <div class="control-row">
+          <input id="mktSymbol" type="text" placeholder="مثلاً: فولاد، خودرو، شپنا…">
+          <button class="btn" id="mktSymbolBtn" type="button">جست‌وجو</button>
+        </div>
+        <div class="stats-grid hidden" id="mktSymbolCards"></div>
+        <div class="status-note" id="mktSymbolResult">نام «نماد معاملاتی» را بنویسید و «جست‌وجو» را بزنید؛ مثلاً: فولاد.</div>
+      </div>
+      <div class="error-text hidden" id="mktError"></div>
+      <div class="status-note" id="mktNote">منبع داده: شاخص‌های بورس و فرابورس و نرخ‌های کلیدی از tgju.org و قیمت نمادهای بورسی از shakhesban.com خوانده می‌شوند.</div>
+    </section>
+
+    <!-- ------------------------------ گزارش‌گیری ------------------------------ -->
+    <section class="tab-pane" id="pane-reports">
+      <div class="section-title">🗂 گزارش‌گیری و خروجی</div>
+      <div class="card-frame">
+        <div class="report-desc">با استفاده از دکمه‌های زیر می‌توانید یک گزارش کامل از تمام معاملات خرید، فروش، سود نقدی و خلاصه سود و زیان پرتفوی خود را در قالب فایل اکسل یا PDF دریافت کنید.</div>
+        <div class="btn-row">
+          <button class="btn" id="repExcel" type="button">📊 خروجی اکسل (Excel)</button>
+          <button class="btn btn-secondary" id="repPdf" type="button">📄 خروجی PDF</button>
+        </div>
+        <div class="status-row">
+          <span class="spinner-dot" id="repSpinner"></span>
+          <span class="status-note" id="repStatus"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------- هوش مصنوعی ----------------------------- -->
+    <section class="tab-pane" id="pane-ai">
+      <div class="pane-head">
+        <div class="section-title flex-title">🤖 دستیار مالی هوشمند</div>
+        <div class="spacer"></div>
+        <span class="spinner-dot" data-ai="spinner" id="aiSpinner"></span>
+        <span class="status-note" data-ai="status" id="aiStatus">آماده</span>
+      </div>
+      <div class="status-note">این دستیار تنها به پرسش‌های مالی و سرمایه‌گذاری پاسخ می‌دهد. پاسخ‌ها جنبهٔ آموزشی دارند و توصیهٔ خرید یا فروش نیستند.</div>
+      <div class="card-frame ai-frame">
+        <div class="ai-chat" data-ai="chat" id="aiChat"></div>
+      </div>
+      <div class="ai-input-row">
+        <textarea data-ai="input" id="aiInput" placeholder="پرسش مالی خود را اینجا بنویسید..." rows="3"></textarea>
+        <button class="btn" data-ai="send" id="aiSend" type="button">ارسال ➤</button>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="statusBar" class="status-bar"><span id="statusText" class="status-text">آماده به کار — مونیو</span></div>
+</div>
+
+<!-- =========================== پنجرهٔ خرج و درآمد =========================== -->
+<div id="financeApp" class="app finance-app">
+  <div class="brand-bar" id="financeBrandBar">
+    <div class="brand-logo" style="width:42px;height:42px"><img src="assets/mon.jpg?v=2" alt="مونیو"></div>
+    <div class="brand-titles">
+      <div class="brand-title" id="brandTitle">مونیو</div>
+      <div class="brand-subtitle" id="brandSubtitle">مدیریت مالی،خرج و درآمد</div>
+    </div>
+    <div class="brand-spacer"></div>
+    
+    <button class="btn btn-secondary" id="finBackBtn" title="بازگشت به صفحهٔ انتخاب برنامه">↩️ بازگشت</button>
+  </div>
+
+  <div class="tab-bar" id="finTabs">
+    <button class="tab-btn active" type="button" data-tab="finance">💸 خرج و درآمد</button>
+    <button class="tab-btn" type="button" data-tab="fin_ai">🤖 دستیار هوشمند</button>
+    
+  </div>
+
+  <div class="tab-panes" id="finPanes">
+
+    <!-- ---------------------------- خرج و درآمد ---------------------------- -->
+    <section class="tab-pane active" id="pane-finance">
+      <div class="section-title">💰 خرج و درآمد</div>
+      <div class="stats-grid" id="finCards"></div>
+      <div class="card-frame">
+        <div class="form-grid">
+          <div class="form-row"><label class="form-label">نوع تراکنش:</label>
+            <select id="finType">
+              <option value="income">درآمد</option>
+              <option value="expense">خرج</option>
+              <option value="investment">سرمایه‌گذاری</option>
+            </select>
+          </div>
+          <div class="form-row"><label class="form-label">مبلغ:</label><div id="finAmount"></div></div>
+          <div class="form-row"><label class="form-label">تاریخ:</label><div id="finDate"></div></div>
+          <div class="form-row"><label class="form-label">یادداشت:</label><input id="finNote" type="text" placeholder="مثلاً: پول تو جیبی، خرید کتاب، هدیه…"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="finSubmit" type="button">✅ ثبت</button>
+          <button class="btn btn-secondary" id="finClear" type="button">پاک کردن فرم</button>
+        </div>
+      </div>
+      <div class="split-row">
+        <div class="card-frame pie-frame">
+          <canvas id="finPie" class="pie-canvas" width="420" height="420"></canvas>
+        </div>
+        <div class="split-main">
+          <div class="section-title">📋 سوابق تراکنش‌ها</div>
+          <div id="finTable"></div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="finExcel" type="button">📊 خروجی اکسل</button>
+        <button class="btn btn-secondary" id="finPdf" type="button">📄 خروجی PDF</button>
+      </div>
+    </section>
+
+    <!-- ------------------------------ قلک ------------------------------ -->
+    <section class="tab-pane" id="pane-piggy">
+      <div class="section-title">🐷 قلک پس‌انداز</div>
+      <div class="card-frame">
+        <div class="form-grid">
+          <div class="form-row"><label class="form-label">عنوان هدف:</label><input id="pigTitle" type="text" placeholder="مثلاً: دوچرخه، لپ‌تاپ، سفر…"></div>
+          <div class="form-row"><label class="form-label">مبلغ هدف:</label><div id="pigTarget"></div></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="pigAdd" type="button">✅ ساخت هدف جدید</button>
+        </div>
+      </div>
+      <div class="card-frame">
+        <div class="control-row">
+          <label class="form-label">افزودن به هدف:</label>
+          <select id="pigGoal"></select>
+          <div id="pigAmount"></div>
+          <button class="btn" id="pigDeposit" type="button">💰 افزودن مبلغ</button>
+        </div>
+      </div>
+      <div id="pigTable"></div>
+    </section>
+
+    <!-- ------------------------- دستیار هوشمند خرج و درآمد ------------------------- -->
+    <section class="tab-pane" id="pane-fin_ai">
+      <div class="pane-head">
+        <div class="section-title flex-title">🤖 دستیار هوشمند خرج و درآمد</div>
+        <div class="spacer"></div>
+        <span class="spinner-dot" data-ai="spinner" id="finAiSpinner"></span>
+        <span class="status-note" data-ai="status" id="finAiStatus">آماده</span>
+      </div>
+      <div class="status-note">این دستیار برای مدیریت پول روزمره، بودجه‌بندی، پس‌انداز و هدف‌های قلک راهنمایی می‌کند و از اطلاعات واقعی همین بخش استفاده می‌کند.</div>
+      <div class="card-frame ai-frame">
+        <div class="ai-chat" data-ai="chat" id="finAiChat"></div>
+      </div>
+      <div class="ai-input-row">
+        <textarea data-ai="input" id="finAiInput" placeholder="مثلاً: چطور می‌توانم این ماه بیشتر پس‌انداز کنم؟" rows="3"></textarea>
+        <button class="btn" data-ai="send" id="finAiSend" type="button">ارسال ➤</button>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="status-bar" id="finStatusBar"><span class="status-text" id="finStatusText">آماده به کار — مونیو (خرج و درآمد)</span></div>
+</div>
+
+  <!-- ==================== آموزش مالی (مونیو) ==================== -->
+  <div id="monioRoot" class="monio-root">
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#A20222"/>
+          <stop offset="100%" stop-color="#EEB05D"/>
+        </linearGradient>
+        <linearGradient id="barGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#A20222"/>
+          <stop offset="100%" stop-color="#65081A"/>
+        </linearGradient>
+        <linearGradient id="barGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#7BB76D"/>
+          <stop offset="100%" stop-color="#2B6A0F"/>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar"></aside>
+      <div class="main-area">
+        <header class="topbar">
+          <div class="topbar-title"><span class="topbar-logo" id="topbarLogo"></span><span id="pageTitle">داشبورد</span></div>
+          <div class="topbar-actions">
+            <button class="streak-chip" id="streakChip" type="button" title="زنجیرهٔ روزهای فعال تو" aria-label="زنجیرهٔ روزهای فعال">
+              <span class="streak-chip-ico" aria-hidden="true">🔥</span>
+              <b id="streakChipNum">۰</b>
+            </button>
+            <button class="icon-btn" id="monioBackBtn" title="بازگشت به صفحهٔ انتخاب برنامه" aria-label="بازگشت">↩️</button>
+            <div class="profile-chip" id="profileChip" role="button" tabindex="0"></div>
+          </div>
+        </header>
+        <main class="content" id="content"></main>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav"></nav>
+    <div class="toast-wrap" id="toastWrap"></div>
+    <div id="modalRoot"></div>
+  </div>
+
+<!-- ========================== لایهٔ بارگذاری تب ========================== -->
+<div id="loadingOverlay">
+  <div class="overlay-card">
+    <svg class="overlay-spinner" viewBox="0 0 46 46">
+      <circle cx="23" cy="23" r="18"></circle>
+    </svg>
+    <div id="overlayMsg">در حال بارگذاری...</div>
+  </div>
+</div>
+
+<script src="js/env.js?v=20261115a"></script>
+<script src="js/comm.js?v=20261129a"></script>
+<script src="js/jalali.js?v=20261115a"></script>
+<script src="js/text.js?v=20261115a"></script>
+<script src="js/knowledge.js?v=20261117c"></script>
+<script src="js/widgets.js?v=20261115a"></script>
+<script src="js/store.js?v=20261115a"></script>
+<script src="js/finance_core.js?v=20261115a"></script>
+<script src="js/finance_store.js?v=20261115a"></script>
+<script src="js/finance_ui.js?v=20261110a"></script>
+<script src="js/toast.js?v=20261116a"></script>
+<script src="js/dialogs.js?v=20261115a"></script>
+<script src="js/backup.js?v=20261115a"></script>
+<script src="js/charts.js?v=20261115a"></script>
+<script src="js/xlsx_lite.js?v=20261115a"></script>
+<script src="js/exports.js?v=20261112a"></script>
+<script src="js/net.js?v=20261115a"></script>
+<script src="js/brsapi.js?v=20261124i"></script>
+<script src="js/mcp_bourse.js?v=20261117e"></script>
+<script src="js/fx_live.js?v=20261110a"></script>
+<script src="js/report_xlsx.js?v=20261112a"></script>
+<script src="js/report_pdf.js?v=20261129b"></script>
+<script src="js/report_domains.js?v=20261112a"></script>
+<script src="js/ai_core.js?v=20261115a"></script>
+<script src="js/tabs/dashboard.js?v=20261106b"></script>
+<script src="js/tabs/buy.js?v=20261115a"></script>
+<script src="js/tabs/sell.js?v=20261115a"></script>
+<script src="js/tabs/dividend.js?v=20261115a"></script>
+<script src="js/tabs/charts_tab.js?v=20261115a"></script>
+<script src="js/tabs/currency.js?v=20261115a"></script>
+<script src="js/tabs/market.js?v=20261115a"></script>
+<script src="js/tabs/reports.js?v=20261112a"></script>
+<script src="js/tabs/ai.js?v=20261124a"></script>
+<script src="js/tabs/finance.js?v=20261112a"></script>
+<script src="js/tabs/finance_more.js?v=20261110a"></script>
+<script src="js/tabs/piggy.js?v=20261115a"></script>
+<script src="js/monio/data.js?v=20261115a"></script>
+<script src="js/monio/store.js?v=20261124a"></script>
+<script src="js/monio/state.js?v=20261115a"></script>
+<script src="js/monio/progress.js?v=20261117d"></script>
+<script src="js/monio/money.js?v=20261115a"></script>
+<script src="js/monio/games/core.js?v=20261124b"></script>
+<script src="js/monio/games/smart-shopping.js?v=20261124c"></script>
+<script src="js/monio/games/my-business.js?v=20261124b"></script>
+<script src="js/monio/games/savings-goal.js?v=20261124b"></script>
+<script src="js/monio/games/life-manager.js?v=20261124b"></script>
+<script src="js/monio/games/mini-investor.js?v=20261124b"></script>
+<script src="js/monio/games/city-manager.js?v=20261124c"></script>
+<script src="js/monio/games/hub.js?v=20261124c"></script>
+<script src="js/monio/ai.js?v=20261129a"></script>
+<script src="js/monio/ui.js?v=20261129a"></script>
+<script src="js/monio/views-dashboard.js?v=20261124a"></script>
+<script src="js/monio/views-money.js?v=20261115a"></script>
+<script src="js/monio/views-play.js?v=20261124a"></script>
+<script src="js/monio/views-community.js?v=20261117b"></script>
+<script src="js/monio/views-settings.js?v=20261117b"></script>
+<script src="js/monio/boot.js?v=20261129a"></script>
+<script src="js/loading.js?v=20261129a"></script>
+<script src="js/comm_ui.js?v=20261115a"></script>
+<script src="js/main.js?v=20261129b"></script>
+<script src="js/pro-ui.js?v=20261129a"></script>
+<script src="js/ux.js?v=20261106b"></script>
+<script src="js/ux-v2.js?v=20261107a"></script>
+<script src="js/cursor.js?v=20261206c"></script>
+</body>
+</html>

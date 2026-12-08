@@ -1,0 +1,131 @@
+/* -*- coding: utf-8 -*-
+ * soft-hover.css — لایهٔ نهایی حرکت: یک ضرب‌آهنگ، یک منحنی، هاور نرم
+ * =====================================================================
+ * آخرین استایل هر دو صفحه بارگذاری می‌شود (app.html و admin.html) تا روی
+ * همهٔ گذارهای قبلی بنشیند. هدف: هیچ پرش، هیچ تکان ناگهانی.
+ *   · همهٔ عناصر تعاملی: ۰٫۳۴ ثانیه با منحنی «شروع نرم، توقف کشیده»
+ *   · هاور: جهش کوتاه و یکدست (بدون چرخش/بزرگ‌نمایی آزاردهنده)
+ *   · فشار (active): جمع‌شدن ملایم، سریع
+ * ===================================================================== */
+
+:root {
+  --sh-dur: .34s;
+  --sh-dur-fast: .16s;
+  --sh-ease: cubic-bezier(.16, 1, .3, 1);   /* نرم و کشیده در پایان */
+  --sh-ease-soft: cubic-bezier(.33, 0, .2, 1);
+}
+
+/* ============================ ۱) هم‌ضرب‌آهنگ‌کردن همهٔ گذارها ==== */
+
+.btn, .btn-primary, .btn-outline, .btn-secondary, .btn-light, .btn-success, .btn-danger,
+.login-btn, .mode-about-btn, .tab-btn, .icon-btn, .mode-card, .mode-card-go,
+.fp-btn, .dlg-btn, .fp-chip, .fp-navbtn, .fp-range-toggle, .comm-fab,
+.nav-item, .badge, .pill, .fp-badge,
+.card, .stat-card, .goal-card, .game-stat, .card-frame, .chart-box, .certificate,
+.fp-card, .fp-kpi, .fp-note, .fp-pie-legend li, .table-wrap, .toast, .modal, .dlg-box, .fp-modal,
+.tab-pane table tbody tr,
+input, select, textarea, .login-box, .fp-input, .fp-select, .fp-textarea,
+.adm-btn, .adm-chip, .adm-quick-btn, .adm-quick-go, .adm-thread, .adm-kpi,
+.ap-hero-chip, .adm-gate-btn, .adm-nav-item, .adm-cmd-item, .adm-gate-art li,
+#monioRoot .btn, #monioRoot .icon-btn, #monioRoot .nav-item, #monioRoot .card,
+#monioRoot .stat-card, #monioRoot .goal-card, #monioRoot .game-stat {
+  transition-duration: var(--sh-dur) !important;
+  transition-timing-function: var(--sh-ease) !important;
+}
+
+/* ورود پنل‌ها/تب‌ها هم با همان منحنی */
+.tab-pane.active { animation-timing-function: var(--sh-ease) !important; }
+.pro-reveal { transition-duration: .62s !important; transition-timing-function: var(--sh-ease) !important; }
+
+/* ============================================== ۲) هاور دکمه‌ها ==== */
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover:not(:disabled),
+  .btn-primary:hover:not(:disabled),
+  .btn-outline:hover:not(:disabled),
+  .btn-secondary:hover:not(:disabled),
+  .btn-light:hover:not(:disabled),
+  .login-btn:hover,
+  .mode-about-btn:hover,
+  .tab-btn:hover:not(.active),
+  .icon-btn:hover,
+  .fp-btn:hover,
+  .dlg-btn:hover:not(:disabled),
+  .fp-chip:hover,
+  .fp-navbtn:hover:not(.active),
+  .adm-btn:hover:not(:disabled),
+  .adm-chip:hover,
+  .adm-quick-btn:hover,
+  .mode-card-go:hover,
+  #monioRoot .btn:hover:not(:disabled),
+  #monioRoot .icon-btn:hover,
+  #monioRoot .btn-primary:hover:not(:disabled),
+  #monioRoot .btn-outline:hover:not(:disabled),
+  #monioRoot .btn-light:hover:not(:disabled) {
+    transform: translateY(-2px) !important;
+  }
+
+  .icon-btn:hover, #monioRoot .icon-btn:hover { transform: translateY(-1px) !important; }
+
+  /* کارت‌ها: جهش کمتر، سایهٔ نرم‌تر و کشیده‌تر */
+  .card:hover, #monioRoot .card:hover,
+  .fp-card:hover, .card-frame:hover, .chart-box:hover,
+  .goal-card:hover, .fp-note:hover {
+    transform: translateY(-4px);
+  }
+  .stat-card:hover, #monioRoot .stat-card:hover,
+  .game-stat:hover, .fp-kpi:hover, .adm-kpi:hover {
+    transform: translateY(-5px);
+  }
+
+  /* ناوبری: جابه‌جایی ملایم و آیکن کم‌تر چرخشی */
+  #monioRoot .nav-item:hover:not(.active) { transform: translateX(-3px); }
+  #monioRoot .nav-item:hover .nav-icon {
+    transform: scale(1.12) rotate(-4deg);
+    transition-duration: .45s !important;
+    transition-timing-function: var(--sh-ease) !important;
+  }
+  #monioRoot .nav-item .nav-icon {
+    transition-duration: .45s !important;
+    transition-timing-function: var(--sh-ease) !important;
+  }
+
+  .mode-about-btn:hover { box-shadow: 0 10px 22px -18px rgba(162, 2, 34, .55) !important; }
+  .mode-about-btn:hover .mode-about-arrow { transform: translateX(-2px); }
+
+  /* کارت‌های انتخاب بخش: بدون کج‌شدن سه‌بعدی، حرکت کوتاه */
+  .mode-card { transform: none !important; }
+  .mode-card:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 24px 44px -30px rgba(101, 8, 26, .48) !important;
+  }
+  .mode-card::after { transition-duration: .34s !important; }
+  .mode-card:hover::after { transform: none !important; opacity: .55 !important; }
+  .mode-card:hover .mode-card-media img {
+    transform: translateY(-2px) scale(1.01) !important;
+  }
+}
+
+/* ============================================= ۳) فشار (لمس) ==== */
+
+.btn:active:not(:disabled), .btn-primary:active:not(:disabled), .btn-outline:active:not(:disabled),
+.btn-secondary:active:not(:disabled), .login-btn:active, .mode-about-btn:active,
+.tab-btn:active, .icon-btn:active, .fp-btn:active, .dlg-btn:active:not(:disabled),
+.fp-chip:active, .fp-navbtn:active, .adm-btn:active:not(:disabled),
+.adm-quick-btn:active, .mode-card:active,
+#monioRoot .btn:active:not(:disabled), #monioRoot .icon-btn:active {
+  transform: translateY(0) scale(.985) !important;
+  transition-duration: var(--sh-dur-fast) !important;
+  transition-timing-function: var(--sh-ease-soft) !important;
+}
+
+/* ========================================== ۴) اسکرول نرم صفحه ==== */
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pro-reveal { opacity: 1; transform: none; }
+}

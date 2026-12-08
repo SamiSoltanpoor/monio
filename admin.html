@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>پنل مدیریت مونیو</title>
+<link rel="icon" href="assets/favicon/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/favicon/favicon-96.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="css/fonts.css?v=20261115a">
+<link rel="stylesheet" href="css/admin.css?v=20261127c">
+<link rel="stylesheet" href="css/ux.css?v=20261106b">
+<link rel="stylesheet" href="css/design-system.css?v=20261107b">
+<link rel="stylesheet" href="css/admin-pro.css?v=20261129a">
+<link rel="stylesheet" href="css/toast.css?v=20261116a">
+<link rel="stylesheet" href="css/admin-accounts.css?v=20261117b">
+<link rel="stylesheet" href="css/soft-hover.css?v=20261129a">
+</head>
+<body>
+
+<noscript>
+  <div style="position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:24px;background:#F5EAE0;color:#3B0A15;font-family:Tahoma,sans-serif;text-align:center;line-height:1.9">
+    <div>
+      <p style="font-size:20px;font-weight:700;margin:0 0 8px">پنل مدیریت به جاوااسکریپت نیاز دارد</p>
+      <p style="margin:0;font-size:14px">لطفاً جاوااسکریپت مرورگر را روشن کن و صفحه را دوباره باز کن.</p>
+    </div>
+  </div>
+</noscript>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="proBarGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EEB05D"/>
+      <stop offset="55%" stop-color="#D26707"/>
+      <stop offset="100%" stop-color="#A20222"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- ============================ ورود مدیر ============================ -->
+<div id="admGate" class="adm-gate">
+  <span class="adm-gate-blob b1" aria-hidden="true"></span>
+  <span class="adm-gate-blob b2" aria-hidden="true"></span>
+  <span class="adm-gate-blob b3" aria-hidden="true"></span>
+  <aside class="adm-gate-art" aria-hidden="true">
+    <img class="adm-gate-mascot" src="assets/mascot/monio-happy.png?v=2" alt="">
+    <h2>همه‌چیز مونیو،<br><em>زیر دست تو</em></h2>
+    <ul>
+      <li><span>📊</span> آمار زندهٔ استفاده و فعالیت کاربران</li>
+      <li><span>💬</span> پشتیبانی مثل یک پیام‌رسان</li>
+      <li><span>📚</span> ویرایش درس، ویدیو و آزمون‌ها</li>
+      <li><span>📣</span> پیام همگانی به همهٔ کاربران</li>
+    </ul>
+  </aside>
+  <div class="adm-gate-card">
+    <div class="adm-gate-glow" aria-hidden="true"></div>
+    <div class="adm-gate-logo"><img src="assets/mon.jpg?v=2" alt="مونیو"></div>
+    <h1>پنل مدیریت مونیو</h1>
+    <p class="adm-gate-sub">آمار، درس‌ها، پیام همگانی و گفت‌وگوهای پشتیبانی، همه در یک جا.</p>
+    <div class="adm-field">
+      <label for="admUser">نام کاربری</label>
+      <input id="admUser" type="text" dir="ltr" autocomplete="username" placeholder="username">
+    </div>
+    <div class="adm-field">
+      <label for="admPass">رمز عبور</label>
+      <input id="admPass" type="password" dir="ltr" autocomplete="current-password" placeholder="••••••••">
+    </div>
+    <div class="adm-gate-err" id="admGateErr" role="alert"></div>
+    <button class="adm-gate-btn" id="admLoginBtn" type="button">ورود به پنل <span aria-hidden="true">🚀</span></button>
+    <a class="adm-gate-back" href="app.html">↩️ بازگشت به برنامه</a>
+  </div>
+</div>
+
+<!-- ============================= پوسته ============================= -->
+<div id="admApp" class="adm-app" hidden>
+  <aside class="adm-side" id="admSide">
+    <div class="adm-brand">
+      <span class="adm-brand-logo"><img src="assets/mon.jpg?v=2" alt="مونیو"></span>
+      <span class="adm-brand-text"><b>مونیو</b><small>پنل مدیریت</small></span>
+      <button class="adm-collapse" id="admCollapse" type="button" aria-label="جمع‌کردن منو" title="جمع‌کردن منو">«</button>
+    </div>
+
+    <nav class="adm-nav" id="admNav" aria-label="بخش‌های پنل">
+      <button type="button" data-view="dash">📊 <span>داشبورد</span></button>
+      <button type="button" data-view="support">💬 <span>پشتیبانی</span><b class="adm-badge" id="navBadgeSupport" hidden>۰</b></button>
+      <button type="button" data-view="broadcast">📣 <span>پیام همگانی</span></button>
+      <button type="button" data-view="content">📚 <span>درس‌ها و سؤال‌ها</span></button>
+      <button type="button" data-view="accounts">🔑 <span>حساب‌ها</span></button>
+      <button type="button" data-view="users">👥 <span>کاربران</span></button>
+      <button type="button" data-view="classes">🏫 <span>کلاس‌ها</span></button>
+    </nav>
+
+    <div class="adm-side-foot">
+      <a class="adm-side-link" href="app.html">↩️ دیدن برنامه</a>
+      <button class="adm-side-link" id="admLogout" type="button">🚪 خروج از پنل</button>
+    </div>
+  </aside>
+
+  <div class="adm-body">
+    <header class="adm-top">
+      <button class="adm-burger" id="admBurger" type="button" aria-label="منو">☰</button>
+      <div class="adm-top-titles">
+        <h1 id="admTitle">داشبورد</h1>
+        <p id="admSubtitle"></p>
+      </div>
+      <div class="adm-top-actions">
+        <button class="adm-cmd-btn" id="admCmdBtn" type="button" aria-haspopup="dialog" title="جستجو و میان‌بر (Ctrl+K)">
+          <span aria-hidden="true">🔍</span><span class="adm-cmd-txt">جستجو و میان‌بر…</span><kbd>Ctrl K</kbd>
+        </button>
+        <button class="adm-bell" id="admBell" type="button" aria-label="پیام‌های خوانده‌نشده" title="پیام‌های خوانده‌نشده">🔔<b id="admBellCount" hidden>۰</b></button>
+        <span class="adm-live" title="داده‌ها به‌صورت زنده به‌روز می‌شوند"><i></i> زنده</span>
+        <div class="adm-theme-chooser" id="admThemeChooser">
+          <button class="adm-theme-btn" id="admThemeLight" type="button" aria-label="تم روشن">☀️</button>
+          <button class="adm-theme-btn" id="admThemeDark" type="button" aria-label="تم تاریک">🌙</button>
+        </div>
+      </div>
+    </header>
+    <main class="adm-content" id="admContent"></main>
+  </div>
+
+  <div class="adm-scrim" id="admScrim"></div>
+</div>
+
+<!-- ===================== پنجرهٔ کوچک (فصل / درس تازه) ===================== -->
+<div class="adm-modal" id="admModal" hidden>
+  <div class="adm-modal-card" role="dialog" aria-modal="true" aria-labelledby="admModalTitle">
+    <div class="adm-modal-head">
+      <h3 id="admModalTitle">فصل تازه</h3>
+      <button class="adm-modal-x" id="admModalClose" type="button" aria-label="بستن">✕</button>
+    </div>
+    <div class="adm-modal-body" id="admModalBody"></div>
+    <div class="adm-modal-foot">
+      <button class="adm-btn ghost" id="admModalCancel" type="button">انصراف</button>
+      <button class="adm-btn primary" id="admModalSave" type="button">💾 ذخیره</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== جستجو و میان‌بر (Ctrl+K) ===================== -->
+<div class="adm-cmd" id="admCmd" hidden>
+  <div class="adm-cmd-card" role="dialog" aria-modal="true" aria-label="جستجو و میان‌بر">
+    <div class="adm-cmd-input">
+      <span aria-hidden="true">🔍</span>
+      <input id="admCmdInput" type="text" autocomplete="off" placeholder="برو به… یک بخش، کاربر یا درس را بنویس">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="adm-cmd-list" id="admCmdList" role="listbox"></div>
+    <div class="adm-cmd-foot"><span><kbd>↑</kbd><kbd>↓</kbd> انتخاب</span><span><kbd>Enter</kbd> باز کردن</span><span><kbd>Alt</kbd>+<kbd>۱..۵</kbd> پرش به بخش‌ها</span></div>
+  </div>
+</div>
+
+<script src="js/monio/data.js?v=20261115a"></script>
+<script src="js/toast.js?v=20261116a"></script>
+<script src="js/comm.js?v=20261129a"></script>
+<script src="js/admin.js?v=20261129a"></script>
+<script src="js/ux.js?v=20261106b"></script>
+<script src="js/admin-pro.js?v=20261129a"></script>
+</body>
+</html>

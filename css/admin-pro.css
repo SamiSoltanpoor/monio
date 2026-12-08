@@ -1,0 +1,553 @@
+/* -*- coding: utf-8 -*-
+ * admin-pro.css — پنل مدیریت مونیو / نسخهٔ «اتاق فرمان»
+ * =====================================================================
+ * لایهٔ نهایی روی admin.css. فقط از پالت خود مونیو و متغیرهای تم
+ * (روشن/تاریک) استفاده می‌کند؛ هیچ منطق دادهٔ پنل تغییر نمی‌کند.
+ * ===================================================================== */
+
+:root {
+  --ap-ease: cubic-bezier(.22, 1, .36, 1);
+  --ap-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --ap-ink-edge: rgba(31, 27, 24, .88);
+  --ap-heat-0: rgba(162, 2, 34, .07);
+  --ap-heat-1: #F6D9A4;
+  --ap-heat-2: #EEB05D;
+  --ap-heat-3: #D26707;
+  --ap-heat-4: #A20222;
+}
+html[data-theme="dark"] {
+  --ap-ink-edge: rgba(238, 176, 93, .55);
+  --ap-heat-0: rgba(255, 255, 255, .06);
+  --ap-heat-1: #5A3A2A;
+  --ap-heat-2: #B5651D;
+  --ap-heat-3: #EEB05D;
+  --ap-heat-4: #FFD58E;
+}
+
+body { font-feature-settings: "ss01"; }
+
+/* ============================================================== ورود ==== */
+
+.adm-gate {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(20px, 5vw, 64px);
+  padding: 24px clamp(16px, 5vw, 70px);
+  overflow: hidden;
+  background:
+    radial-gradient(900px 560px at 85% -10%, rgba(238, 176, 93, .30), transparent 60%),
+    radial-gradient(760px 520px at 0% 100%, rgba(3, 159, 184, .16), transparent 62%),
+    var(--bg);
+}
+.adm-gate-blob { position: absolute; border-radius: 50%; filter: blur(8px); pointer-events: none; animation: apDrift 14s ease-in-out infinite; }
+.adm-gate-blob.b1 { width: 260px; height: 260px; top: -80px; inset-inline-start: 6%; background: radial-gradient(circle, rgba(238,176,93,.7), transparent 70%); }
+.adm-gate-blob.b2 { width: 220px; height: 220px; bottom: -60px; inset-inline-end: 10%; background: radial-gradient(circle, rgba(123,183,109,.5), transparent 70%); animation-delay: -5s; }
+.adm-gate-blob.b3 { width: 180px; height: 180px; top: 46%; inset-inline-start: -50px; background: radial-gradient(circle, rgba(3,159,184,.45), transparent 70%); animation-delay: -9s; }
+@keyframes apDrift { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(24px,-30px) scale(1.12); } }
+
+.adm-gate-art {
+  position: relative; z-index: 1;
+  order: 2;
+  align-self: center;
+  max-width: 470px;
+  padding: 34px 30px 30px;
+  border-radius: 32px;
+  color: #fff;
+  background:
+    radial-gradient(420px 260px at 100% 0%, rgba(238,176,93,.55), transparent 62%),
+    radial-gradient(380px 260px at 0% 100%, rgba(3,159,184,.40), transparent 60%),
+    linear-gradient(155deg, #A20222 0%, #65081A 100%);
+  box-shadow: 10px 10px 0 rgba(31,27,24,.12), 0 40px 70px -34px rgba(101,8,26,.75);
+  animation: apRise .7s var(--ap-spring) both;
+}
+.adm-gate-art h2 { margin: 6px 0 18px; font-size: clamp(26px, 3vw, 38px); line-height: 1.3; font-weight: 900; }
+.adm-gate-art h2 em { font-style: normal; background: linear-gradient(90deg, #EEB05D, #fff3d6 60%, #EEB05D); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.adm-gate-art ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.adm-gate-art li { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 16px; background: rgba(255,255,255,.13); border: 1.5px solid rgba(255,255,255,.28); font-size: 13.5px; font-weight: 700; backdrop-filter: blur(6px); }
+.adm-gate-art li span { font-size: 18px; }
+.adm-gate-mascot { position: absolute; inset-inline-end: 14px; top: -54px; width: clamp(96px, 11vw, 140px); filter: drop-shadow(0 16px 18px rgba(0,0,0,.35)); animation: apFloat 4.6s ease-in-out infinite; }
+@keyframes apFloat { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+@keyframes apRise { from { opacity: 0; transform: translateY(26px) scale(.96); } }
+
+.adm-gate-card {
+  order: 1; position: relative; z-index: 1;
+  justify-self: center; width: min(440px, 100%);
+  border: 2px solid var(--ap-ink-edge);
+  border-radius: 28px;
+  box-shadow: 9px 9px 0 var(--amber), 0 40px 60px -40px rgba(101,8,26,.5);
+}
+.adm-gate-btn { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--maroon), var(--maroon-900)); box-shadow: 0 8px 0 -2px var(--maroon-900), 0 20px 26px -14px rgba(101,8,26,.7); transition: transform .2s var(--ap-ease), box-shadow .2s var(--ap-ease); }
+.adm-gate-btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.5) 50%, transparent 70%); transform: translateX(120%); transition: transform .7s var(--ap-ease); }
+.adm-gate-btn:hover { transform: translateY(-3px); }
+.adm-gate-btn:hover::after { transform: translateX(-120%); }
+.adm-gate-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 -2px var(--maroon-900); }
+.adm-gate-err:not(:empty) { animation: apShake .4s var(--ap-ease); }
+@keyframes apShake { 20% { transform: translateX(8px); } 40% { transform: translateX(-7px); } 60% { transform: translateX(5px); } 80% { transform: translateX(-3px); } }
+
+@media (max-width: 900px) {
+  .adm-gate { grid-template-columns: 1fr; }
+  .adm-gate-art { display: none; }
+}
+
+/* ============================================================ نوار کناری ==== */
+
+.adm-app { grid-template-columns: 268px minmax(0, 1fr); transition: grid-template-columns .35s var(--ap-ease); }
+.adm-app.collapsed { grid-template-columns: 88px minmax(0, 1fr); }
+
+.adm-side {
+  background:
+    radial-gradient(280px 220px at 100% 0%, rgba(238,176,93,.28), transparent 70%),
+    radial-gradient(260px 240px at 0% 100%, rgba(3,159,184,.22), transparent 70%),
+    linear-gradient(185deg, #8C0A22 0%, #65081A 55%, #3F0511 100%);
+  border-inline-start: 0;
+  color: #fff;
+  padding: 18px 14px 14px;
+  box-shadow: -14px 0 50px -30px rgba(101,8,26,.9);
+  overflow-x: hidden;
+}
+html[data-theme="dark"] .adm-side { background: radial-gradient(280px 220px at 100% 0%, rgba(238,176,93,.18), transparent 70%), linear-gradient(185deg, #2C1230 0%, #1B1220 100%); }
+
+.adm-brand { position: relative; padding: 4px 4px 14px; border-bottom: 1.5px dashed rgba(255,255,255,.22); }
+.adm-brand-logo { border: 2px solid #fff; box-shadow: 3px 3px 0 var(--amber); border-radius: 16px; transition: transform .35s var(--ap-spring); }
+.adm-brand:hover .adm-brand-logo { transform: rotate(-7deg) scale(1.07); }
+.adm-brand-text b, html[data-theme="dark"] .adm-brand-text b { color: #fff; font-weight: 900; }
+.adm-brand-text small { color: var(--amber); font-weight: 700; }
+
+.adm-collapse {
+  margin-inline-start: auto; flex: none;
+  width: 30px; height: 30px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,.3);
+  background: rgba(255,255,255,.1); color: #fff; font-size: 16px; font-weight: 900; line-height: 1;
+  display: grid; place-items: center; cursor: pointer;
+  transition: background .2s, transform .35s var(--ap-ease);
+}
+.adm-collapse:hover { background: rgba(255,255,255,.25); }
+.adm-app.collapsed .adm-collapse { transform: rotate(180deg); }
+
+.adm-nav { gap: 6px; margin-top: 6px; }
+.adm-nav button {
+  position: relative; color: rgba(255,255,255,.82); border-radius: 16px; border: 1.5px solid transparent;
+  transition: transform .25s var(--ap-ease), background .2s, color .2s, box-shadow .25s;
+}
+.adm-nav button:hover, html[data-theme="dark"] .adm-nav button:hover { background: rgba(255,255,255,.12); color: #fff; transform: translateX(-4px); }
+.adm-nav button.active {
+  background: linear-gradient(135deg, #FFD58E, var(--amber)); color: var(--maroon-900); font-weight: 900;
+  border-color: rgba(255,255,255,.65);
+  box-shadow: 4px 4px 0 rgba(0,0,0,.28), 0 12px 22px -12px rgba(0,0,0,.6);
+  transform: none;
+}
+.adm-nav button.active span { color: var(--maroon-900); }
+.adm-nav button::after { content: attr(data-key); position: absolute; inset-inline-start: 10px; font-size: 10px; font-weight: 800; opacity: 0; color: currentColor; transition: opacity .2s; }
+.adm-nav button:hover::after { opacity: .55; }
+.adm-badge { position: static; margin-inline-start: auto; background: #fff; color: var(--maroon); border: 2px solid var(--maroon); animation: apPulse 1.8s ease-in-out infinite; }
+.adm-nav button.active .adm-badge { background: var(--maroon); color: #fff; border-color: #fff; }
+@keyframes apPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+
+.adm-side-foot { border-top: 1.5px dashed rgba(255,255,255,.22); padding-top: 12px; }
+.adm-side-link { background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.25); color: #fff; border-radius: 14px; transition: background .2s, transform .2s var(--ap-ease); }
+.adm-side-link:hover { background: rgba(255,255,255,.22); transform: translateY(-2px); }
+
+/* حالت جمع‌شده */
+.adm-app.collapsed .adm-side { padding-inline: 12px; align-items: center; }
+.adm-app.collapsed .adm-brand-text,
+.adm-app.collapsed .adm-nav button > span,
+.adm-app.collapsed .adm-side-link .adm-side-txt { display: none; }
+.adm-app.collapsed .adm-brand { flex-direction: column; gap: 10px; }
+.adm-app.collapsed .adm-collapse { margin: 0; }
+.adm-app.collapsed .adm-nav { width: 100%; }
+.adm-app.collapsed .adm-nav button { justify-content: center; padding-inline: 0; }
+.adm-app.collapsed .adm-nav button::after { display: none; }
+.adm-app.collapsed .adm-badge { position: absolute; top: 2px; inset-inline-end: 2px; min-width: 18px; height: 18px; font-size: 10px; padding: 0 4px; }
+.adm-app.collapsed .adm-side-foot { width: 100%; }
+.adm-app.collapsed .adm-side-link { padding-inline: 0; text-align: center; }
+
+@media (max-width: 860px) {
+  .adm-app, .adm-app.collapsed { grid-template-columns: 1fr; }
+  .adm-collapse { display: none; }
+}
+
+/* ============================================================ نوار بالا ==== */
+
+.adm-top { background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); border-bottom: 2px solid var(--line); }
+.adm-top::after { content: ""; position: absolute; inset-inline: 0; bottom: -2px; height: 3px; background: var(--grad-rainbow); opacity: .85; }
+.adm-top-titles h1 { font-family: "Baloo Bhaijaan 2", "Vazirmatn", sans-serif; font-size: 22px; background: linear-gradient(90deg, var(--maroon-900), var(--maroon) 50%, var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html[data-theme="dark"] .adm-top-titles h1 { background: linear-gradient(90deg, #FFD58E, var(--amber)); -webkit-background-clip: text; background-clip: text; }
+
+.adm-cmd-btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 12px; min-width: 210px;
+  border-radius: 14px; border: 2px solid var(--line-strong); background: var(--panel); color: var(--muted);
+  font-size: 12.5px; font-weight: 700; cursor: pointer;
+  transition: border-color .2s, box-shadow .2s, transform .2s var(--ap-ease);
+}
+.adm-cmd-btn:hover { border-color: var(--amber); box-shadow: 3px 3px 0 var(--amber); transform: translateY(-2px); color: var(--ink); }
+.adm-cmd-txt { flex: 1; text-align: start; }
+kbd { font-family: inherit; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 7px; border: 1.5px solid var(--line-strong); background: var(--panel-2); color: var(--ink-2); box-shadow: 0 2px 0 var(--line-strong); }
+
+.adm-bell { position: relative; width: 42px; height: 42px; border-radius: 14px; border: 2px solid var(--line-strong); background: var(--panel); font-size: 18px; cursor: pointer; transition: transform .25s var(--ap-spring), border-color .2s; }
+.adm-bell:hover { transform: rotate(-12deg) scale(1.06); border-color: var(--amber); }
+.adm-bell b { position: absolute; top: -7px; inset-inline-end: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; display: grid; place-items: center; background: var(--maroon); color: #fff; font-size: 10.5px; font-weight: 900; border: 2px solid var(--panel); animation: apPulse 1.8s ease-in-out infinite; }
+.adm-bell b[hidden] { display: none; }
+.adm-bell.ring { animation: apRing 1s var(--ap-ease); }
+@keyframes apRing { 10%,30%,50% { transform: rotate(14deg); } 20%,40% { transform: rotate(-14deg); } 60%,100% { transform: rotate(0); } }
+
+.adm-live { border: 2px solid var(--green-light); background: color-mix(in srgb, var(--green-light) 18%, var(--panel)); border-radius: 999px; }
+.adm-live i { box-shadow: 0 0 0 0 rgba(43,106,15,.6); animation: apLive 2s ease-out infinite; }
+@keyframes apLive { 0% { box-shadow: 0 0 0 0 rgba(43,106,15,.55); } 80%,100% { box-shadow: 0 0 0 9px rgba(43,106,15,0); } }
+
+@media (max-width: 1180px) { .adm-cmd-btn { min-width: 0; } .adm-cmd-txt, .adm-cmd-btn kbd { display: none; } .adm-cmd-btn { width: 42px; padding: 0; justify-content: center; } }
+
+/* ================================================================ کارت‌ها ==== */
+
+.adm-content { padding: 22px 24px 48px; gap: 18px; }
+.adm-card {
+  border: 2px solid var(--line-strong); border-radius: 24px; padding: 18px 20px;
+  transition: transform .3s var(--ap-ease), box-shadow .3s var(--ap-ease), border-color .3s;
+}
+.adm-card:hover { border-color: var(--amber); box-shadow: 5px 5px 0 color-mix(in srgb, var(--amber) 70%, transparent), var(--shadow); }
+.adm-card-title { font-family: "Baloo Bhaijaan 2", "Vazirmatn", sans-serif; font-size: 16px; }
+.adm-card-title .ico { border-radius: 14px; transition: transform .35s var(--ap-spring); }
+.adm-card:hover .adm-card-title .ico { transform: rotate(-10deg) scale(1.12); }
+
+/* ---- کارت‌های آماری ---- */
+.adm-kpis { gap: 14px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.adm-kpi {
+  padding: 16px 16px 14px; border-radius: 22px; border: 2px solid var(--ap-ink-edge);
+  background:
+    radial-gradient(180px 120px at 0% 0%, color-mix(in srgb, var(--amber) 16%, transparent), transparent 70%),
+    var(--panel);
+  box-shadow: 4px 4px 0 var(--kpi-shadow, var(--amber));
+  transition: transform .3s var(--ap-spring), box-shadow .3s var(--ap-ease);
+}
+.adm-kpi:nth-child(6n+1) { --kpi-shadow: var(--green-light); }
+.adm-kpi:nth-child(6n+2) { --kpi-shadow: var(--teal); }
+.adm-kpi:nth-child(6n+3) { --kpi-shadow: var(--maroon); }
+.adm-kpi:nth-child(6n+4) { --kpi-shadow: var(--amber); }
+.adm-kpi:nth-child(6n+5) { --kpi-shadow: #7B54C9; }
+.adm-kpi:nth-child(6n+6) { --kpi-shadow: var(--rose); }
+.adm-kpi:hover { transform: translateY(-6px) rotate(-.5deg); box-shadow: 7px 7px 0 var(--kpi-shadow, var(--amber)), 0 24px 32px -22px rgba(101,8,26,.5); }
+.adm-kpi::after { width: 120px; height: 120px; inset: auto -30px -50px auto; opacity: .16; transition: transform .6s var(--ap-ease), opacity .3s; }
+.adm-kpi:hover::after { transform: scale(1.35); opacity: .24; }
+.adm-kpi-ico { border-radius: 14px; box-shadow: 0 8px 14px -8px rgba(0,0,0,.45); transition: transform .4s var(--ap-spring); }
+.adm-kpi:hover .adm-kpi-ico { transform: scale(1.18) rotate(-10deg); }
+.adm-kpi-value { font-family: "Baloo Bhaijaan 2", "Vazirmatn", sans-serif; font-size: 36px; line-height: 1.05; letter-spacing: -1px; }
+
+/* ---- میان‌بُرهای داشبورد ---- */
+.adm-quick-btn { border: 2px solid var(--line-strong); border-radius: 20px; transition: transform .25s var(--ap-ease), box-shadow .25s, border-color .25s; }
+.adm-quick-btn:hover { transform: translateY(-4px); border-color: var(--amber); box-shadow: 4px 4px 0 var(--amber); }
+.adm-quick-go { transition: transform .25s var(--ap-ease); }
+.adm-quick-btn:hover .adm-quick-go { transform: translateX(-6px); }
+
+/* ============================================== خوش‌آمدگویی داشبورد ==== */
+
+.ap-hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px;
+  padding: 24px 28px; border-radius: 28px; color: #fff;
+  background:
+    radial-gradient(420px 260px at 100% 0%, rgba(238,176,93,.55), transparent 62%),
+    radial-gradient(380px 260px at 0% 100%, rgba(3,159,184,.40), transparent 60%),
+    linear-gradient(155deg, #A20222 0%, #65081A 100%);
+  box-shadow: 8px 8px 0 rgba(31,27,24,.12), 0 34px 60px -34px rgba(101,8,26,.75);
+  animation: apRise .6s var(--ap-spring) both;
+}
+.ap-hero::before { content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%; top: -120px; inset-inline-start: -70px; background: rgba(255,255,255,.08); z-index: -1; }
+.ap-hero::after { content: ""; position: absolute; width: 180px; height: 180px; border-radius: 50%; bottom: -90px; inset-inline-end: 24%; background: rgba(238,176,93,.16); z-index: -1; }
+.ap-hero-eyebrow { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,.16); border: 1.5px solid rgba(255,255,255,.35); font-size: 11.5px; font-weight: 800; }
+.ap-hero h2 { margin: 10px 0 6px; font-family: "Baloo Bhaijaan 2", "Vazirmatn", sans-serif; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.3; font-weight: 800; }
+.ap-hero h2 em { font-style: normal; background: linear-gradient(90deg, #EEB05D, #fff3d6 60%, #EEB05D); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ap-hero p { margin: 0 0 14px; color: rgba(255,255,255,.86); font-size: 13.5px; max-width: 56ch; }
+.ap-hero-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ap-hero-chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 14px; background: rgba(255,255,255,.14); border: 1.5px solid rgba(255,255,255,.3); font-size: 12.5px; font-weight: 700; backdrop-filter: blur(6px); cursor: pointer; font-family: inherit; color: #fff; transition: transform .2s var(--ap-ease), background .2s; }
+.ap-hero-chip b { font-size: 15px; font-weight: 900; color: var(--amber); }
+.ap-hero-chip:hover { transform: translateY(-3px); background: rgba(255,255,255,.26); }
+.ap-hero img { width: clamp(100px, 12vw, 150px); filter: drop-shadow(0 16px 18px rgba(0,0,0,.35)); animation: apFloat 4.6s ease-in-out infinite; }
+@media (max-width: 720px) { .ap-hero { grid-template-columns: 1fr; padding: 20px; } .ap-hero img { display: none; } }
+
+/* ============================================= نقشهٔ حرارتی فعالیت ==== */
+
+.ap-heat-wrap { display: flex; flex-direction: column; gap: 10px; }
+.ap-heat { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: 5px; direction: ltr; }
+.ap-heat i {
+  width: 100%; aspect-ratio: 1; min-width: 14px; border-radius: 6px;
+  background: var(--ap-heat-0); transition: transform .2s var(--ap-spring), box-shadow .2s;
+  animation: apCell .5s var(--ap-ease) both; animation-delay: calc(var(--n) * 6ms);
+}
+.ap-heat i[data-l="1"] { background: var(--ap-heat-1); }
+.ap-heat i[data-l="2"] { background: var(--ap-heat-2); }
+.ap-heat i[data-l="3"] { background: var(--ap-heat-3); }
+.ap-heat i[data-l="4"] { background: var(--ap-heat-4); }
+.ap-heat i.today { outline: 2.5px solid var(--teal); outline-offset: 1px; }
+.ap-heat i:hover { transform: scale(1.35); box-shadow: 0 6px 12px -4px rgba(0,0,0,.4); z-index: 2; position: relative; }
+@keyframes apCell { from { opacity: 0; transform: scale(.4); } }
+.ap-heat-legend { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); font-weight: 700; justify-content: flex-end; }
+.ap-heat-legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; background: var(--ap-heat-0); }
+.ap-heat-legend i[data-l="1"] { background: var(--ap-heat-1); } .ap-heat-legend i[data-l="2"] { background: var(--ap-heat-2); }
+.ap-heat-legend i[data-l="3"] { background: var(--ap-heat-3); } .ap-heat-legend i[data-l="4"] { background: var(--ap-heat-4); }
+
+/* ================================================================= نمودارها ==== */
+
+.adm-chart text { font-size: 15px; fill: var(--ink-2); }
+.adm-chart .bar { fill: url(#proBarGrad) !important; transform-box: fill-box; transform-origin: bottom; animation: apBar .8s var(--ap-ease) both; filter: drop-shadow(0 6px 6px rgba(162,2,34,.22)); }
+.adm-chart .bar:nth-of-type(2n) { animation-delay: .05s; }
+.adm-chart .bar:hover { opacity: 1; filter: brightness(1.12) drop-shadow(0 8px 10px rgba(162,2,34,.35)); }
+@keyframes apBar { from { transform: scaleY(0); } }
+
+.adm-donut circle { transition: stroke-width .25s var(--ap-ease), opacity .25s; animation: apDonut .9s var(--ap-ease) both; }
+.adm-donut circle:hover { stroke-width: 29; }
+@keyframes apDonut { from { opacity: 0; } }
+.adm-donut text.center-num { font-family: "Baloo Bhaijaan 2", "Vazirmatn", sans-serif; font-size: 30px; }
+.adm-donut text.center-lbl { font-size: 12px; }
+
+.adm-hbar-row { grid-template-columns: 44px minmax(0, 1fr); direction: ltr; }
+.adm-hbar-row > div:first-child { direction: rtl; order: 2; }
+.adm-hbar-row .adm-hbar-val { order: 1; text-align: center; padding: 3px 0; border-radius: 10px; background: var(--panel-3); font-size: 12.5px; }
+.adm-hbar-track { height: 12px; background: var(--panel-3); box-shadow: inset 0 2px 3px rgba(0,0,0,.08); direction: rtl; }
+.adm-hbar-fill { position: relative; animation: apGrow .9s var(--ap-ease) both; transform-origin: right; }
+.adm-hbar-fill::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, rgba(255,255,255,.3) 0 6px, transparent 6px 12px); background-size: 17px 17px; animation: apStripes 1s linear infinite; border-radius: inherit; }
+@keyframes apGrow { from { transform: scaleX(0); } }
+@keyframes apStripes { to { background-position: 17px 0; } }
+
+/* =========================================================== فهرست‌ها و جدول ==== */
+
+.adm-list-row { border-radius: 16px; transition: background .2s, transform .2s var(--ap-ease); }
+.adm-list-row:hover { transform: translateX(-3px); }
+.adm-avatar { border: 2px solid var(--panel); box-shadow: 0 0 0 2px var(--amber); }
+.adm-pill { font-weight: 800; }
+
+.adm-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.adm-toolbar .adm-input { flex: 1 1 220px; }
+.ap-chipset { display: inline-flex; gap: 6px; padding: 4px; border-radius: 14px; background: var(--panel-3); }
+.ap-chipset button { border: 0; border-radius: 10px; padding: 6px 12px; font: inherit; font-size: 12px; font-weight: 800; color: var(--ink-2); background: transparent; cursor: pointer; transition: background .2s, color .2s, transform .2s var(--ap-ease); }
+.ap-chipset button:hover { transform: translateY(-1px); }
+.ap-chipset button.on { background: var(--grad-primary); color: #fff; box-shadow: 0 6px 12px -6px rgba(101,8,26,.7); }
+
+.adm-table-wrap { border: 2px solid var(--line-strong); border-radius: 18px; overflow: auto; max-height: 62vh; }
+.adm-table { border-collapse: separate; border-spacing: 0; }
+.adm-table thead th { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--amber) 22%, var(--panel)); cursor: pointer; user-select: none; white-space: nowrap; transition: background .2s; }
+.adm-table thead th:hover { background: color-mix(in srgb, var(--amber) 38%, var(--panel)); }
+.adm-table thead th[data-sort="asc"]::after { content: " ▲"; font-size: 9px; color: var(--maroon); }
+.adm-table thead th[data-sort="desc"]::after { content: " ▼"; font-size: 9px; color: var(--maroon); }
+.adm-table tbody tr { transition: background .15s; }
+.adm-table tbody tr:hover { background: color-mix(in srgb, var(--amber) 16%, transparent); }
+.adm-table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--panel-2) 60%, transparent); }
+.adm-table tbody tr:nth-child(even):hover { background: color-mix(in srgb, var(--amber) 16%, transparent); }
+.ap-count { margin-inline-start: auto; font-size: 12px; font-weight: 800; color: var(--muted); }
+
+/* ======================================================= دکمه‌ها و فرم‌ها ==== */
+
+.adm-btn { position: relative; overflow: hidden; border-radius: 14px; transition: transform .2s var(--ap-ease), box-shadow .2s var(--ap-ease), background .2s; }
+.adm-btn.primary { box-shadow: 0 6px 0 -1px var(--maroon-900), 0 14px 20px -12px rgba(101,8,26,.7); }
+.adm-btn.primary:hover { transform: translateY(-3px); box-shadow: 0 9px 0 -1px var(--maroon-900), 0 20px 24px -12px rgba(101,8,26,.7); }
+.adm-btn.primary:active { transform: translateY(3px); box-shadow: 0 2px 0 -1px var(--maroon-900); }
+.adm-btn.ghost:hover { background: var(--amber); color: #3B0A15; border-color: var(--ap-ink-edge); transform: translateY(-2px); box-shadow: 3px 3px 0 var(--ap-ink-edge); }
+.ap-ripple { position: absolute; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(255,255,255,.55), transparent 70%); transform: scale(0); animation: apRipple .65s var(--ap-ease) forwards; }
+@keyframes apRipple { to { transform: scale(1); opacity: 0; } }
+
+.adm-input, .adm-textarea, .adm-select, .adm-field input, .adm-chat-input { transition: border-color .2s, box-shadow .2s, transform .2s var(--ap-ease); }
+.adm-input:focus, .adm-textarea:focus, .adm-select:focus, .adm-field input:focus, .adm-chat-input:focus { box-shadow: 0 0 0 4px rgba(3,159,184,.2); border-color: var(--teal); }
+.ap-counter { display: block; margin-top: 6px; text-align: end; font-size: 11px; font-weight: 800; color: var(--muted); }
+.ap-counter.warn { color: var(--orange); }
+
+/* ===================================================== محتوا / پشتیبانی ==== */
+
+.adm-chip { transition: transform .2s var(--ap-spring), box-shadow .2s; }
+.adm-chip:hover { transform: translateY(-3px) rotate(-1deg); }
+.adm-chip.active { box-shadow: 3px 3px 0 var(--ap-ink-edge); }
+.adm-thread { transition: transform .2s var(--ap-ease), background .2s, border-color .2s; }
+.adm-thread:hover { transform: translateX(-4px); }
+.adm-bubble { animation: apBubble .4s var(--ap-spring) both; }
+@keyframes apBubble { from { opacity: 0; transform: translateY(8px) scale(.94); } }
+.adm-send { transition: transform .25s var(--ap-spring); }
+.adm-send:hover { transform: scale(1.1) rotate(-8deg); }
+
+.adm-empty-ico { display: inline-block; animation: apFloat 4s ease-in-out infinite; filter: drop-shadow(0 10px 12px rgba(101,8,26,.2)); }
+.adm-alert { border: 2px solid var(--amber); box-shadow: 4px 4px 0 var(--amber); border-radius: 18px; animation: apRise .5s var(--ap-spring) both; }
+.adm-alert-ico { display: inline-block; animation: apRing 2.4s ease-in-out infinite; transform-origin: 50% 10%; }
+
+/* ======================================================= پنجره و اعلان ==== */
+
+.adm-modal { backdrop-filter: blur(7px) saturate(1.2); -webkit-backdrop-filter: blur(7px) saturate(1.2); }
+.adm-modal-card { border-radius: 26px; border: 2px solid var(--ap-ink-edge); box-shadow: 8px 8px 0 var(--amber), 0 40px 60px -30px rgba(0,0,0,.6); }
+
+/* ================================================== جستجو و میان‌بر (Ctrl+K) ==== */
+
+.adm-cmd { position: fixed; inset: 0; z-index: 200; display: grid; justify-items: center; align-items: start; padding: 11vh 16px 16px; background: rgba(40, 6, 14, .5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; transition: opacity .2s; }
+.adm-cmd[hidden] { display: none; }
+.adm-cmd.in { opacity: 1; }
+.adm-cmd-card { width: min(640px, 100%); border-radius: 26px; background: var(--panel); border: 2px solid var(--ap-ink-edge); box-shadow: 8px 8px 0 var(--amber), 0 50px 80px -30px rgba(0,0,0,.7); overflow: hidden; transform: translateY(-14px) scale(.96); transition: transform .35s var(--ap-spring); }
+.adm-cmd.in .adm-cmd-card { transform: none; }
+.adm-cmd-input { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 2px solid var(--line); font-size: 18px; }
+.adm-cmd-input input { flex: 1; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 15px; font-weight: 700; }
+.adm-cmd-list { max-height: min(52vh, 420px); overflow: auto; padding: 8px; }
+.adm-cmd-group { padding: 10px 12px 4px; font-size: 11px; font-weight: 900; color: var(--orange); letter-spacing: .3px; }
+.adm-cmd-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 14px; background: transparent; color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 700; text-align: start; cursor: pointer; }
+.adm-cmd-item .ci-ico { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: var(--panel-3); font-size: 16px; flex: none; }
+.adm-cmd-item small { margin-inline-start: auto; color: var(--muted); font-size: 11px; font-weight: 700; }
+.adm-cmd-item.sel { background: linear-gradient(135deg, color-mix(in srgb, var(--amber) 40%, var(--panel)), color-mix(in srgb, var(--amber) 18%, var(--panel))); box-shadow: inset 0 0 0 2px var(--amber); }
+.adm-cmd-empty { padding: 28px 16px; text-align: center; color: var(--muted); font-weight: 700; }
+.adm-cmd-foot { display: flex; gap: 16px; flex-wrap: wrap; padding: 10px 16px; border-top: 2px solid var(--line); background: var(--panel-2); font-size: 11px; font-weight: 700; color: var(--muted); }
+.adm-cmd-foot kbd { margin-inline: 2px; }
+
+/* ==================================================== اعلان‌های درون‌برنامه ==== */
+
+.adm-toast { border-radius: 16px; border: 2px solid var(--ap-ink-edge); box-shadow: 4px 4px 0 var(--amber); }
+
+/* ================================================================ ورود نرم ==== */
+
+.ap-reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s var(--ap-ease), transform .55s var(--ap-ease); transition-delay: var(--ap-d, 0ms); }
+.ap-reveal.ap-in { opacity: 1; transform: none; }
+
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .ap-reveal { opacity: 1; transform: none; }
+}
+
+/* ===== اصلاحات نهایی چیدمان ===== */
+.adm-kpis:has(> :nth-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.adm-kpis:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .adm-kpis:has(> :nth-child(n)) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 520px) { .adm-kpis:has(> :nth-child(n)) { grid-template-columns: 1fr !important; } }
+
+.ap-heat { width: fit-content; max-width: 100%; margin-inline: auto; gap: 6px; grid-template-columns: repeat(14, 22px) !important; }
+.ap-heat i { width: 22px; height: 22px; min-width: 0; aspect-ratio: auto; border-radius: 7px; }
+.ap-heat-wrap { align-items: center; }
+.ap-heat-legend { align-self: flex-end; }
+
+.adm-chart text { font-size: 13px; }
+
+.adm-gate-art { width: min(470px, 100%); justify-self: center; padding-top: 76px; }
+.adm-gate-mascot { top: -46px; inset-inline-end: auto; inset-inline-start: 22px; }
+
+.adm-cmd-input input, .adm-cmd-input input:focus { border: 0 !important; box-shadow: none !important; outline: 0 !important; background: transparent !important; padding: 0 !important; }
+
+/* ===== تم تاریک: پس‌زمینهٔ صفحه (design-system.css آن را روشن نگه می‌داشت) ===== */
+html[data-theme="dark"] body { background-color: var(--bg); background-image: var(--bg-mesh); color: var(--ink); }
+html[data-theme="dark"] .adm-alert { background: color-mix(in srgb, var(--amber) 16%, var(--panel)); color: var(--ink); }
+html[data-theme="dark"] .adm-alert b { color: var(--amber); }
+html[data-theme="dark"] .adm-gate { background: var(--bg-mesh), var(--bg); }
+
+/* =====================================================================
+ * نسخهٔ شیشه‌ای (Glassmorphism) — همان پالت مونیو
+ * ===================================================================== */
+:root {
+  --ag-fill: linear-gradient(135deg, rgba(255,255,255,.66), rgba(255,255,255,.34));
+  --ag-edge: rgba(255,255,255,.72);
+  --ag-blur: blur(22px) saturate(1.7);
+  --ag-shadow: 0 10px 34px -10px rgba(101,8,26,.22), 0 2px 6px rgba(101,8,26,.05);
+  --ag-shadow-lg: 0 26px 60px -22px rgba(101,8,26,.38);
+  --ag-inset: inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.25);
+  --ap-ink-edge: rgba(255,255,255,.8);
+}
+html[data-theme="dark"] {
+  --ag-fill: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+  --ag-edge: rgba(255,255,255,.16);
+  --ag-shadow: 0 10px 34px -10px rgba(0,0,0,.6);
+  --ag-shadow-lg: 0 26px 60px -22px rgba(0,0,0,.7);
+  --ag-inset: inset 0 1px 0 rgba(255,255,255,.14);
+  --ap-ink-edge: rgba(255,255,255,.2);
+}
+
+html:not([data-theme="dark"]) body {
+  background-color: #F5EAE0 !important;
+  background-image:
+    radial-gradient(60vw 60vw at 92% -12%, rgba(238,176,93,.55), transparent 62%),
+    radial-gradient(52vw 52vw at -6% 8%, rgba(3,159,184,.34), transparent 62%),
+    radial-gradient(56vw 56vw at 104% 104%, rgba(162,2,34,.28), transparent 62%),
+    radial-gradient(46vw 46vw at -4% 104%, rgba(64,26,135,.24), transparent 62%),
+    radial-gradient(34vw 34vw at 52% 48%, rgba(123,183,109,.20), transparent 62%) !important;
+  background-attachment: fixed !important; background-size: auto !important;
+}
+html[data-theme="dark"] body {
+  background-color: #1B1220 !important;
+  background-image:
+    radial-gradient(55vw 55vw at 92% -12%, rgba(162,2,34,.45), transparent 62%),
+    radial-gradient(50vw 50vw at -6% 8%, rgba(3,159,184,.28), transparent 62%),
+    radial-gradient(52vw 52vw at 104% 104%, rgba(64,26,135,.45), transparent 62%),
+    radial-gradient(40vw 40vw at 0% 104%, rgba(210,103,7,.25), transparent 62%) !important;
+  background-attachment: fixed !important; background-size: auto !important;
+}
+body::before, body::after { content: ""; position: fixed; z-index: -1; pointer-events: none; border-radius: 50%; filter: blur(46px); opacity: .5; }
+body::before { width: 38vmax; height: 38vmax; top: -12vmax; inset-inline-start: 8vw; background: radial-gradient(circle at 35% 35%, #EEB05D, transparent 68%); animation: apOrbA 26s ease-in-out infinite; }
+body::after { width: 34vmax; height: 34vmax; bottom: -12vmax; inset-inline-end: 4vw; background: radial-gradient(circle at 60% 60%, #039FB8, transparent 68%); animation: apOrbB 32s ease-in-out infinite; }
+@keyframes apOrbA { 50% { transform: translate(8vw,10vh) scale(1.15); } }
+@keyframes apOrbB { 50% { transform: translate(-9vw,-8vh) scale(1.12); } }
+
+.adm-card, .adm-kpi, .adm-quick-btn, .adm-top, .adm-gate-card, .adm-cmd-card, .adm-modal-card,
+.adm-table-wrap, .adm-alert, .adm-cmd-btn, .adm-bell, .adm-toast, .adm-thread, .adm-list-row {
+  background: var(--ag-fill) !important;
+  -webkit-backdrop-filter: var(--ag-blur) !important; backdrop-filter: var(--ag-blur) !important;
+  border: 1px solid var(--ag-edge) !important;
+  box-shadow: var(--ag-shadow), var(--ag-inset) !important;
+}
+.adm-card { border-radius: 28px !important; }
+.adm-kpi { border-radius: 26px !important; }
+.adm-card:hover { box-shadow: var(--ag-shadow-lg), var(--ag-inset) !important; border-color: var(--ag-edge) !important; }
+.adm-kpi:hover { box-shadow: var(--ag-shadow-lg), var(--ag-inset) !important; }
+.adm-kpi::after { background: var(--kpi-shadow, #EEB05D) !important; opacity: .24; filter: blur(5px); }
+.adm-top { margin: 14px 18px 0; border-radius: 26px !important; border-bottom: 1px solid var(--ag-edge) !important; position: sticky; top: 14px; z-index: 40; }
+.adm-top::after { display: none !important; }
+.adm-content { padding: 18px 18px 48px; }
+
+/* نوار کناری: شیشهٔ عنابی */
+.adm-app { padding: 14px; gap: 14px; }
+.adm-side {
+  border-radius: 30px; height: calc(100vh - 28px); position: sticky; top: 14px;
+  background:
+    radial-gradient(280px 220px at 100% 0%, rgba(238,176,93,.5), transparent 70%),
+    radial-gradient(260px 240px at 0% 100%, rgba(3,159,184,.35), transparent 70%),
+    linear-gradient(185deg, rgba(162,2,34,.88), rgba(101,8,26,.9)) !important;
+  -webkit-backdrop-filter: var(--ag-blur); backdrop-filter: var(--ag-blur);
+  border: 1px solid rgba(255,255,255,.35) !important;
+  box-shadow: 0 30px 60px -24px rgba(101,8,26,.75), inset 0 1px 0 rgba(255,255,255,.35) !important;
+}
+html[data-theme="dark"] .adm-side { background: radial-gradient(280px 220px at 100% 0%, rgba(238,176,93,.2), transparent 70%), linear-gradient(185deg, rgba(60,20,60,.8), rgba(27,18,32,.85)) !important; }
+.adm-nav button.active { background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(238,176,93,.9)) !important; }
+@media (max-width: 860px) {
+  .adm-app { padding: 10px; gap: 10px; }
+  .adm-side { position: fixed !important; top: 10px !important; bottom: 10px; height: auto !important; inset-inline-start: 10px; width: 264px; border-radius: 26px; z-index: 60; }
+  .adm-top { position: sticky; top: 8px; margin: 0; }
+  .adm-content { padding: 14px 0 40px; }
+}
+
+/* ورود */
+.adm-gate { background: transparent !important; }
+.adm-gate-card { border-radius: 34px !important; box-shadow: var(--ag-shadow-lg), var(--ag-inset) !important; }
+.adm-gate-art { background:
+    radial-gradient(420px 260px at 100% 0%, rgba(238,176,93,.75), transparent 62%),
+    radial-gradient(380px 260px at 0% 100%, rgba(3,159,184,.55), transparent 60%),
+    linear-gradient(155deg, rgba(162,2,34,.92), rgba(101,8,26,.88));
+  border: 1px solid rgba(255,255,255,.35); box-shadow: 0 40px 80px -30px rgba(101,8,26,.75), inset 0 1px 0 rgba(255,255,255,.4); }
+
+/* جستجوی سریع */
+.adm-cmd { background: rgba(59,10,21,.4); }
+.adm-cmd-card { border-radius: 30px !important; background: var(--ag-fill) !important; }
+.adm-cmd-foot { background: rgba(255,255,255,.35); }
+.adm-cmd-item.sel { background: rgba(238,176,93,.45); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7); }
+
+/* جدول و ورودی‌ها */
+.adm-table-wrap { border-radius: 24px !important; }
+/* روی گوشی جدول افقی اسکرول می‌شود؛ سایهٔ لبه نشان می‌دهد محتوای بیشتری هست */
+@media (max-width: 760px) {
+  .adm-table-wrap {
+    box-shadow: inset 14px 0 12px -14px rgba(101, 8, 26, .38), inset -14px 0 12px -14px rgba(101, 8, 26, .38);
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+.adm-table thead th { background: rgba(255,255,255,.55) !important; backdrop-filter: blur(12px); }
+html[data-theme="dark"] .adm-table thead th { background: rgba(255,255,255,.08) !important; }
+.adm-table tbody tr:nth-child(even) { background: rgba(255,255,255,.22); }
+.adm-input, .adm-textarea, .adm-select, .adm-field input, .adm-chat-input {
+  background: rgba(255,255,255,.55) !important; border: 1px solid rgba(255,255,255,.85) !important; border-radius: 14px !important;
+  box-shadow: inset 0 2px 5px rgba(101,8,26,.07) !important; backdrop-filter: blur(10px);
+}
+html[data-theme="dark"] .adm-input, html[data-theme="dark"] .adm-textarea, html[data-theme="dark"] .adm-select, html[data-theme="dark"] .adm-field input, html[data-theme="dark"] .adm-chat-input { background: rgba(255,255,255,.07) !important; border-color: rgba(255,255,255,.18) !important; }
+.adm-btn.primary { background: linear-gradient(135deg, #A20222, #D26707) !important; border: 1px solid rgba(255,255,255,.5) !important; box-shadow: 0 12px 26px -10px rgba(162,2,34,.65), inset 0 1px 0 rgba(255,255,255,.45) !important; }
+.adm-btn.ghost { background: rgba(255,255,255,.5) !important; border: 1px solid rgba(255,255,255,.8) !important; backdrop-filter: blur(10px); }
+html[data-theme="dark"] .adm-btn.ghost { background: rgba(255,255,255,.08) !important; border-color: rgba(255,255,255,.2) !important; }
+.adm-chip { backdrop-filter: blur(10px); }
+.ap-hero { border: 1px solid rgba(255,255,255,.35); box-shadow: 0 34px 70px -28px rgba(101,8,26,.7), inset 0 1px 0 rgba(255,255,255,.4); background:
+    radial-gradient(420px 260px at 100% 0%, rgba(238,176,93,.8), transparent 62%),
+    radial-gradient(380px 260px at 0% 100%, rgba(3,159,184,.55), transparent 60%),
+    linear-gradient(155deg, rgba(162,2,34,.94), rgba(101,8,26,.9)); }
+html[data-theme="dark"] body { color: var(--ink); }

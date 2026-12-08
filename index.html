@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#FFF1D9">
+<title>مونیو | سواد مالی برای کودکان و نوجوانان و مدیریت پول</title>
+<meta name="description" content="مونیو؛ برنامهٔ فارسی آموزش سواد مالی برای ۸ تا ۱۸ سال، همراه با مدیریت پرتفوی و ثبت خرج و درآمد. ۳ فصل و ۳۰ درس با ویدیو، خلاصه و آزمون.">
+<meta property="og:title" content="مونیو | پولت رو باهوش خرج کن!">
+<meta property="og:description" content="آموزش سواد مالی، مدیریت پرتفوی و ثبت خرج و درآمد؛ همه در یک برنامهٔ فارسی.">
+<meta property="og:image" content="assets/landing/monio-logo.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="css/fonts.css?v=20261115a">
+<link rel="stylesheet" href="css/cursor.css?v=20261206c">
+<!-- فونت لالزار: از گوگل‌فونت بارگذاری می‌شود؛ برای کار آفلاین فایل Lalezar-Regular.woff2 را در assets/fonts بگذارید -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&display=swap">
+<style>
+@font-face { font-family: "Lalezar Local"; font-style: normal; font-weight: 400; font-display: swap; src: local("Lalezar"), local("Lalezar-Regular"), url("assets/fonts/Lalezar-Regular.woff2") format("woff2"), url("assets/fonts/Lalezar-Regular.ttf") format("truetype"); }
+:root {
+  --base: #FFF1D9;
+  --ink: #131E49;
+  --ink-2: #4B5679;
+  --blue: #2457E6;
+  --violet: #6B4DF0;
+  --teal: #10B5C9;
+  --sun: #FFC21A;
+  --pink: #FF6B8B;
+  --navy: #0E1745;
+  --font: "Lalezar", "Lalezar Local", "Vazirmatn", "Tahoma", sans-serif;
+  --font-display: "Lalezar", "Lalezar Local", "Vazirmatn", "Tahoma", sans-serif;
+  --glass: linear-gradient(135deg, rgba(255,255,255,.72), rgba(255,255,255,.34));
+  --glass-border: rgba(255,255,255,.78);
+  --glass-shadow: 0 10px 40px -12px rgba(36,50,120,.22), inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.3);
+  --r: 24px;
+  --r-lg: 36px;
+  --max: 1160px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; overflow-x: hidden; font-size: 112.5%; font-synthesis: none; }
+body {
+  margin: 0; font-family: var(--font); font-size: 1rem; line-height: 1.95; color: var(--ink);
+  background: var(--base); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+p { margin: 0; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.35; margin: 0; letter-spacing: 0; }
+.wrap { width: min(var(--max), 100% - 40px); margin-inline: auto; position: relative; }
+
+/* ---------- پس‌زمینهٔ مش ---------- */
+.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--base); }
+.orb { position: absolute; border-radius: 50%; will-change: transform; }
+.o1 { width: 62vmax; height: 62vmax; top: -22vmax; inset-inline-start: -18vmax; background: radial-gradient(circle, rgba(36,87,230,.50), rgba(36,87,230,0) 66%); animation: drift1 26s ease-in-out infinite; }
+.o2 { width: 54vmax; height: 54vmax; top: 6vmax; inset-inline-end: -20vmax; background: radial-gradient(circle, rgba(255,107,139,.42), rgba(255,107,139,0) 66%); animation: drift2 30s ease-in-out infinite; }
+.o3 { width: 58vmax; height: 58vmax; bottom: -26vmax; inset-inline-start: 6vmax; background: radial-gradient(circle, rgba(16,181,201,.40), rgba(16,181,201,0) 66%); animation: drift1 34s ease-in-out infinite reverse; }
+.o4 { width: 42vmax; height: 42vmax; top: 38vh; inset-inline-end: 8vmax; background: radial-gradient(circle, rgba(255,194,26,.55), rgba(255,194,26,0) 66%); animation: drift2 28s ease-in-out infinite reverse; }
+@keyframes drift1 { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(6vmax,5vmax,0) scale(1.12); } }
+@keyframes drift2 { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-6vmax,4vmax,0) scale(1.08); } }
+.grain { position: absolute; inset: 0; opacity: .5; background-image: radial-gradient(rgba(19,30,73,.06) 1px, transparent 1px); background-size: 22px 22px; mask-image: linear-gradient(#000, transparent 85%); -webkit-mask-image: linear-gradient(#000, transparent 85%); }
+
+/* ---------- شیشه ---------- */
+.glass { background: var(--glass); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); backdrop-filter: blur(20px) saturate(170%); -webkit-backdrop-filter: blur(20px) saturate(170%); }
+.glass-dark { background: linear-gradient(135deg, rgba(20,30,82,.88), rgba(14,23,69,.78)); border: 1px solid rgba(255,255,255,.16); box-shadow: 0 30px 60px -24px rgba(14,23,69,.6), inset 0 1px 0 rgba(255,255,255,.18); backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%); color: #fff; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: rgba(255,252,245,.9); }
+  .glass-dark { background: #141E52; }
+}
+
+/* ---------- دکمه ---------- */
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; text-decoration: none; cursor: pointer; border: 0; padding: 14px 30px; border-radius: 999px; transition: transform .2s ease, box-shadow .2s ease; -webkit-tap-highlight-color: transparent; overflow: hidden; }
+.btn-primary { color: #fff; background: linear-gradient(135deg, #3A6BFF, #5A3FE6); box-shadow: 0 14px 30px -10px rgba(58,80,230,.65), inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 0 rgba(0,0,0,.12); }
+.btn-primary::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.4) 50%, transparent 70%); transform: translateX(120%); transition: transform .7s ease; }
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 20px 36px -10px rgba(58,80,230,.7), inset 0 1px 0 rgba(255,255,255,.45); }
+.btn-primary:hover::after { transform: translateX(-120%); }
+.btn-primary:active { transform: translateY(1px); }
+.btn-glass { color: var(--ink); background: rgba(255,255,255,.5); border: 1px solid rgba(255,255,255,.85); box-shadow: inset 0 1px 0 #fff, 0 8px 24px -12px rgba(36,50,120,.25); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.btn-glass:hover { background: rgba(255,255,255,.8); transform: translateY(-2px); }
+.btn-sm { padding: 9px 22px; font-size: .95rem; }
+.btn:focus-visible, a:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+
+/* ---------- ناوبار شناور ---------- */
+.top { position: fixed; z-index: 50; top: calc(12px + env(safe-area-inset-top, 0px)); inset-inline: 0; pointer-events: none; }
+.top-in { position: relative; pointer-events: auto; width: min(1100px, 100% - 24px); margin-inline: auto; height: 68px; padding: 0 12px 0 18px; border-radius: 999px; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: linear-gradient(135deg, rgba(255,255,255,.88), rgba(255,255,255,.6)); transition: box-shadow .35s, background .35s, height .35s; }
+.top.scrolled .top-in { height: 60px; background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(255,255,255,.8)); box-shadow: 0 18px 44px -16px rgba(36,50,120,.42), inset 0 1px 0 #fff; }
+.brand { position: relative; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand img { width: 42px; height: 42px; border-radius: 14px; box-shadow: 0 6px 16px -6px rgba(36,50,120,.5), inset 0 0 0 1px rgba(255,255,255,.7); transition: transform .3s ease; }
+.brand:hover img { transform: rotate(-6deg) scale(1.05); }
+.brand b { font-family: var(--font-display); font-size: 1.5rem; line-height: 1; background: linear-gradient(120deg, #2457E6, #7A4DF0 58%, #E04D9B); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nav { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.32); box-shadow: inset 0 1px 0 rgba(255,255,255,.85), inset 0 0 0 1px rgba(255,255,255,.5); }
+.nav a { position: relative; text-decoration: none; font-weight: 600; font-size: .93rem; color: var(--ink-2); padding: 6px 16px; border-radius: 999px; transition: background .22s, color .22s, transform .22s, box-shadow .22s; }
+.nav a:hover { background: rgba(255,255,255,.95); color: var(--blue); transform: translateY(-1px); box-shadow: 0 8px 18px -10px rgba(36,50,120,.5); }
+.top-actions .btn-primary { box-shadow: 0 10px 24px -10px rgba(58,80,230,.8), inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 4px rgba(58,80,230,.1); }
+
+/* ---------- قهرمان ---------- */
+.hero { padding: 150px 0 90px; position: relative; overflow-x: clip; }
+.hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 40px; }
+.bubble { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 6px 18px 6px 8px; font-weight: 600; font-size: .92rem; }
+.bubble i { font-style: normal; background: linear-gradient(135deg, var(--sun), #FF9F1A); border-radius: 999px; padding: 0 12px; font-family: var(--font-display); color: var(--navy); }
+.hero h1 { font-size: clamp(2.6rem, 6.4vw, 4.7rem); color: var(--navy); margin: 24px 0 18px; font-weight: 800; }
+.grad { background: linear-gradient(120deg, #2457E6 10%, #7A4DF0 60%, #E04D9B 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 2px; }
+.lead { font-size: 1.15rem; color: var(--ink-2); max-width: 34em; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 38px; }
+.stat { border-radius: 20px; padding: 8px 16px; display: flex; align-items: baseline; gap: 8px; }
+.stat b { font-family: var(--font); font-weight: 400; font-size: 1.45rem; line-height: 1; background: linear-gradient(135deg, var(--blue), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stat span { font-size: .88rem; color: var(--ink-2); font-weight: 600; }
+
+.hero-art { position: relative; display: grid; place-items: center; min-height: 440px; }
+.hero-art .halo { position: absolute; width: 92%; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(from 200deg, rgba(255,194,26,.9), rgba(255,107,139,.7), rgba(122,77,240,.6), rgba(16,181,201,.7), rgba(255,194,26,.9)); filter: blur(46px); opacity: .75; animation: spin 24s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.logo-card { position: relative; width: min(410px, 88%); aspect-ratio: 1; border-radius: 56px; padding: 12px; transform: rotate(3deg); animation: bob 7s ease-in-out infinite; --r0: 3deg; }
+.logo-card img { width: 100%; height: 100%; object-fit: cover; border-radius: 44px; }
+.chip { position: absolute; display: flex; align-items: center; gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; font-weight: 700; font-size: .88rem; white-space: nowrap; animation: bob 6s ease-in-out infinite; }
+.chip em { font-style: normal; font-size: 1.25rem; }
+.c1 { top: 4%; inset-inline-end: -2%; } .c2 { top: 40%; inset-inline-start: -6%; animation-delay: -2s; } .c3 { bottom: 6%; inset-inline-end: 2%; animation-delay: -4s; } .c4 { bottom: 22%; inset-inline-start: -2%; display: none; }
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(var(--r0, 0deg)); } 50% { transform: translateY(-12px) rotate(var(--r0, 0deg)); } }
+.mascot-peek { position: absolute; width: 140px; bottom: -22px; inset-inline-start: 2%; --r0: -6deg; transform: rotate(-6deg); animation: bob 5.5s ease-in-out infinite -1s; filter: drop-shadow(0 16px 14px rgba(14,23,69,.25)); }
+
+/* ---------- عمومی بخش‌ها ---------- */
+section { padding: 84px 0; position: relative; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-display); color: var(--blue); font-weight: 700; font-size: .95rem; padding: 3px 16px; border-radius: 999px; }
+.eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, var(--sun), var(--pink)); }
+.sec-title { font-size: clamp(1.9rem, 4vw, 2.9rem); color: var(--navy); margin: 14px 0 12px; font-weight: 800; }
+.sec-lead { color: var(--ink-2); max-width: 40em; font-size: 1.06rem; }
+
+/* ---------- سه بخش ---------- */
+.part-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 46px; perspective: 1200px; }
+.part { --rx: 0deg; --ry: 0deg; position: relative; display: flex; flex-direction: column; border-radius: var(--r-lg); padding: 20px 22px 24px; text-decoration: none; transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d; transition: transform .25s ease-out, box-shadow .3s; overflow: hidden; }
+.part::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .9; }
+.part.p-blue::before { background: radial-gradient(120% 70% at 50% 0%, rgba(36,87,230,.30), transparent 70%); }
+.part.p-green::before { background: radial-gradient(120% 70% at 50% 0%, rgba(16,181,201,.32), transparent 70%); }
+.part.p-sun::before { background: radial-gradient(120% 70% at 50% 0%, rgba(255,160,26,.38), transparent 70%); }
+.part:hover { box-shadow: 0 30px 60px -22px rgba(36,50,120,.45), inset 0 1px 0 #fff; }
+.badge { align-self: flex-start; background: rgba(255,255,255,.75); border: 1px solid #fff; border-radius: 999px; padding: 2px 14px; font-weight: 700; font-size: .85rem; }
+.part .media { display: block; height: 210px; margin: 6px 0 10px; transform: translateZ(40px); }
+.part .media img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 20px 14px rgba(14,23,69,.25)); }
+.part h3 { font-size: 1.5rem; color: var(--navy); }
+.part p { color: var(--ink-2); font-size: .96rem; margin-top: 6px; }
+.part ul { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.part li { background: rgba(255,255,255,.65); border: 1px solid rgba(255,255,255,.9); border-radius: 999px; padding: 0 12px; font-size: .82rem; font-weight: 600; color: var(--navy); }
+.part .go { margin-top: auto; padding-top: 18px; font-family: var(--font-display); font-weight: 700; color: var(--blue); display: flex; align-items: center; gap: 8px; }
+.part .go span:last-child { transition: transform .25s; } .part:hover .go span:last-child { transform: translateX(-6px); }
+
+/* ---------- دوره: سه فصل متناسب با سن ---------- */
+.chapters { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 46px; }
+/* مسیرِ رنگی که سه فصل را به هم وصل می‌کند (فقط دسکتاپ) */
+.chapters::before { content: ""; position: absolute; top: 50px; inset-inline: 16%; height: 3px; border-radius: 3px; background: linear-gradient(90deg, rgba(255,179,0,.5), rgba(255,107,139,.45) 50%, rgba(36,87,230,.4)); z-index: 0; }
+
+.chap { --c1: #FFB300; --c2: #FF8A1A; --c-soft: rgba(255,187,0,.18);
+  position: relative; z-index: 1; display: flex; flex-direction: column; align-items: stretch;
+  padding: 22px 22px 18px; border-radius: 30px; text-decoration: none; color: var(--ink);
+  background: radial-gradient(130% 78% at 50% 0%, var(--c-soft), transparent 64%), rgba(255,255,255,.88);
+  border: 1px solid #fff;
+  box-shadow: 0 18px 42px -28px rgba(36,50,120,.55), inset 0 1px 0 #fff;
+  transition: transform .3s cubic-bezier(.2,.8,.25,1), box-shadow .3s, border-color .3s; }
+.chap:nth-child(1) { --c1: #FFB300; --c2: #FF7A1A; --c-soft: rgba(255,187,0,.20); }
+.chap:nth-child(2) { --c1: #FF6B8B; --c2: #C73CC0; --c-soft: rgba(255,107,139,.16); }
+.chap:nth-child(3) { --c1: #2457E6; --c2: #10B5C9; --c-soft: rgba(36,87,230,.13); }
+.chap:hover { transform: translateY(-6px); border-color: rgba(255,255,255,.4); box-shadow: 0 32px 60px -30px rgba(36,50,120,.6), inset 0 1px 0 #fff; }
+.chap:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+
+.chap-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.chap-head .num, .chap-head .age { flex: none; }
+.chap .num { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--font); font-size: 1.6rem; font-weight: 800; color: #fff; line-height: 1;
+  background: linear-gradient(150deg, var(--c1), var(--c2));
+  box-shadow: 0 14px 26px -14px rgba(20,30,73,.55), inset 0 2px 0 rgba(255,255,255,.45); }
+.chap .ico { flex: none; margin-inline-start: auto; width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; font-size: 1.45rem;
+  background: linear-gradient(150deg, var(--c-soft), rgba(255,255,255,.96));
+  border: 1px solid rgba(255,255,255,.9); box-shadow: 0 10px 20px -14px rgba(19,30,73,.6), inset 0 1px 0 #fff; }
+.chap .age { display: inline-flex; align-items: center; gap: 5px;
+  font-size: .78rem; font-weight: 800; color: var(--navy); white-space: nowrap;
+  background: linear-gradient(135deg, var(--c-soft), rgba(255,255,255,.95));
+  border: 1px solid rgba(19,30,73,.08); border-radius: 999px; padding: 3px 11px;
+  box-shadow: 0 6px 14px -10px rgba(19,30,73,.6); }
+.chap .age::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: linear-gradient(150deg, var(--c1), var(--c2)); }
+
+.chap h3 { font-family: var(--font-display); font-size: 1.3rem; margin: 18px 0 6px; color: var(--navy); }
+.chap p { color: var(--ink-2); font-size: .93rem; line-height: 1.85; margin: 0; min-height: 3.4em; }
+
+.chap-meta { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: .82rem; font-weight: 700; color: var(--ink-2); }
+.chap-dots { display: inline-flex; gap: 3px; }
+.chap-dots i { width: 7px; height: 7px; border-radius: 50%; background: linear-gradient(150deg, var(--c1), var(--c2)); opacity: .35; }
+.chap-dots i:nth-child(-n+4) { opacity: 1; }
+
+.chap .go { margin-top: auto; padding-top: 13px; border-top: 1px dashed rgba(19,30,73,.14);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-family: var(--font-display); font-weight: 700; color: var(--c2); }
+.chap .go span:last-child { transition: transform .25s; }
+.chap:hover .go span:last-child { transform: translateX(-6px); }
+
+/* بعد از ظاهر شدن با اسکرول، بالا آمدن روی هاور باید سریع و نرم بماند */
+.js .chap.rv.in { transform: none; transition: transform .28s cubic-bezier(.2,.8,.25,1), box-shadow .3s, border-color .3s; }
+.js .chap.rv.in:hover { transform: translateY(-6px); }
+@media (hover: none) { .js .chap.rv.in:hover { transform: none; } }
+
+.chap-note { display: flex; align-items: flex-start; gap: 8px; margin: 18px 0 0; font-size: .88rem; color: var(--ink-2); }
+.chap-note b { color: var(--navy); font-weight: 800; }
+
+@media (max-width: 960px) { .chapters::before { display: none; } }
+
+.lesson { border-radius: var(--r-lg); margin-top: 28px; padding: 48px; display: grid; grid-template-columns: .85fr 1.15fr; gap: 40px; align-items: center; position: relative; overflow: hidden; }
+.lesson::before { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; inset-inline-start: -120px; top: -140px; background: radial-gradient(circle, rgba(90,63,230,.55), transparent 65%); }
+.lesson > * { position: relative; }
+.lesson h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); }
+.lesson .l-txt > p { color: rgba(255,255,255,.78); margin-top: 12px; }
+.lesson .l-img { margin-top: 18px; max-width: 300px; filter: drop-shadow(0 22px 18px rgba(0,0,0,.4)); }
+.steps { display: grid; gap: 12px; counter-reset: s; list-style: none; padding: 0; margin: 0; }
+.steps li { counter-increment: s; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 22px; padding: 16px 20px; display: grid; grid-template-columns: 46px 1fr; gap: 16px; align-items: center; transition: transform .25s, background .25s; }
+.steps li:hover { transform: translateX(-6px); background: rgba(255,255,255,.14); }
+.steps li::before { content: counter(s, persian); font-family: var(--font); font-size: 1.4rem; width: 46px; height: 46px; border-radius: 15px; background: linear-gradient(135deg, var(--sun), #FF9F1A); color: var(--navy); display: grid; place-items: center; font-weight: 800; }
+.steps b { display: block; font-size: 1.05rem; } .steps span { color: rgba(255,255,255,.72); font-size: .93rem; }
+
+/* ---------- امکانات (bento) ---------- */
+.bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; margin-top: 46px; }
+.tile { border-radius: var(--r-lg); padding: 28px; position: relative; overflow: hidden; transition: transform .3s, box-shadow .3s; }
+.tile:hover { transform: translateY(-5px); }
+.tile .ico { width: 54px; height: 54px; display: grid; place-items: center; font-size: 1.7rem; border-radius: 18px; background: rgba(255,255,255,.8); border: 1px solid #fff; box-shadow: 0 8px 18px -8px rgba(36,50,120,.35); margin-bottom: 14px; }
+.tile h3 { font-size: 1.25rem; color: var(--navy); margin-bottom: 4px; }
+.tile p { color: var(--ink-2); font-size: .95rem; max-width: 26em; }
+.tile::after { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%; inset-inline-start: -70px; bottom: -110px; opacity: .5; background: radial-gradient(circle, var(--tc, rgba(36,87,230,.5)), transparent 70%); pointer-events: none; }
+.t1 { grid-column: span 7; --tc: rgba(255,194,26,.8); } .t2 { grid-column: span 5; --tc: rgba(122,77,240,.6); }
+.t3 { grid-column: span 5; --tc: rgba(255,107,139,.6); } .t4 { grid-column: span 7; --tc: rgba(16,181,201,.6); }
+.t5 { grid-column: span 7; --tc: rgba(36,87,230,.55); } .t6 { grid-column: span 5; --tc: rgba(255,160,26,.6); }
+.tile .mini { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.tile .mini span { background: rgba(255,255,255,.7); border: 1px solid #fff; border-radius: 999px; padding: 0 14px; font-size: .85rem; font-weight: 700; }
+
+/* ---------- آواتار ---------- */
+.profiles-card { border-radius: var(--r-lg); padding: 48px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center; overflow: hidden; }
+.avatars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.av { aspect-ratio: 1; border-radius: 28px; overflow: hidden; background: #AF94B9; border: 3px solid rgba(255,255,255,.85); box-shadow: 0 14px 28px -12px rgba(36,50,120,.4); transition: transform .3s; }
+.av img { width: 100%; height: 100%; object-fit: cover; }
+.av:nth-child(odd) { transform: rotate(-3deg); } .av:nth-child(even) { transform: rotate(3deg) translateY(10px); }
+.av:hover { transform: rotate(0) scale(1.1); z-index: 2; }
+
+/* ---------- شروع ---------- */
+.how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 46px; position: relative; }
+.how-i { border-radius: var(--r-lg); padding: 30px 24px; text-align: center; }
+.how-i .n { width: 66px; height: 66px; margin: -62px auto 14px; border-radius: 24px; background: linear-gradient(135deg, var(--sun), #FF9F1A); display: grid; place-items: center; font-family: var(--font); font-weight: 800; font-size: 1.9rem; color: var(--navy); box-shadow: 0 14px 24px -10px rgba(255,150,26,.7), inset 0 1px 0 rgba(255,255,255,.7); }
+.how-i h3 { font-size: 1.25rem; color: var(--navy); } .how-i p { color: var(--ink-2); font-size: .96rem; margin-top: 4px; }
+
+/* ---------- سازندگان ---------- */
+.made-card { border-radius: var(--r-lg); padding: 52px 44px; position: relative; overflow: hidden; }
+.made-card::before { content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%; inset-inline-end: -160px; top: -200px; background: radial-gradient(circle, rgba(122,77,240,.6), transparent 65%); }
+.made-card::after { content: ""; position: absolute; width: 420px; height: 420px; border-radius: 50%; inset-inline-start: -140px; bottom: -200px; background: radial-gradient(circle, rgba(16,181,201,.4), transparent 65%); }
+.made-card > * { position: relative; z-index: 1; }
+.made .eyebrow { color: var(--sun); background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); }
+.made .sec-title { color: #fff; }
+.maker { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; margin: 32px 0 44px; padding: 24px 30px; border-radius: 28px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); }
+.maker img { width: 140px; } .maker h3 { font-size: 1.7rem; } .maker p { color: rgba(255,255,255,.78); margin-top: 4px; }
+.partners-title { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 16px; color: var(--sun); }
+.partners { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.partner { background: linear-gradient(135deg, rgba(255,255,255,.92), rgba(255,255,255,.78)); color: var(--ink); border-radius: 24px; padding: 20px; display: flex; gap: 16px; align-items: center; border: 1px solid #fff; transition: transform .25s; }
+.partner:hover { transform: translateY(-4px); }
+.partner .pl { flex: none; width: 74px; height: 74px; border-radius: 20px; background: #fff; display: grid; place-items: center; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(19,30,73,.1); padding: 8px; }
+.partner .pl img { width: 100%; height: 100%; object-fit: contain; }
+.partner .pl.round { padding: 0; border-radius: 50%; } .partner .pl.round img { object-fit: cover; }
+.partner b { display: block; font-size: 1rem; line-height: 1.6; }
+.partner small { color: var(--ink-2); font-size: .85rem; line-height: 1.6; display: block; margin-top: 2px; }
+
+/* ---------- اشتراک ---------- */
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 44px; align-items: start; }
+.plan { border-radius: var(--r-lg); padding: 28px 26px 26px; position: relative; overflow: hidden; transition: transform .3s ease, box-shadow .35s ease; }
+.plan::before { content: ""; position: absolute; inset-inline: 0; top: 0; height: 4px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.95), transparent); opacity: .85; pointer-events: none; }
+.plan::after { content: ""; position: absolute; width: 260px; height: 260px; border-radius: 50%; inset-inline-start: -90px; bottom: -130px; pointer-events: none; }
+.plan.edu { background: radial-gradient(120% 78% at 92% -12%, rgba(255,194,26,.16), transparent 62%), linear-gradient(165deg, rgba(255,255,255,.97), rgba(255,249,238,.92) 60%, rgba(255,255,255,.86)); border: 1px solid #fff; box-shadow: 0 26px 54px -26px rgba(36,50,120,.36), inset 0 1px 0 #fff; }
+.plan.edu::after { display: none; }
+.plan.edu::before { background: linear-gradient(90deg, transparent, rgba(184,230,46,.95), transparent); opacity: 1; }
+.plan.edu:hover { transform: translateY(-4px); box-shadow: 0 34px 62px -26px rgba(36,50,120,.44), inset 0 1px 0 #fff; }
+.plan.full { background: radial-gradient(110% 76% at 92% -12%, rgba(255,194,26,.24), transparent 62%), linear-gradient(150deg, #22317A, #0E1745 72%); border: 1px solid rgba(255,255,255,.18); color: #fff; box-shadow: 0 30px 62px -28px rgba(14,23,69,.8), inset 0 1px 0 rgba(255,255,255,.2), 0 0 0 1px rgba(255,194,26,.18); }
+.plan.full:hover { transform: translateY(-4px); box-shadow: 0 38px 70px -28px rgba(14,23,69,.85), inset 0 1px 0 rgba(255,255,255,.24), 0 0 0 1px rgba(255,194,26,.3); }
+.plan.full::after { display: none; }
+.plan.full::before { background: linear-gradient(90deg, transparent, rgba(255,194,26,.95), transparent); opacity: 1; }
+.plan-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; position: relative; }
+.plan-ico { width: 38px; height: 38px; border-radius: 13px; display: grid; place-items: center; font-size: 1.05rem; line-height: 1; }
+.plan.edu .plan-ico { background: linear-gradient(135deg, #CFF56F, #8FD31B); box-shadow: 0 10px 20px -12px rgba(140,200,20,.95), inset 0 1px 0 rgba(255,255,255,.7); }
+.plan.full .plan-ico { background: linear-gradient(135deg, #FFE07A, #FFA81A); box-shadow: 0 10px 22px -12px rgba(255,168,26,.95), inset 0 1px 0 rgba(255,255,255,.8); }
+.plan-name { font-family: var(--font-display); font-size: 1.42rem; font-weight: 700; padding: 3px 26px; border-radius: 999px; letter-spacing: .2px; }
+.plan.edu .plan-name { background: linear-gradient(135deg, #B8E62E, #8FD31B); color: #0E1745; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 10px 22px -12px rgba(140,200,20,.9); }
+.plan.full .plan-name { background: rgba(255,255,255,.08); color: var(--sun); box-shadow: inset 0 0 0 2px rgba(255,194,26,.4); }
+.plan-badge { margin-inline-start: auto; font-family: var(--font); font-size: .75rem; font-weight: 700; color: #0E1745; background: linear-gradient(135deg, #FFE587, #FFB01A); padding: 3px 12px; border-radius: 999px; box-shadow: 0 8px 18px -10px rgba(255,176,26,.95); }
+.plan-sub { font-size: .92rem; color: var(--ink-2); position: relative; margin: 0 0 16px; }
+.plan.full .plan-sub { color: rgba(255,255,255,.78); }
+.plan-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; position: relative; }
+.plan-row { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; background: rgba(255,255,255,.82); border: 1px solid #fff; border-radius: 18px; padding: 10px 16px; transition: background .25s, box-shadow .25s, transform .25s; }
+.plan-row:hover { background: #fff; transform: translateY(-1px); box-shadow: 0 14px 26px -18px rgba(36,50,120,.75); }
+.plan.full .plan-row { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.14); }
+.plan.full .plan-row:hover { background: rgba(255,255,255,.13); box-shadow: 0 14px 28px -18px rgba(0,0,0,.85); }
+.plan-row.hot { position: relative; background: linear-gradient(100deg, rgba(255,194,26,.18), rgba(255,255,255,.9) 58%); border-color: rgba(255,194,26,.4); box-shadow: 0 16px 30px -22px rgba(255,160,26,.85); }
+.plan-row.hot .plan-price { color: #A96C00; }
+.plan.full .plan-row.hot { background: linear-gradient(100deg, rgba(255,194,26,.2), rgba(255,255,255,.05) 62%); border-color: rgba(255,194,26,.34); box-shadow: 0 16px 34px -22px rgba(255,176,26,.9), inset 0 1px 0 rgba(255,255,255,.14); }
+.plan.full .plan-row.hot .plan-price { color: #FFD65C; }
+.plan-dur { font-weight: 700; font-size: .98rem; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.plan-price { text-align: end; font-family: var(--font-display); font-size: 1.42rem; line-height: 1.45; color: var(--navy); }
+.plan.full .plan-price { color: #fff; }
+.plan-price small { font-family: var(--font); font-size: .78rem; color: var(--ink-2); font-weight: 600; margin-inline-start: 2px; }
+.plan.full .plan-price small { color: rgba(255,255,255,.65); }
+.plan-off { display: block; margin-top: 2px; font-family: var(--font); font-size: .78rem; font-weight: 600; color: var(--ink-2); }
+.plan.full .plan-off { color: rgba(255,255,255,.72); }
+.plan-off b { display: inline-block; background: linear-gradient(135deg, #FF7A9C, #F0388C); color: #fff; border-radius: 999px; padding: 0 9px; margin-inline-end: 7px; font-size: .75rem; line-height: 1.7; box-shadow: 0 6px 14px -8px rgba(240,56,140,.95); }
+.plan-cta { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 16px; min-height: 50px; padding: 12px 22px; border-radius: 999px; font-family: var(--font); font-size: 1.02rem; font-weight: 800; text-decoration: none; position: relative; transition: transform .25s, box-shadow .25s, background .25s; }
+.plan-cta:hover { transform: translateY(-2px); }
+.plan.edu .plan-cta { background: linear-gradient(135deg, #3A6BFF, #7A4DF0); color: #fff; box-shadow: 0 16px 30px -18px rgba(58,107,255,.95), inset 0 1px 0 rgba(255,255,255,.35); }
+.plan.edu .plan-cta:hover { box-shadow: 0 20px 36px -16px rgba(58,107,255,.95), inset 0 1px 0 rgba(255,255,255,.4); }
+.plan.full .plan-cta { background: linear-gradient(135deg, #FFE587, #FFB01A); color: #0E1745; box-shadow: 0 16px 32px -16px rgba(255,176,26,.95), inset 0 1px 0 rgba(255,255,255,.6); }
+.plan.full .plan-cta:hover { box-shadow: 0 22px 40px -14px rgba(255,176,26,1), inset 0 1px 0 rgba(255,255,255,.7); }
+.plan-cta span { font-size: 1.05rem; line-height: 1; }
+
+/* ---------- دعوت پایانی ---------- */
+.final { border-radius: var(--r-lg); padding: 64px 40px; text-align: center; position: relative; overflow: hidden; background: linear-gradient(135deg, rgba(58,107,255,.9), rgba(122,77,240,.88) 55%, rgba(224,77,155,.85)); border: 1px solid rgba(255,255,255,.5); box-shadow: 0 40px 70px -30px rgba(80,60,230,.6), inset 0 1px 0 rgba(255,255,255,.5); color: #fff; }
+.final::before { content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%; top: -160px; inset-inline-start: 20%; background: radial-gradient(circle, rgba(255,194,26,.55), transparent 65%); }
+.final > * { position: relative; }
+.final h2 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 800; }
+.final p { opacity: .9; margin: 10px auto 28px; max-width: 32em; }
+.final .btn-final { background: #fff; color: var(--blue); font-size: 1.15rem; padding: 16px 38px; box-shadow: 0 16px 30px -12px rgba(0,0,0,.4); }
+.final .btn-final:hover { transform: translateY(-3px); }
+footer { padding: 36px 0 40px; font-size: .92rem; color: var(--ink-2); }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; border-radius: 999px; padding: 12px 26px; }
+.foot a { color: var(--blue); text-decoration: none; font-weight: 700; margin-inline-start: 16px; } .foot a:hover { text-decoration: underline; }
+
+
+/* ---------- UX: دسترسی‌پذیری و منوی موبایل ---------- */
+.skip { position: fixed; z-index: 100; top: -80px; inset-inline-start: 12px; background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 14px; text-decoration: none; transition: top .2s; }
+.skip:focus { top: 12px; }
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.nav a[aria-current="true"] { background: #fff; color: var(--blue); box-shadow: 0 8px 18px -10px rgba(36,50,120,.45); }
+.btn-sm { min-height: 44px; }
+.menu-btn { display: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.9); background: rgba(255,255,255,.65); cursor: pointer; padding: 0; flex-direction: column; align-items: center; justify-content: center; gap: 5px; -webkit-tap-highlight-color: transparent; }
+.menu-btn span { width: 18px; height: 2px; border-radius: 2px; background: var(--navy); transition: transform .25s, opacity .25s; }
+.menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.mmenu { background: linear-gradient(135deg, rgba(255,255,255,.94), rgba(255,250,240,.88)); pointer-events: auto; width: min(1100px, 100% - 24px); margin: 8px auto 0; border-radius: 28px; padding: 12px; display: grid; gap: 4px; transform-origin: top center; animation: pop .25s ease; }
+.mmenu[hidden] { display: none; }
+.mmenu a:not(.btn) { text-decoration: none; padding: 12px 18px; border-radius: 18px; font-size: 1.1rem; min-height: 48px; display: flex; align-items: center; }
+.mmenu a:not(.btn):active, .mmenu a:not(.btn):hover { background: rgba(255,255,255,.8); }
+.mmenu .btn { margin-top: 6px; }
+@keyframes pop { from { opacity: 0; transform: translateY(-8px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (min-width: 961px) { .mmenu { display: none !important; } }
+@media (max-width: 960px) { .menu-btn { display: flex; } }
+@media (max-width: 620px) { .top-in { padding: 0 8px 0 10px; } .brand b { font-size: 1.3rem; } .btn-sm { padding: 8px 16px; } }
+
+/* نوار ورود موبایل */
+.dock { display: none; }
+
+/* آشکارسازی هنگام اسکرول */
+.js .rv { opacity: 0; transform: translateY(28px) scale(.98); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.js .rv.in { opacity: 1; transform: none; }
+.js .part.rv.in { transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .18s ease-out, box-shadow .3s; }
+/* روی صفحه‌های لمسی کارت‌ها ثابت می‌مانند */
+@media (hover: none) and (pointer: coarse) { .js .part.rv.in { transform: none; } }
+
+/* ---------- نوار اعتماد (بدون کارت‌تکراری) ---------- */
+.trust-wrap { border-block: 2px solid rgba(19,30,73,.14); background: linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,0)); }
+.trust { display: grid; grid-template-columns: repeat(3, 1fr); }
+.trust-i { padding: 30px 26px; border-inline-start: 1px solid rgba(19,30,73,.12); display: grid; gap: 6px; align-content: start; }
+.trust-i:first-child { border-inline-start: 0; padding-inline-start: 0; }
+.trust-n { font-family: var(--font-display); font-size: .78rem; font-weight: 700; letter-spacing: 2px; color: var(--blue); }
+.trust-i b { font-family: var(--font-display); font-size: 1.22rem; color: var(--navy); line-height: 1.5; }
+.trust-i p { color: var(--ink-2); font-size: .95rem; line-height: 1.9; }
+
+/* ---------- پرسش‌های پرتکرار ---------- */
+.faq { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; margin-top: 30px; border-top: 1.5px solid rgba(19,30,73,.14); }
+.faq-i { border-bottom: 1.5px solid rgba(19,30,73,.14); }
+.faq-i summary { list-style: none; cursor: pointer; display: flex; align-items: flex-start; gap: 12px; padding: 18px 0; min-height: 52px; font-weight: 700; font-size: 1.02rem; color: var(--navy); }
+.faq-i summary::-webkit-details-marker { display: none; }
+.faq-i summary::before { content: "+"; flex: none; width: 26px; height: 26px; margin-top: 2px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-size: 1.1rem; line-height: 1; color: var(--blue); background: rgba(36,87,230,.10); box-shadow: inset 0 0 0 1px rgba(36,87,230,.18); transition: transform .25s ease, background .25s ease; }
+.faq-i[open] summary::before { content: "−"; transform: rotate(180deg); background: var(--blue); color: #fff; }
+.faq-i summary:hover::before { background: rgba(36,87,230,.18); }
+.faq-a { padding: 0 38px 20px 0; color: var(--ink-2); font-size: .97rem; line-height: 1.95; }
+.faq-a a { color: var(--blue); font-weight: 700; }
+
+/* ---------- واکنش‌گرایی ---------- */
+@media (max-width: 960px) {
+  .trust { grid-template-columns: 1fr; }
+  .trust-i { border-inline-start: 0; border-top: 1px solid rgba(19,30,73,.12); padding-inline: 0; }
+  .trust-i:first-child { border-top: 0; }
+  .faq { grid-template-columns: 1fr; }
+  .hero { padding-top: 120px; }
+  .hero-grid, .lesson, .profiles-card { grid-template-columns: 1fr; }
+  .hero-art { order: -1; max-width: 400px; margin-inline: auto; min-height: 0; padding: 20px 0 30px; }
+  .part-grid, .chapters, .partners, .how { grid-template-columns: 1fr; }
+  .chapters::before { top: 0; bottom: 26px; inset-inline: auto; inset-inline-start: 33px; width: 2px; height: auto; background: linear-gradient(180deg, rgba(255,179,0,.55), rgba(255,107,139,.5) 50%, rgba(36,87,230,.45)); }
+  .chap { padding: 0 0 34px; }
+  .chap:last-child { padding-bottom: 0; }
+  .how { gap: 70px; }
+  .nav { display: none; }
+  .part .media { height: 190px; }
+  .lesson .l-img { display: none; }
+  .bento .tile { grid-column: span 12; }
+  .plans { grid-template-columns: 1fr; }
+  .c2 { inset-inline-start: -2%; }
+}
+@media (max-width: 620px) {
+  section { padding: 56px 0; }
+  .hero { padding: 104px 0 56px; }
+  .lesson, .maker, .profiles-card, .made-card { padding: 26px 20px; }
+  .maker { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .btn { width: 100%; } .btn-sm { width: auto; }
+  .hero-cta { flex-direction: column; }
+  .final { padding: 48px 22px; }
+  .plan { padding: 20px 16px; }
+  .plan-row { padding: 10px 13px; }
+  .plan-price { font-size: 1.18rem; }
+  .plan-name { font-size: 1.2rem; padding: 2px 20px; }
+  .mascot-peek { width: 100px; }
+  .chip { font-size: .8rem; padding: 6px 12px 6px 9px; }
+  .c1 { inset-inline-end: 0; } .c2 { inset-inline-start: 0; }
+  .logo-card { width: min(360px, 82%); }
+  .dock { display: block; position: fixed; z-index: 60; inset-inline: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); padding: 8px; border-radius: 999px; transform: translateY(160%); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .dock.show { transform: none; }
+  .dock .btn { width: 100%; }
+  footer { padding-bottom: 100px; }
+  .foot { border-radius: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .js .rv { opacity: 1; transform: none; }
+}
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#top">رفتن به محتوای صفحه</a>
+
+<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="orb o4"></i><div class="grain"></div></div>
+
+<header class="top" id="topbar">
+  <div class="top-in glass">
+    <a class="brand" href="#top" aria-label="مونیو">
+      <img src="assets/landing/monio-logo.jpg" alt="" width="40" height="40">
+      <b>مونیو</b>
+    </a>
+    <nav class="nav" aria-label="منوی اصلی">
+      <a href="#parts">بخش‌ها</a>
+      <a href="#course">دوره</a>
+      <a href="#features">امکانات</a>
+      <a href="#pricing">اشتراک‌ها</a>
+      <a href="#faq">پرسش‌ها</a>
+      <a href="#team">سازندگان</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn btn-primary btn-sm" href="app.html">ورود به برنامه</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="باز کردن منو"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mmenu glass" id="mmenu" hidden>
+    <a href="#parts">بخش‌ها</a>
+    <a href="#course">دوره</a>
+    <a href="#features">امکانات</a>
+    <a href="#pricing">اشتراک‌ها و قیمت‌ها</a>
+    <a href="#faq">پرسش‌های پرتکرار</a>
+    <a href="#team">سازندگان و همکاران</a>
+    <a class="btn btn-primary" href="app.html">ورود به برنامه 🚀</a>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="bubble glass"><i>سلام!</i> من مونیو هستم 👋</span>
+      <h1>پولت رو <span class="grad">باهوش</span><br>خرج کن!</h1>
+      <p class="lead">مونیو یک پلتفرم آنلاین بومی در حوزه آموزش سواد مالی و مدیریت پول است. این پلتفرم با ارائه درس‌های آموزشی، ویدیو، بازی‌های تعاملی و آزمون، به کودکان و نوجوانان ۸ تا ۱۸ سال کمک می‌کند مفاهیم مالی را به شکلی ساده، جذاب و کاربردی یاد بگیرند.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="app.html">ورود به برنامه <span aria-hidden="true">🚀</span></a>
+        <a class="btn btn-glass" href="#parts">می‌خوای بیشتر بدونی؟</a>
+      </div>
+      <div class="stats" aria-label="مونیو در یک نگاه">
+        <div class="stat glass"><b>۳</b><span>بخش اصلی</span></div>
+        <div class="stat glass"><b>۳۰</b><span>درس</span></div>
+        <div class="stat glass"><b>۳</b><span>بازی آموزشی</span></div>
+        <div class="stat glass"><b>۸ تا ۱۸</b><span>سال</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="halo"></div>
+      <div class="logo-card glass"><img src="assets/landing/monio-logo.jpg" alt="لوگوی مونیو؛ شخصیت آبی با کلاه و سکه"></div>
+      <div class="chip glass c1"><em>🔥</em> استریک روزانه</div>
+      <div class="chip glass c2"><em>🏅</em> نشان و مدال</div>
+      <div class="chip glass c3"><em>🐷</em> قلک پس‌انداز</div>
+      <img class="mascot-peek" src="assets/mascot/monio-happy.png" alt="" aria-hidden="true">
+    </div>
+  </div>
+</div>
+
+<section id="parts">
+  <div class="wrap">
+    <div class="eyebrow glass rv">برنامه چیست؟</div>
+    <h2 class="sec-title rv">یک برنامه، سه بخش</h2>
+    <p class="sec-lead rv">بعد از ورود یکی از سه بخش مونیو را انتخاب می‌کنید و هر وقت خواستید برمی‌گردید و بخش دیگر را باز می‌کنید.</p>
+
+    <div class="part-grid">
+      <a class="part glass p-blue rv" href="app.html">
+        <span class="badge">📈 بورس</span>
+        <span class="media"><img src="assets/landing/scene-po.webp" alt="مونیو پشت لپ‌تاپ و نمودار سهام" loading="lazy"></span>
+        <h3>مدیریت پرتفوی</h3>
+        <p>ثبت خرید و فروش بر اساس ارزش بازاری سهام در روز معامله</p>
+        <ul><li>سود و زیان</li><li>سود نقدی</li><li>نرخ ارز و طلا</li></ul>
+        <span class="go"><span>بریم شروع کنیم</span><span aria-hidden="true">←</span></span>
+      </a>
+      <a class="part glass p-green rv" href="app.html">
+        <span class="badge">💰 پول</span>
+        <span class="media"><img src="assets/landing/scene-in.webp" alt="مونیو کنار قلک و سکه‌ها" loading="lazy"></span>
+        <h3>خرج و درآمد</h3>
+        <p>ثبت درآمد، خرج و سرمایه‌گذاری + قلک پس‌انداز و اهداف مالی</p>
+        <ul><li>بودجهٔ ماهانه</li><li>قلک پس‌انداز</li><li>نمودار هزینه‌ها</li></ul>
+        <span class="go"><span>بریم شروع کنیم</span><span aria-hidden="true">←</span></span>
+      </a>
+      <a class="part glass p-sun rv" href="app.html">
+        <span class="badge">🎓 یادگیری</span>
+        <span class="media"><img src="assets/landing/scene-ac.webp" alt="مونیو پشت میز در حال درس خواندن" loading="lazy"></span>
+        <h3>آموزش مالی</h3>
+        <p>سواد مالی برای کودکان و نوجوانان: درس، آزمون، بازی، قلک و گواهی پایان دوره</p>
+        <ul><li>۳۰ درس</li><li>بازی</li><li>گواهی</li></ul>
+        <span class="go"><span>بریم شروع کنیم</span><span aria-hidden="true">←</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="course">
+  <div class="wrap">
+    <div class="eyebrow glass rv">بخش آموزش مالی</div>
+    <h2 class="sec-title rv">سه فصل، متناسب با سن</h2>
+    <p class="sec-lead rv">هر فصل برای یک گروه سنی نوشته شده تا درس‌ها نه خیلی ساده باشند و نه خیلی سخت.</p>
+
+    <div class="chapters">
+      <a class="chap rv" href="app.html">
+        <span class="chap-head">
+          <span class="num" aria-hidden="true">۱</span>
+          <span class="age">۸ تا ۱۰ سال</span>
+          <span class="ico" aria-hidden="true">💵</span>
+        </span>
+        <h3>شروع راه پول</h3>
+        <p>پول چیست، از کجا می‌آید و چطور آن را درست خرج کنیم.</p>
+        <span class="chap-meta"><span class="chap-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> ۱۰ درس</span>
+        <span class="go"><span>شروع فصل ۱</span><span aria-hidden="true">←</span></span>
+      </a>
+      <a class="chap rv" href="app.html">
+        <span class="chap-head">
+          <span class="num" aria-hidden="true">۲</span>
+          <span class="age">۱۱ تا ۱۴ سال</span>
+          <span class="ico" aria-hidden="true">🏦</span>
+        </span>
+        <h3>پول تو جیبی و بانک</h3>
+        <p>مدیریت پول تو جیبی، پس‌انداز هدفمند و آشنایی با بانک و امنیت خرید.</p>
+        <span class="chap-meta"><span class="chap-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> ۱۰ درس</span>
+        <span class="go"><span>شروع فصل ۲</span><span aria-hidden="true">←</span></span>
+      </a>
+      <a class="chap rv" href="app.html">
+        <span class="chap-head">
+          <span class="num" aria-hidden="true">۳</span>
+          <span class="age">۱۵ تا ۱۸ سال</span>
+          <span class="ico" aria-hidden="true">💎</span>
+        </span>
+        <h3>سرمایه‌گذاری و آینده</h3>
+        <p>انواع سرمایه‌گذاری، ریسک و برنامه‌ریزی برای آیندهٔ مالی.</p>
+        <span class="chap-meta"><span class="chap-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> ۱۰ درس</span>
+        <span class="go"><span>شروع فصل ۳</span><span aria-hidden="true">←</span></span>
+      </a>
+    </div>
+    <p class="chap-note rv"><span aria-hidden="true">✨</span><span>هر فصل ۱۰ درس دارد: ویدیو، خلاصه و آزمون. <b>فصل هر پروفایل بر اساس سن کودک پیشنهاد می‌شود</b> و درس‌های بعدی با قبولی در آزمون درس قبلی باز می‌شوند.</span></p>
+
+    <div class="lesson glass-dark rv">
+      <div class="l-txt">
+        <h2>هر درس سه قدم دارد</h2>
+        <p>درس‌های بعدی با قبولی در آزمون درس قبلی باز می‌شوند، پس یادگیری قدم‌به‌قدم جلو می‌رود.</p>
+        <img class="l-img" src="assets/landing/scene-ac.webp" alt="" aria-hidden="true" loading="lazy">
+      </div>
+      <ol class="steps">
+        <li><div><b>ویدیو</b><span>درس به‌صورت ویدیو دیده می‌شود.</span></div></li>
+        <li><div><b>خلاصه</b><span>یک متن کوتاه که نکتهٔ اصلی درس را می‌گوید.</span></div></li>
+        <li><div><b>آزمون</b><span>چند سؤال چندگزینه‌ای یا درست/غلط، با توضیح کوتاه برای هر پاسخ.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="features" style="padding-top:20px">
+  <div class="wrap">
+    <div class="eyebrow glass rv">امکانات</div>
+    <h2 class="sec-title rv">چیزهایی که کنارتان است</h2>
+    <div class="bento">
+      <div class="tile glass t1 rv"><div class="ico" aria-hidden="true">🎮</div><h3>بازی، نشان و استریک</h3><p>بازی‌های آموزشی، مدال و استریک روزانه که یادگیری را سرگرم‌کننده می‌کند.</p><div class="mini"><span>🔥 استریک</span><span>🏅 مدال</span><span>🎓 گواهی</span></div></div>
+      <div class="tile glass t2 rv"><div class="ico" aria-hidden="true">🤖</div><h3>دستیار هوشمند</h3><p>با زبان ساده به پرسش‌های مالی پاسخ می‌دهد و از منابع معتبر کمک می‌گیرد.</p></div>
+      <div class="tile glass t3 rv"><div class="ico" aria-hidden="true">👨‍👩‍👧</div><h3>بخش پدر و مادر</h3><p>پیشرفت فرزندتان را در درس‌ها دنبال کنید.</p></div>
+      <div class="tile glass t4 rv"><div class="ico" aria-hidden="true">📊</div><h3>گزارش‌گیری</h3><p>خروجی اکسل و PDF از داده‌های مالی، برای وقتی که گزارش لازم دارید.</p><div class="mini"><span>Excel</span><span>PDF</span></div></div>
+      <div class="tile glass t5 rv"><div class="ico" aria-hidden="true">🏫</div><h3>پنل مدیر و معلم ویژه مدارس</h3><p>مدیر مدرسه کلاس‌ها و دانش‌آموزان خودش را می‌سازد و مدیریت می‌کند؛ معلم هم کلاس خودش و پیشرفت دانش‌آموزانش را می‌بیند.</p><div class="mini"><span>🏫 پنل مدیر مدرسه</span><span>👩‍🏫 پنل معلم</span><span>📈 پیشرفت کلاس</span></div></div>
+      <div class="tile glass t6 rv"><div class="ico" aria-hidden="true">✨</div><h3>مطالب به‌روز و جذاب</h3><p>درس‌ها و سؤال‌ها از پنل مدیریت به‌روز می‌شوند و با ویدیو، بازی و تصویر جذاب ارائه می‌شوند؛ نرخ ارز و طلا هم زنده است.</p><div class="mini"><span>🎬 ویدیو</span><span>🎮 بازی</span><span>💱 نرخ زنده</span></div></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="profiles-card glass rv">
+      <div>
+        <div class="eyebrow glass">پروفایل</div>
+        <h2 class="sec-title">هر کودک یک پروفایل و یک آواتار دارد</h2>
+        <p class="sec-lead">از بین ۱۱۶ آواتار آماده یکی را انتخاب کنید. پیشرفت درس‌ها و امتیازها برای هر پروفایل جدا ذخیره می‌شود.</p>
+        <div class="hero-cta"><a class="btn btn-primary" href="app.html">بریم پروفایل بسازیم</a></div>
+      </div>
+      <div class="avatars" aria-hidden="true">
+        <div class="av"><img src="assets/avatar/Number=1.png" alt="" loading="lazy"></div>
+        <div class="av"><img src="assets/avatar/Number=35.png" alt="" loading="lazy"></div>
+        <div class="av"><img src="assets/avatar/Number=7.png" alt="" loading="lazy"></div>
+        <div class="av"><img src="assets/avatar/Number=54.png" alt="" loading="lazy"></div>
+        <div class="av"><img src="assets/avatar/Number=20.png" alt="" loading="lazy"></div>
+        <div class="av"><img src="assets/avatar/Number=37.png" alt="" loading="lazy"></div>
+        <div class="av"><img src="assets/avatar/Number=18.png" alt="" loading="lazy"></div>
+        <div class="av"><img src="assets/avatar/Number=51.png" alt="" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-label="چرا والدین به مونیو اعتماد می‌کنند" style="padding: 26px 0">
+  <div class="trust-wrap">
+    <div class="wrap trust rv">
+      <div class="trust-i">
+        <span class="trust-n">حریم خصوصی</span>
+        <b>اطلاعات کودک روی دستگاه خودتان می‌ماند</b>
+        <p>پروفایل‌ها، پیشرفت درس‌ها و تراکنش‌ها در حافظهٔ مرورگر همان دستگاه ذخیره می‌شوند و به سرور مونیو فرستاده نمی‌شوند.</p>
+      </div>
+      <div class="trust-i">
+        <span class="trust-n">بدون تبلیغ</span>
+        <b>هیچ تبلیغ یا ردیاب تبلیغاتی نداریم</b>
+        <p>در صفحه‌های مونیو تبلیغ شخصی‌سازی‌شده و کد ردیابی شبکه‌های تبلیغاتی بارگذاری نمی‌شود؛ فضای یادگیری، فقط برای یادگیری است.</p>
+      </div>
+      <div class="trust-i">
+        <span class="trust-n">محتوای کارشناسی</span>
+        <b>درس‌ها بر پایهٔ منابع رسمی مالی</b>
+        <p>مفاهیم با ارجاع به سازمان بورس، بورس تهران، کدال و بانک مرکزی تعریف شده‌اند و دستیار هوشمند فقط از همین منابع پاسخ می‌دهد.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="eyebrow glass rv">اشتراک</div>
+    <h2 class="sec-title rv">اشتراک‌های مونیو</h2>
+    <p class="sec-lead rv">اشتراک «آموزشی» فقط بخش آموزش مالی را باز می‌کند و «جامع» همهٔ بخش‌های برنامه را. هر چه مدت اشتراک بیشتر باشد، تخفیف بیشتری می‌گیرید.</p>
+
+    <div class="plans">
+      <article class="plan edu glass rv">
+        <div class="plan-top">
+          <span class="plan-ico" aria-hidden="true">🎓</span>
+          <span class="plan-name">آموزشی</span>
+        </div>
+        <p class="plan-sub">دسترسی به محتوای آموزشی</p>
+        <ul class="plan-list">
+          <li class="plan-row">
+            <span class="plan-dur">یک‌ماهه</span>
+            <span class="plan-price">۱۶۷٬۰۰۰ <small>تومان</small><span class="plan-off">بدون تخفیف</span></span>
+          </li>
+          <li class="plan-row">
+            <span class="plan-dur">سه‌ماهه</span>
+            <span class="plan-price">۴۴۷٬۰۰۰ <small>تومان</small><span class="plan-off"><b>۱۱٪</b>۵۴٬۰۰۰ صرفه‌جویی</span></span>
+          </li>
+          <li class="plan-row">
+            <span class="plan-dur">شش‌ماهه</span>
+            <span class="plan-price">۷۹۷٬۰۰۰ <small>تومان</small><span class="plan-off"><b>۲۰٪</b>۲۰۵٬۰۰۰ صرفه‌جویی</span></span>
+          </li>
+          <li class="plan-row hot">
+            <span class="plan-dur">سالانه</span>
+            <span class="plan-price">۱٬۳۹۷٬۰۰۰ <small>تومان</small><span class="plan-off"><b>۳۰٪</b>۶۰۷٬۰۰۰ صرفه‌جویی</span></span>
+          </li>
+        </ul>
+        <a class="plan-cta" href="https://ble.ir/monio_bot" target="_blank" rel="noopener noreferrer">همین الان بخر!<span aria-hidden="true">🛒</span></a>
+      </article>
+
+      <article class="plan full rv">
+        <div class="plan-top">
+          <span class="plan-ico" aria-hidden="true">💎</span>
+          <span class="plan-name">جامع</span>
+          <span class="plan-badge">پیشنهاد مونیو</span>
+        </div>
+        <p class="plan-sub">دسترسی به تمامی امکانات سایت از جمله مدیریت پرتفوی و خرج و درآمد</p>
+        <ul class="plan-list">
+          <li class="plan-row">
+            <span class="plan-dur">یک‌ماهه</span>
+            <span class="plan-price">۳۲۷٬۰۰۰ <small>تومان</small><span class="plan-off">بدون تخفیف</span></span>
+          </li>
+          <li class="plan-row">
+            <span class="plan-dur">سه‌ماهه</span>
+            <span class="plan-price">۸۷۷٬۰۰۰ <small>تومان</small><span class="plan-off"><b>۱۱٪</b>۱۰۴٬۰۰۰ صرفه‌جویی</span></span>
+          </li>
+          <li class="plan-row">
+            <span class="plan-dur">شش‌ماهه</span>
+            <span class="plan-price">۱٬۵۷۷٬۰۰۰ <small>تومان</small><span class="plan-off"><b>۲۰٪</b>۳۸۵٬۰۰۰ صرفه‌جویی</span></span>
+          </li>
+          <li class="plan-row hot">
+            <span class="plan-dur">سالانه</span>
+            <span class="plan-price">۲٬۷۷۷٬۰۰۰ <small>تومان</small><span class="plan-off"><b>۲۹٪</b>۱٬۱۴۷٬۰۰۰ صرفه‌جویی</span></span>
+          </li>
+        </ul>
+        <a class="plan-cta" href="https://ble.ir/monio_bot" target="_blank" rel="noopener noreferrer">همین الان بخر!<span aria-hidden="true">🛒</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow glass rv">شروع</div>
+    <h2 class="sec-title rv">سه قدم تا اولین درس</h2>
+    <div class="how" style="margin-top:78px">
+      <div class="how-i glass rv"><div class="n">۱</div><h3>وارد شو</h3><p>روی «ورود به برنامه» بزن و نام کاربری و رمزت را وارد کن.</p></div>
+      <div class="how-i glass rv"><div class="n">۲</div><h3>بخشت را انتخاب کن</h3><p>پرتفوی، خرج و درآمد یا آموزش مالی؛ هر کدام را خواستی.</p></div>
+      <div class="how-i glass rv"><div class="n">۳</div><h3>شروع کن</h3><p>اولین درس را ببین، آزمونش را بده و درس بعدی را باز کن.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="made" id="team" style="padding-top:20px">
+  <div class="wrap">
+    <div class="made-card glass-dark rv">
+      <div class="eyebrow">پشت صحنه</div>
+      <h2 class="sec-title">چه کسانی مونیو را ساخته‌اند؟</h2>
+
+      <div class="maker">
+        <img src="sponser/sparks.png" alt="لوگوی گروه اسپارکس" loading="lazy">
+        <div>
+          <h3>گروه اسپارکس</h3>
+          <p>این سایت توسط گروه اسپارکس توسعه داده شده است.</p>
+        </div>
+      </div>
+
+      <div class="partners-title">همکاران ما</div>
+      <div class="partners">
+        <div class="partner"><div class="pl"><img src="sponser/dina.png" alt="لوگوی سبدگردانی دینا" loading="lazy"></div><div><b>شرکت سبدگردانی دینا</b><small>همراه ما در آموزش و توسعهٔ سواد مالی</small></div></div>
+        <div class="partner"><div class="pl"><img src="sponser/afra.png" alt="لوگوی ارزش‌آفرینان افراسود" loading="lazy"></div><div><b>شرکت ارزش‌آفرینان افراسود</b><small>همراه ما در آموزش و توسعهٔ سواد مالی</small></div></div>
+        <div class="partner"><div class="pl round"><img src="sponser/tab.jpg" alt="هلیا طباطبایی" loading="lazy"></div><div><b>خانم هلیا طباطبایی</b><small>نویسندهٔ کتاب‌های آموزش مالی کودکان</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="eyebrow glass rv">پرسش‌های پرتکرار</div>
+    <h2 class="sec-title rv">قبل از شروع بدانید</h2>
+    <div class="faq rv">
+      <details class="faq-i">
+        <summary>مونیو برای چه سنی مناسب است؟</summary>
+        <div class="faq-a">بخش آموزش مالی برای ۸ تا ۱۸ سال طراحی شده و سه فصل جدا دارد: ۸ تا ۱۰ سال، ۱۱ تا ۱۴ سال و ۱۵ تا ۱۸ سال. هر فصل با زبان و مثال‌های همان گروه سنی نوشته شده است.</div>
+      </details>
+      <details class="faq-i">
+        <summary>برای استفاده به اینترنت نیاز دارم؟</summary>
+        <div class="faq-a">درس‌ها، آزمون‌ها، بازی‌ها و ثبت خرج و درآمد بدون اینترنت کار می‌کنند. فقط نرخ لحظه‌ای ارز و طلا، شاخص بورس و دستیار هوشمند به اتصال اینترنت نیاز دارند.</div>
+      </details>
+      <details class="faq-i">
+        <summary>اطلاعات فرزندم کجا ذخیره می‌شود؟</summary>
+        <div class="faq-a">همه‌چیز در حافظهٔ محلی مرورگر همان دستگاه می‌ماند؛ مونیو سروری برای جمع‌آوری اطلاعات کودکان ندارد. با دکمهٔ بکاپ می‌توانید نسخهٔ پشتیبان بگیرید. اگر داده‌های مرورگر پاک شوند، اطلاعات هم پاک می‌شوند.</div>
+      </details>
+      <details class="faq-i">
+        <summary>برای مدرسه هم قابل استفاده است؟</summary>
+        <div class="faq-a">بله. پنل مدیر مدرسه و پنل معلم، ساخت کلاس و دانش‌آموز و پیگیری پیشرفت کلاس را ممکن می‌کند. برای هماهنگی مدارس از <a href="https://ble.ir/monio_bot" target="_blank" rel="noopener noreferrer">ربات بله</a> پیام بدهید.</div>
+      </details>
+      <details class="faq-i">
+        <summary>چطور شروع کنم؟</summary>
+        <div class="faq-a">روی «ورود به برنامه» بزنید، نام کاربری و رمز خود را وارد کنید و یکی از سه بخش را انتخاب کنید. برای شروع، فصل مناسب سن را باز کنید و اولین درس را ببینید.</div>
+      </details>
+      <details class="faq-i">
+        <summary>آیا مونیو توصیهٔ خرید سهام می‌دهد؟</summary>
+        <div class="faq-a">نه. محتوای مونیو آموزشی است و توصیهٔ خرید یا فروش نیست. دستیار هوشمند هم فقط مفاهیم را توضیح می‌دهد و برای عدد و قیمت، منبع رسمی را اعلام می‌کند.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="final rv">
+      <h2>آمادهٔ شروع هستی؟</h2>
+      <p>وارد حساب کاربری‌ات شو و اولین قدم را بردار.</p>
+      <a class="btn btn-final" href="app.html">ورود به برنامه <span aria-hidden="true">🚀</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot glass">
+      <span>مونیو • سواد مالی برای ۸ تا ۱۸ سال</span>
+      <span>
+        پشتیبانی:
+        <a href="https://ble.ir/monio_bot" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:6px">ربات بله</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<div class="dock glass" id="dock"><a class="btn btn-primary" href="app.html">ورود به برنامه 🚀</a></div>
+
+<script>
+(function () {
+  var els = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: .1, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el, i) { el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el); });
+  } else { els.forEach(function (el) { el.classList.add('in'); }); }
+
+  var bar = document.getElementById('topbar'), dock = document.getElementById('dock');
+  function onScroll() {
+    bar.classList.toggle('scrolled', window.scrollY > 20);
+    dock.classList.toggle('show', window.scrollY > 560);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+
+  /* منوی موبایل */
+  var mb = document.getElementById('menuBtn'), mm = document.getElementById('mmenu');
+  function setMenu(open) {
+    mm.hidden = !open; mb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    mb.setAttribute('aria-label', open ? 'بستن منو' : 'باز کردن منو');
+  }
+  mb.addEventListener('click', function () { setMenu(mm.hidden); });
+  mm.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mm.hidden) { setMenu(false); mb.focus(); } });
+  document.addEventListener('click', function (e) { if (!mm.hidden && !e.target.closest('#mmenu') && !e.target.closest('#menuBtn')) setMenu(false); });
+
+  /* برجسته‌شدن بخش فعلی در منو */
+  var links = {}; document.querySelectorAll('.nav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var so = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        Object.keys(links).forEach(function (k) { links[k].removeAttribute('aria-current'); });
+        if (links[e.target.id]) links[e.target.id].setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-40% 0px -50% 0px' });
+    Object.keys(links).forEach(function (k) { var t = document.getElementById(k); if (t) so.observe(t); });
+  }
+
+  /* کج شدن ملایم کارت‌های سه‌بخش با ماوس (فقط دسکتاپ) */
+  if (window.matchMedia('(hover:hover) and (pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.part').forEach(function (c) {
+      /* تأخیر انیمیشن ورود (rv) نباید روی کج‌شدن با ماوس اثر بگذارد */
+      c.addEventListener('pointerenter', function () { c.style.transitionDelay = '0ms'; });
+      c.addEventListener('pointermove', function (e) {
+        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        c.style.setProperty('--ry', (x * 9).toFixed(2) + 'deg'); c.style.setProperty('--rx', (-y * 9).toFixed(2) + 'deg');
+      });
+      c.addEventListener('pointerleave', function () { c.style.setProperty('--ry', '0deg'); c.style.setProperty('--rx', '0deg'); });
+    });
+  }
+})();
+</script>
+<script src="js/cursor.js?v=20261206c"></script>
+</body>
+</html>

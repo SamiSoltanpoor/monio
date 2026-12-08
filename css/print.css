@@ -1,0 +1,116 @@
+/* ==============================================================
+   مونیو — سبک چاپ گزارش‌ها (خروجی PDF از طریق window.print)
+   آبندی A4، سربرگ سرمه‌ای، جدول‌های گزارش و پاورقی.
+   ============================================================== */
+
+#printArea { display: none; }
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 12mm 16mm;
+  }
+
+  /* همهٔ رابط کاربری مخفی می‌شود؛ فقط ناحیهٔ گزارش چاپ می‌شود.
+     در حالت «آموزش مالی» ریشهٔ مونیو (#monioRoot) جای ناحیهٔ گزارش می‌نشیند. */
+  body:not(.monio-mode) > *:not(#printArea) { display: none !important; }
+  body.monio-mode > *:not(#monioRoot):not(#printArea) { display: none !important; }
+
+  /* در چاپ، ریشهٔ مونیو از حالت «تمام‌صفحه با اسکرول» خارج می‌شود تا گواهی/گزارش
+     چندصفحه‌ای کامل چاپ شود؛ پس‌زمینه و تزئینات هم حذف می‌شوند. */
+  body.monio-mode #monioRoot {
+    position: static !important;
+    inset: auto !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    background: #fff !important;
+    background-image: none !important;
+    color: #111 !important;
+  }
+  body.monio-mode #monioRoot::before { display: none !important; }
+
+  html, body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  #printArea {
+    display: block !important;
+    direction: rtl;
+    font-family: "Vazirmatn", "Tahoma", sans-serif;
+    font-size: 12px;
+    line-height: 1.8;
+    background: #fff;
+    color: #111;
+  }
+
+  .pr-band {
+    background: #A20222 !important;
+    color: #FFE3C7 !important;
+    font-size: 16px;
+    font-weight: 800;
+    text-align: center;
+    padding: 10px 14px;
+    border-radius: 8px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .pr-meta {
+    font-size: 11px;
+    color: #444;
+    margin: 8px 2px 14px;
+  }
+
+  .pr-body h2 {
+    font-size: 13.5px;
+    color: #A20222;
+    margin: 16px 0 6px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid #E0C3B0;
+    page-break-after: avoid;
+  }
+
+  .pr-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.5px;
+    margin-bottom: 10px;
+    page-break-inside: auto;
+  }
+  .pr-tbl thead { display: table-header-group; }
+  .pr-tbl tr { page-break-inside: avoid; }
+  .pr-tbl th {
+    background: #FBE7DA !important;
+    color: #65081A !important;
+    border: 1px solid #E0C3B0;
+    padding: 5px 6px;
+    text-align: right;
+    font-weight: 800;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .pr-tbl td {
+    border: 1px solid #E4CFC2;
+    padding: 4px 6px;
+    color: #111;
+  }
+  .pr-tbl tbody tr:nth-child(even) td {
+    background: #FFFAF5 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .pr-foot {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 10px;
+    color: #666;
+    border-top: 1px solid #ccc;
+    padding-top: 3px;
+  }
+}

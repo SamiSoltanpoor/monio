@@ -1,0 +1,335 @@
+/* -*- coding: utf-8 -*-
+ * monio-games-2d.css — «دنیای بازی» | صحنه‌های دوبعدی
+ *
+ * هر بازی یک صحنهٔ دوبعدی دارد: آسمان، افق، زمین، اشیای CSS و افکت‌ها.
+ * هیچ تصویر یا کتابخانهٔ بیرونی لازم نیست؛ همه‌چیز با CSS کشیده می‌شود.
+ */
+
+#monioRoot .mgw {
+  position: relative;
+  height: 232px;
+  border-radius: 22px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1.5px solid var(--border);
+  background: #DCF3F8;
+  box-shadow: 0 18px 34px -32px rgba(31, 27, 24, .95);
+}
+#monioRoot .mgw-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #BFE9F6 0%, #DFF4EE 62%, #F5E7D4 100%); }
+#monioRoot .mgw--shop .mgw-sky { background: linear-gradient(180deg, #F8F0E3 0%, #FDF8F1 52%, #EDDFC9 100%); }
+#monioRoot .mgw--room .mgw-sky { background: linear-gradient(180deg, #E7E0F5 0%, #F8F2FB 55%, #E6D9C7 100%); }
+#monioRoot .mgw--stall .mgw-sky { background: linear-gradient(180deg, #FFD3A2 0%, #FFEAD2 46%, #E7F4E6 100%); }
+#monioRoot .mgw--market .mgw-sky { background: linear-gradient(180deg, #CBE8FB 0%, #EAF5FC 56%, #EFE6D2 100%); }
+#monioRoot .mgw--city .mgw-sky { background: linear-gradient(180deg, #A5DCF2 0%, #DCF2F8 56%, #F2E7D4 100%); }
+
+#monioRoot .mgw-sun {
+  position: absolute; top: 16px; left: 28px;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #FFF6CB, #EEB05D);
+  box-shadow: 0 0 36px rgba(238, 176, 93, .75);
+  animation: mgwSun 5s ease-in-out infinite;
+}
+#monioRoot .mgw--shop .mgw-sun,
+#monioRoot .mgw--room .mgw-sun { display: none; }
+
+#monioRoot .mgw-cloud {
+  position: absolute; height: 16px; border-radius: 999px;
+  background: rgba(255, 255, 255, .9);
+  box-shadow: 14px -6px 0 -2px rgba(255, 255, 255, .9), -12px -4px 0 -3px rgba(255, 255, 255, .9);
+  animation: mgwDrift 30s linear infinite;
+}
+#monioRoot .mgw-cloud.is-a { width: 58px; top: 32px; left: -80px; }
+#monioRoot .mgw-cloud.is-b { width: 40px; top: 62px; left: -80px; opacity: .75; animation-duration: 40s; animation-delay: -10s; }
+#monioRoot .mgw-cloud.is-c { width: 48px; top: 18px; left: -80px; opacity: .55; animation-duration: 48s; animation-delay: -24s; }
+#monioRoot .mgw--shop .mgw-cloud,
+#monioRoot .mgw--room .mgw-cloud { display: none; }
+
+#monioRoot .mgw-ground {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 56px;
+  background: linear-gradient(180deg, #EBDAC2, #D6BC9C);
+  border-top: 3px solid rgba(101, 8, 26, .12);
+}
+#monioRoot .mgw--shop .mgw-ground { height: 44px; background: repeating-linear-gradient(90deg, #E9DAC5 0 38px, #DDCAAE 38px 76px); }
+#monioRoot .mgw--room .mgw-ground { height: 52px; background: repeating-linear-gradient(90deg, #E4D0B5 0 34px, #D7BF9F 34px 68px); }
+#monioRoot .mgw--stall .mgw-ground { height: 50px; background: linear-gradient(180deg, #E7DCC8, #C9B493); }
+#monioRoot .mgw--market .mgw-ground,
+#monioRoot .mgw--city .mgw-ground { height: 42px; background: linear-gradient(180deg, #BEC7B8, #8E988B); }
+
+#monioRoot .mgw-back,
+#monioRoot .mgw-props,
+#monioRoot .mgw-fx { position: absolute; inset: 0; }
+#monioRoot .mgw-fx { pointer-events: none; overflow: hidden; z-index: 6; }
+#monioRoot .mgw-prop {
+  position: absolute; bottom: 14px; left: 50%;
+  transform: translateX(-50%);
+  line-height: 1;
+  user-select: none;
+}
+
+/* آدمک دوبعدی */
+#monioRoot .mgw-person {
+  position: absolute; bottom: 0; left: 50%;
+  width: 26px; height: 46px;
+  transform: translateX(-50%);
+  animation: mgwBob 2.6s ease-in-out infinite;
+}
+#monioRoot .mgw-person::before {
+  content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 15px; height: 15px; border-radius: 50%;
+  background: #F3C9A4;
+  box-shadow: inset 0 -3px 0 #E0B08A, 0 -2px 0 -1px #4A3122;
+}
+#monioRoot .mgw-person::after {
+  content: ''; position: absolute; top: 13px; left: 50%; transform: translateX(-50%);
+  width: 21px; height: 21px; border-radius: 8px 8px 11px 11px;
+  background: linear-gradient(180deg, #039FB8, #024BB1);
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .14);
+}
+#monioRoot .mgw-person-legs {
+  position: absolute; bottom: 0; left: 4px; width: 17px; height: 11px;
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(90deg, #3B4A5A 0 42%, transparent 42% 58%, #3B4A5A 58%);
+}
+#monioRoot .mgw-person-arm {
+  position: absolute; top: 16px; left: -3px; width: 7px; height: 14px;
+  border-radius: 6px; background: #2B5F73;
+  transform-origin: top center;
+  animation: mgwArm 2.6s ease-in-out infinite;
+}
+
+/* بازیکن با سبد خرید */
+#monioRoot .mgw-player { width: 66px; height: 52px; animation: mgwBob 2.9s ease-in-out infinite; z-index: 3; }
+#monioRoot .mgw-player .mgw-person { left: 0; bottom: 0; animation: none; transform: none; }
+#monioRoot .mgw-cart2 { position: absolute; right: 0; bottom: 0; width: 40px; height: 26px; }
+#monioRoot .mgw-cart2-basket {
+  position: absolute; inset: 0 0 7px;
+  background: linear-gradient(180deg, #EDF2F6, #C2CFDA);
+  border: 2px solid #7B8A99;
+  border-radius: 4px 4px 6px 6px;
+  clip-path: polygon(0 0, 100% 0, 90% 100%, 10% 100%);
+}
+#monioRoot .mgw-cart2-wheel { position: absolute; bottom: 0; width: 8px; height: 8px; border-radius: 50%; background: #5C6B7A; box-shadow: inset 0 2px 0 rgba(255, 255, 255, .4); }
+#monioRoot .mgw-cart2-wheel.is-l { left: 4px; }
+#monioRoot .mgw-cart2-wheel.is-r { right: 4px; }
+
+/* حباب گفتگو */
+#monioRoot .mgw-bubble {
+  padding: 6px 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .96);
+  border: 1.5px solid rgba(101, 8, 26, .16);
+  font-size: 10.5px; font-weight: 800; color: #65081A;
+  white-space: nowrap;
+  box-shadow: 0 8px 16px -12px rgba(0, 0, 0, .6);
+  z-index: 4;
+}
+
+/* قفسهٔ سوپرمارکت */
+#monioRoot .mgw-shelf {
+  width: var(--w, 82px); height: var(--h, 98px);
+  padding: 5px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #F2E3CD, #E2CBAD);
+  border: 2px solid #C7AC88;
+  display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow: 0 12px 20px -16px rgba(0, 0, 0, .65);
+}
+#monioRoot .mgw-shelf-row { display: flex; justify-content: space-around; align-items: flex-end; gap: 2px; padding-bottom: 3px; border-bottom: 3px solid #C7AC88; }
+#monioRoot .mgw-shelf-row:last-child { border-bottom: none; padding-bottom: 0; }
+#monioRoot .mgw-good { width: 11px; height: 13px; border-radius: 2px; background: var(--c, #039FB8); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .16); }
+
+/* ساختمان دوبعدی */
+#monioRoot .mgw-bld {
+  width: var(--w, 44px); height: var(--h, 64px);
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, var(--c, #D69376), rgba(101, 8, 26, .35));
+  border: 1.5px solid rgba(101, 8, 26, .18);
+  box-shadow: inset 0 6px 0 rgba(255, 255, 255, .18), 0 6px 12px -10px rgba(0, 0, 0, .6);
+  animation: mgwRise .45s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+#monioRoot .mgw-bld::after {
+  content: ''; position: absolute; inset: 11px 5px 5px;
+  background-image: radial-gradient(circle, rgba(255, 246, 214, .95) 0 2px, transparent 2.4px);
+  background-size: 9px 11px;
+  opacity: .9;
+}
+
+/* درخت و جاده */
+#monioRoot .mgw-tree { width: 34px; height: 52px; }
+#monioRoot .mgw-tree::before { content: ''; position: absolute; bottom: 0; left: 50%; margin-left: -3px; width: 6px; height: 20px; border-radius: 2px; background: #8A5B33; }
+#monioRoot .mgw-tree::after {
+  content: ''; position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+  width: 32px; height: 32px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #8FCE7C, #2B6A0F);
+}
+#monioRoot .mgw-road {
+  width: var(--w, 70px); height: 10px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(90deg, #6E7A76 0 12px, #F4E9C9 12px 20px);
+}
+
+/* خانهٔ برش‌خورده (زندگی مستقل) */
+#monioRoot .mgw-home {
+  width: 186px; height: 128px;
+  border-radius: 8px 8px 4px 4px;
+  background: linear-gradient(180deg, #FFF5E6, #F0DEC4);
+  border: 2px solid #C9A98A;
+  box-shadow: 0 16px 28px -22px rgba(0, 0, 0, .75);
+}
+#monioRoot .mgw-home-roof {
+  position: absolute; top: -32px; left: -12px; right: -12px; height: 38px;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, #A20222, #65081A);
+}
+#monioRoot .mgw-win {
+  position: absolute; width: 46px; height: 40px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .85);
+  border: 1.5px solid #C9A98A;
+  font-size: 15px;
+  opacity: .42;
+  transition: opacity .45s ease, box-shadow .45s ease, background .45s ease;
+}
+#monioRoot .mgw-win.is-on { opacity: 1; background: #FFF6D8; box-shadow: 0 0 16px rgba(238, 176, 93, .85); }
+#monioRoot .mgw-win span { font-size: 8px; font-weight: 800; color: #65081A; }
+#monioRoot .mgw-home-door { position: absolute; bottom: 0; left: 50%; margin-left: -16px; width: 32px; height: 40px; border-radius: 5px 5px 0 0; background: #8A5B33; border: 1.5px solid #6B4324; }
+
+/* قلک */
+#monioRoot .mgw-pig {
+  width: 118px; height: 80px;
+  border-radius: 44px;
+  background: linear-gradient(180deg, #FFD7DE, #F4A3B3);
+  border: 2.5px solid #D97E90;
+  overflow: hidden;
+  box-shadow: 0 14px 24px -20px rgba(0, 0, 0, .8);
+}
+#monioRoot .mgw-pig-fill {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 0;
+  background: linear-gradient(180deg, #FFE9A8, #EEB05D);
+  opacity: .92;
+  transition: height .9s cubic-bezier(.34, 1.56, .64, 1);
+}
+#monioRoot .mgw-pig-snout { position: absolute; left: 8px; top: 34px; width: 24px; height: 20px; border-radius: 50%; background: #F08CA0; border: 2px solid #D97E90; }
+#monioRoot .mgw-pig-eye { position: absolute; left: 34px; top: 20px; width: 8px; height: 8px; border-radius: 50%; background: #7A2B3D; }
+#monioRoot .mgw-pig-slot { position: absolute; right: 22px; top: 8px; width: 34px; height: 6px; border-radius: 6px; background: #B4596B; }
+#monioRoot .mgw-pig-ear { position: absolute; right: 12px; top: 2px; width: 20px; height: 20px; border-radius: 4px 50% 4px 50%; background: #F4A3B3; border: 2px solid #D97E90; }
+
+/* غرفهٔ آبمیوه */
+#monioRoot .mgw-stall2 { width: 172px; height: 100px; }
+#monioRoot .mgw-stall2-awning {
+  position: absolute; top: 0; left: 0; right: 0; height: 30px;
+  border-radius: 6px 6px 0 0;
+  background: repeating-linear-gradient(90deg, #A20222 0 20px, #FFF6EC 20px 40px);
+  box-shadow: 0 4px 0 rgba(101, 8, 26, .18);
+  z-index: 4;
+}
+#monioRoot .mgw-stall2-counter {
+  position: absolute; left: 6px; right: 6px; bottom: 0; height: 48px;
+  border-radius: 4px 4px 8px 8px;
+  background: linear-gradient(180deg, #E3B477, #C08B4C);
+  border: 2px solid #9A6B33;
+  z-index: 3;
+}
+#monioRoot .mgw-stall2-sign {
+  position: absolute; top: 34px; left: 50%; transform: translateX(-50%);
+  padding: 4px 10px; border-radius: 8px;
+  background: #FFF3D6; border: 1.5px solid #D69376;
+  font-size: 11px; font-weight: 800; color: #6B3C00;
+  white-space: nowrap; z-index: 5;
+}
+#monioRoot .mgw-stall2-cups {
+  position: absolute; left: 50%; bottom: 50px; transform: translateX(-50%);
+  display: flex; gap: 2px; font-size: 15px; z-index: 4;
+}
+
+/* مغازه‌های بازار سرمایه */
+#monioRoot .mgw-store {
+  width: var(--w, 84px); height: var(--h, 74px);
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, #FFF7EA, #EBD9C0);
+  border: 2px solid #C7A882;
+  box-shadow: 0 12px 20px -16px rgba(0, 0, 0, .7);
+  transition: height .6s ease, width .6s ease;
+}
+#monioRoot .mgw-store-sign {
+  position: absolute; top: 5px; left: 5px; right: 5px; height: 20px;
+  border-radius: 4px; background: var(--c, #039FB8);
+  display: grid; place-items: center;
+  color: #fff; font-size: 10px; font-weight: 800;
+}
+#monioRoot .mgw-store-win {
+  position: absolute; left: 8px; right: 8px; bottom: 8px; height: 26px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #D3EDF8, #9CC9DD);
+  border: 1.5px solid rgba(101, 8, 26, .15);
+}
+
+/* نمودار بازار دوبعدی */
+#monioRoot .mgw-chart { position: absolute; left: 10px; right: 10px; bottom: 34px; height: 132px; z-index: 2; }
+#monioRoot .mgw-chart svg { width: 100%; height: 100%; display: block; overflow: visible; }
+#monioRoot .mgw-chart-line {
+  fill: none; stroke: #024BB1; stroke-width: 3;
+  stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1600; stroke-dashoffset: 1600;
+  animation: mgwDraw 1.5s ease forwards;
+}
+#monioRoot .mgw-chart-area { opacity: 0; animation: mgwFade .9s .45s ease forwards; }
+#monioRoot .mgw-chart-dot { fill: #EEB05D; stroke: #fff; stroke-width: 2.5; }
+
+/* افکت‌ها */
+#monioRoot .mgw-coin { position: absolute; font-size: 16px; opacity: 0; animation: mgwFly .95s cubic-bezier(.25, .8, .4, 1) forwards; }
+#monioRoot .mgw-float {
+  position: absolute;
+  padding: 3px 9px; border-radius: 999px;
+  font-size: 11px; font-weight: 800;
+  background: rgba(255, 255, 255, .96); color: #65081A;
+  white-space: nowrap;
+  animation: mgwFloatUp 1.2s ease forwards;
+}
+#monioRoot .mgw-float.is-good { color: #2B6A0F; background: #EAF6E6; }
+#monioRoot .mgw-float.is-bad { color: #A20222; background: #FDECEE; }
+
+#monioRoot .mgw-hud { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; z-index: 5; }
+#monioRoot .mgw-chip {
+  padding: 4px 10px; border-radius: 999px;
+  font-size: 10px; font-weight: 800;
+  background: rgba(255, 255, 255, .94); color: #65081A;
+  box-shadow: 0 6px 12px -10px rgba(0, 0, 0, .7);
+}
+
+@keyframes mgwBob { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-4px); } }
+@keyframes mgwArm { 0%, 100% { transform: rotate(6deg); } 50% { transform: rotate(-8deg); } }
+@keyframes mgwSun { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@keyframes mgwDrift { from { transform: translateX(0); } to { transform: translateX(820px); } }
+@keyframes mgwRise { from { opacity: 0; transform: translateX(-50%) translateY(12px) scaleY(.55); } to { opacity: 1; transform: translateX(-50%) translateY(0) scaleY(1); } }
+@keyframes mgwFly { 0% { opacity: 0; transform: translateY(0) scale(.6); } 22% { opacity: 1; } 100% { opacity: 0; transform: translateY(-62px) scale(1.05); } }
+@keyframes mgwFloatUp { 0% { opacity: 0; transform: translate(-50%, 8px) scale(.9); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -48px) scale(1); } }
+@keyframes mgwDraw { to { stroke-dashoffset: 0; } }
+@keyframes mgwFade { to { opacity: .55; } }
+@keyframes mgwPop2 { 0% { transform: translateX(-50%) scale(1); } 45% { transform: translateX(-50%) scale(1.12); } 100% { transform: translateX(-50%) scale(1); } }
+@keyframes mgwShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(5px); } 40% { transform: translateX(-5px); } 60% { transform: translateX(3px); } 80% { transform: translateX(-3px); } }
+
+#monioRoot .mgw-bob { animation: mgwBob 3s ease-in-out infinite; }
+#monioRoot .is-pop { animation: mgwPop2 .45s cubic-bezier(.34, 1.56, .64, 1); }
+#monioRoot .mgw.is-shake { animation: mgwShake .4s ease; }
+
+@media (max-width: 640px) {
+  #monioRoot .mgw { height: 196px; border-radius: 18px; }
+  #monioRoot .mgw-home { width: 156px; height: 112px; }
+  #monioRoot .mgw-win { width: 40px; height: 34px; }
+  #monioRoot .mgw-chip { font-size: 9px; }
+  #monioRoot .mgw-cloud { display: none; }
+}
+
+@media (max-width: 640px) {
+  #monioRoot .mgw-shelf { width: 54px !important; height: 76px !important; padding: 3px; }
+  #monioRoot .mgw-good { width: 8px; height: 10px; }
+  #monioRoot .mgw-store { width: 58px !important; height: 60px !important; }
+  #monioRoot .mgw-store-sign { font-size: 8px; height: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #monioRoot .mgw *,
+  #monioRoot .mgw { animation: none !important; transition: none !important; }
+}
