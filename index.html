@@ -388,9 +388,13 @@ footer { padding: 36px 0 40px; font-size: .92rem; color: var(--ink-2); }
   .hero-grid, .lesson, .profiles-card { grid-template-columns: 1fr; }
   .hero-art { order: -1; max-width: 400px; margin-inline: auto; min-height: 0; padding: 20px 0 30px; }
   .part-grid, .chapters, .partners, .how { grid-template-columns: 1fr; }
-  .chapters::before { top: 0; bottom: 26px; inset-inline: auto; inset-inline-start: 33px; width: 2px; height: auto; background: linear-gradient(180deg, rgba(255,179,0,.55), rgba(255,107,139,.5) 50%, rgba(36,87,230,.45)); }
-  .chap { padding: 0 0 34px; }
-  .chap:last-child { padding-bottom: 0; }
+  /* روی موبایل فصل‌ها زیر هم می‌آیند؛ خطِ مسیر حذف می‌شود و هر کارت فاصلهٔ داخلی خودش را دارد */
+  .chapters { gap: 14px; margin-top: 32px; }
+  .chapters::before { display: none; }
+  .chap { padding: 18px 18px 16px; border-radius: 24px; }
+  .chap h3 { margin: 14px 0 4px; }
+  .chap p { min-height: 0; line-height: 1.8; }
+  .chap .go { padding-top: 12px; }
   .how { gap: 70px; }
   .nav { display: none; }
   .part .media { height: 190px; }
@@ -411,6 +415,13 @@ footer { padding: 36px 0 40px; font-size: .92rem; color: var(--ink-2); }
   .plan-row { padding: 10px 13px; }
   .plan-price { font-size: 1.18rem; }
   .plan-name { font-size: 1.2rem; padding: 2px 20px; }
+  .chap { padding: 15px 15px 13px; border-radius: 20px; }
+  .chap-head { gap: 8px; }
+  .chap .num { width: 48px; height: 48px; font-size: 1.4rem; }
+  .chap .ico { width: 40px; height: 40px; border-radius: 12px; font-size: 1.25rem; }
+  .chap .age { font-size: .74rem; padding: 3px 9px; }
+  .chap h3 { font-size: 1.18rem; }
+  .chap-meta { margin-top: 10px; }
   .mascot-peek { width: 100px; }
   .chip { font-size: .8rem; padding: 6px 12px 6px 9px; }
   .c1 { inset-inline-end: 0; } .c2 { inset-inline-start: 0; }
