@@ -389,6 +389,7 @@ function renderTopbar() {
   }
   const chip = document.getElementById('profileChip');
   clear(chip);
+  chip.hidden = !State.activeProfile;
   if (State.activeProfile) {
     const xp = Gamification.totalFor(State.activeProfile.id);
     chip.appendChild(avatarNode(State.activeProfile.avatar));
@@ -397,13 +398,8 @@ function renderTopbar() {
       el('div', { class:'profile-chip-level', text: `سطح ${toPersianDigits(XP.levelFor(xp))} • ${toPersianDigits(xp)} XP` })
     ]));
     chip.onclick = () => navigate('profile');
-  } else {
-    chip.appendChild(el('div', { class:'chip-login' }, [
-      el('span', { class:'chip-login-ico', text:'👤' }),
-      el('span', { class:'chip-login-txt', text:'ورود / ثبت‌نام' })
-    ]));
-    chip.onclick = () => showAuthModal();
   }
+  /* دکمهٔ «ورود / ثبت‌نام» حذف شده است؛ پروفایل با حساب کاربر ساخته می‌شود */
 }
 
 async function navigate(view) {

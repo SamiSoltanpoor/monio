@@ -3,25 +3,22 @@
  * جداشده از monio.html (ادغام‌شده در پوستهٔ اصلی).
  */
 /**
- * حساب‌هایی که ادمین یا مدیر مدرسه برای کسی ساخته‌اند:
- * createdBy پر است و با نام خود کاربر یکی نیست.
+ * حسابی که کاربر با آن وارد آموزش مالی شده است.
+ * پروفایل این حساب را سیستم می‌سازد؛ کاربر فرمِ ورود/ثبت‌نام نمی‌بیند.
  */
 function managedAccount() {
   try {
     if (!window.Comm || !Comm.sessionAccount) return null;
     const acc = Comm.sessionAccount();
-    if (!acc || acc.type === 'admin') return null;
-    const key = String(acc.username || '').toLowerCase();
-    const by = String(acc.createdBy || '').toLowerCase();
-    if (!key || !by || by === key) return null;
+    if (!acc || !acc.username) return null;
     return acc;
   } catch (e) { return null; }
 }
 
 /**
- * پروفایل حسابِ مدیریت‌شده:
- * بدون فرمِ ساخت پروفایل، با همان نام نمایشی که مدیر گذاشته ساخته/به‌روز می‌شود.
- * فقط عکس پروفایل را خود کاربر می‌تواند عوض کند و اجازهٔ حذف ندارد.
+ * پروفایل حسابِ واردشده:
+ * بدون هیچ فرمی، با همان نام نمایشی که ادمین یا مدیر مدرسه گذاشته ساخته/به‌روز
+ * می‌شود. کاربر فقط عکس پروفایل را می‌تواند عوض کند و اجازهٔ حذف ندارد.
  */
 async function ensureManagedProfile() {
   try {
