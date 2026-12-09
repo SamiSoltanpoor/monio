@@ -1,0 +1,5 @@
+.git
+.freebuff
+server/data
+server/.env
+node_modules

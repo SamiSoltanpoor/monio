@@ -76,6 +76,10 @@ function recordFail(ip, username) {
 }
 
 const handlers = {
+  async "GET /api/health"() {
+    return { ok: true, app: "monio", time: nowIso() };
+  },
+
   async "POST /api/auth/login"(ctx) {
     const username = String(ctx.body.username || "").trim();
     const password = String(ctx.body.password || "");

@@ -20,6 +20,7 @@
     session: null,
     lastError: "invalid",
     online: false,
+    offline: false,
   };
   var mem = {};          // همان ساختار localStorage، فقط در حافظه
   var pending = {};      // کلیدهایی که پیش از آماده شدن سرور تغییر کرده‌اند
@@ -47,12 +48,21 @@
       opts.headers["Content-Type"] = "application/json";
       opts.body = JSON.stringify(body);
     }
-    return fetch(API + path, opts).then(function (res) {
+    return fetch(API + path, opts).catch(function () {
+      state.offline = true;
+      throw ApiError("سرور در دسترس نیست", "offline", 0);
+    }).then(function (res) {
       return res.text().then(function (text) {
         var data = null;
         try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
         if (!res.ok) {
-          throw ApiError((data && data.error) || "خطا در ارتباط با سرور", (data && data.code) || "http_" + res.status, res.status);
+          var code = (data && data.code) || "http_" + res.status;
+          /* ۴۰۴ یا ۵xx یعنی سرور مونیو اجرا نشده است، نه رمز اشتباه */
+          if (res.status === 404 || res.status >= 500) {
+            state.offline = true;
+            code = "offline";
+          }
+          throw ApiError((data && data.error) || "سرور در دسترس نیست", code, res.status);
         }
         return data;
       });
@@ -195,6 +205,9 @@
         state.user = null;
         state.session = null;
         state.online = true;
+      } else if (err && (err.code === "offline" || err.status === 404 || err.status >= 500)) {
+        state.offline = true;
+        console.warn("ServerApi: server is not reachable", err.message || err);
       } else {
         console.warn("ServerApi boot:", err && err.message ? err.message : err);
       }
@@ -222,6 +235,7 @@
       })
       .catch(function (err) {
         state.lastError = err.code || "invalid";
+        if (err.code === "offline" || err.status === 404 || err.status >= 500) state.offline = true;
         throw err;
       });
   }
@@ -254,7 +268,8 @@
     setAccounts: setAccounts,
     lastError: function () { return state.lastError; },
     refresh: refresh,
-    online: function () { return state.online; },
+    online: function () { return !state.offline && state.online; },
+    offline: function () { return state.offline; },
 
     kvGetRaw: function (key) {
       if (key === "monio.accounts") return JSON.stringify(state.accounts);

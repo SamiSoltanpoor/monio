@@ -27,8 +27,14 @@ function loadEnv() {
 
 loadEnv();
 
+/* بعضی محیط‌ها متغیر PORT را صفر می‌گذارند؛ در این حالت پورت پیش‌فرض می‌ماند */
+function cleanPort(value) {
+  const n = Number(value);
+  return Number.isInteger(n) && n > 0 && n < 65536 ? n : 8080;
+}
+
 const config = {
-  port: Number(process.env.PORT || 8080),
+  port: cleanPort(process.env.PORT),
   host: process.env.HOST || "127.0.0.1",
   dbPath: process.env.DB_PATH || path.join(__dirname, "..", "data", "monio.db"),
   adminUser: process.env.ADMIN_USER || "soltani",

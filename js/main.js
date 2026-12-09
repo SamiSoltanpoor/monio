@@ -405,6 +405,7 @@
 
     if (err) {
       if (!user || !pass) err.textContent = "نام کاربری و رمز عبور را بنویس 🙂";
+      else if (global.Comm && Comm.authFailureReason(user) === "offline") err.textContent = "سرور در دسترس نیست. سایت را با سرور Node.js اجرا کنید: node server/src/server.js";
       else if (global.Comm && Comm.authFailureReason(user) === "expired") err.textContent = "مدت این حساب تمام شده است. برای تمدید با پشتیبانی تماس بگیر ⏳";
       else if (global.Comm && Comm.authFailureReason(user) === "disabled") err.textContent = "این حساب غیرفعال شده است. با پشتیبانی تماس بگیر 🔒";
       else err.textContent = "نام کاربری یا رمز عبور درست نیست 🙈";

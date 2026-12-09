@@ -2278,7 +2278,8 @@
       return;
     }
     var why = Comm.authFailureReason(user);
-    err.textContent = gateAcc ? "این حساب دسترسی مدیریت ندارد 🙈"
+    err.textContent = why === "offline" ? "سرور در دسترس نیست. سایت را با سرور Node.js اجرا کنید: node server/src/server.js"
+      : gateAcc ? "این حساب دسترسی مدیریت ندارد 🙈"
       : why === "expired" ? "اشتراک این حساب تمام یا تعلیق شده است ⏳"
       : why === "disabled" ? "این حساب غیرفعال شده است ⛔"
       : "نام کاربری یا رمز درست نیست 🙈";
