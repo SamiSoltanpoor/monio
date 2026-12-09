@@ -1278,7 +1278,7 @@
         '<td>' + fa(st.lessons) + '</td>' +
         '<td>' + fa(st.quizzes) + (st.quizzes ? ' <small>(' + fa(avg) + '٪)</small>' : '') + '</td>' +
         '<td>' + (passPct === null ? "—" : '<span class="adm-pill ' + (passPct >= 70 ? "live" : passPct >= 50 ? "info" : "warn") + '">' + fa(passPct) + '٪</span>') + '</td>' +
-        '<td>' + esc(lastSeenIso ? relTime(lastSeenIso) : "—") + '</td>' +
+        '<td data-last-key="' + esc(name) + '" data-last="' + esc(lastSeenIso || "") + '">' + esc(lastSeenIso ? relTime(lastSeenIso) : "—") + '</td>' +
         (showSupport ? '<td>' + (t ? (t.adminUnread ? '<span class="adm-pill warn">' + fa(t.adminUnread) + ' پیام تازه</span>'
           : '<span class="adm-pill live">پاسخ داده‌شده</span>') : '<span class="adm-pill">—</span>') + '</td>' : '') +
         (showSupport ? '<td>' + (t ? '<button class="adm-btn sm ghost" data-act="thread" data-account="' +
@@ -1303,6 +1303,55 @@
       kpiCard("📅", "فعال ۳۰ روز", fa(k.mau), "میانگین " + fa(k.avgDays) + " روز فعال", GRADS.sun) +
       kpiCard("🔑", "کل ورودها", fa(base.reduce(function (s, r) { return s + ((userMap[r.name.toLowerCase()] || {}).logins || 0); }, 0)), "", GRADS.primary) +
       '</div>' + card(title, "👥", table);
+  }
+
+  // ==================== آخرین ورود (تازه‌سازی هر ۲ دقیقه) ==================== //
+
+  var lastLoginTimer = null;
+
+  /** تازه‌ترین زمان از بین زمان سرور و زمانی که همین حالا نشان داده شده */
+  function newestIso(a, b) {
+    var ta = a ? new Date(a).getTime() : 0;
+    var tb = b ? new Date(b).getTime() : 0;
+    if (!isFinite(ta)) ta = 0;
+    if (!isFinite(tb)) tb = 0;
+    if (!ta && !tb) return null;
+    return ta >= tb ? a : b;
+  }
+
+  /** فقط ستون «آخرین ورود» را به‌روز می‌کند؛ جدول و کادر جست‌وجو دست‌نخورده می‌مانند */
+  function paintLastLogin() {
+    var cells = document.querySelectorAll("[data-last-key]");
+    for (var i = 0; i < cells.length; i++) {
+      var cell = cells[i];
+      var acc = Comm.getAccount(cell.getAttribute("data-last-key")) || {};
+      var iso = newestIso(acc.lastLogin || null, cell.getAttribute("data-last") || null);
+      if (!iso) continue;
+      cell.setAttribute("data-last", iso);
+      cell.textContent = relTime(iso);
+    }
+  }
+
+  /** فهرست حساب‌ها را از سرور می‌گیرد و همان‌جا جای‌گذاری می‌کند */
+  function refreshLastLogin() {
+    if (document.hidden) return;
+    fetch("/api/accounts", { credentials: "same-origin", cache: "no-store" })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        if (data && data.accounts && window.ServerApi && ServerApi.setAccounts) {
+          ServerApi.setAccounts(data.accounts);
+        }
+        paintLastLogin();
+      })
+      .catch(function () { /* سرور در دسترس نیست */ });
+  }
+
+  function startLastLoginTicker() {
+    if (lastLoginTimer) return;
+    lastLoginTimer = setInterval(refreshLastLogin, 120000);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) refreshLastLogin();
+    });
   }
 
   // ========================================================= حساب‌ها ==== //
@@ -1354,7 +1403,7 @@
           : a.expired ? '<span class="adm-pill warn">منقضی</span>'
           : a.active ? '<span class="adm-pill live">فعال</span>' : '<span class="adm-pill warn">غیرفعال</span>') + '</td>' +
         '<td>' + planPill(a) + '</td>' +
-        '<td>' + esc(a.lastLogin ? relTime(a.lastLogin) : "هنوز وارد نشده") + '</td>' +
+        '<td data-last-key="' + esc(a.username) + '" data-last="' + esc(a.lastLogin || "") + '">' + esc(a.lastLogin ? relTime(a.lastLogin) : "هنوز وارد نشده") + '</td>' +
         '<td class="acct-actions">' +
           '<button class="adm-btn sm ghost" data-act="acct-edit" data-user="' + esc(a.username) + '" title="ویرایش">✏️</button>' +
           '<button class="adm-btn sm ghost" data-act="acct-pass" data-user="' + esc(a.username) + '" title="رمز جدید">🔑</button>' +
@@ -2384,6 +2433,9 @@
       if (threadFingerprint() === state.lastSupportStamp) return;
       refreshSupportView();
     }, 3000);
+
+    // آخرین ورود کاربران: هر ۲ دقیقه از سرور تازه می‌شود
+    startLastLoginTicker();
 
     /* پنل فقط با رمز باز می‌شود؛ سشن به‌تنهایی کافی نیست. اگر همین تب
        چند لحظه پیش با رمز وارد شده باشد، دوباره پرسیده نمی‌شود. */

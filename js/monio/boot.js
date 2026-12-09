@@ -3,14 +3,30 @@
  * جداشده از monio.html (ادغام‌شده در پوستهٔ اصلی).
  */
 /**
- * پروفایل دانش‌آموزی که مدیر مدرسه ساخته است:
- * بدون فرمِ ساخت پروفایل، با همان نامی که مدیر گذاشته ساخته/به‌روز می‌شود.
+ * حساب‌هایی که ادمین یا مدیر مدرسه برای کسی ساخته‌اند:
+ * createdBy پر است و با نام خود کاربر یکی نیست.
+ */
+function managedAccount() {
+  try {
+    if (!window.Comm || !Comm.sessionAccount) return null;
+    const acc = Comm.sessionAccount();
+    if (!acc || acc.type === 'admin') return null;
+    const key = String(acc.username || '').toLowerCase();
+    const by = String(acc.createdBy || '').toLowerCase();
+    if (!key || !by || by === key) return null;
+    return acc;
+  } catch (e) { return null; }
+}
+
+/**
+ * پروفایل حسابِ مدیریت‌شده:
+ * بدون فرمِ ساخت پروفایل، با همان نام نمایشی که مدیر گذاشته ساخته/به‌روز می‌شود.
+ * فقط عکس پروفایل را خود کاربر می‌تواند عوض کند و اجازهٔ حذف ندارد.
  */
 async function ensureManagedProfile() {
   try {
-    if (!window.Comm || !Comm.sessionAccount) return;
-    const acc = Comm.sessionAccount();
-    if (!acc || acc.type !== 'student') return;
+    const acc = managedAccount();
+    if (!acc) return;
     const key = String(acc.username || '').toLowerCase();
     if (!key) return;
     const name = String(acc.display || acc.username || 'دانش‌آموز').trim().slice(0, 30) || 'دانش‌آموز';

@@ -62,12 +62,63 @@ async function renderParent(root) {
   }
 }
 
-/** آیا کاربر واردشده دانش‌آموزِ مدرسه است؟ (پروفایلش را مدرسه می‌سازد) */
+/** آیا حساب کاربر را ادمین یا مدیر مدرسه ساخته است؟ (پروفایلش را آن‌ها تعیین می‌کنند) */
 function isManagedStudentSession() {
   try {
     const a = window.Comm && Comm.sessionAccount && Comm.sessionAccount();
-    return !!(a && a.type === 'student');
-  } catch (e) { return false; }
+    if (a && a.type !== 'admin') {
+      const key = String(a.username || '').toLowerCase();
+      const by = String(a.createdBy || '').toLowerCase();
+      if (key && by && by !== key) return true;
+    }
+  } catch (e) {}
+  return !!(State.activeProfile && State.activeProfile.managed);
+}
+
+/** تغییر عکس پروفایلِ حسابِ مدیریت‌شده؛ نام و حذف در اختیار مدیر است */
+async function showAvatarModal(profile) {
+  if (!profile) return;
+  let selected = profile.avatar;
+  const form = el('div');
+  form.appendChild(el('div', { class:'modal-header' }, [
+    el('div', { class:'modal-title', text:'تغییر عکس پروفایل' }),
+    el('button', { class:'modal-close', onclick: closeModal, text:'✕' })
+  ]));
+  const avRow = el('div', { class:'avatar-picker' });
+  AVATARS.forEach(a => {
+    const img = document.createElement('img');
+    img.src = a;
+    img.alt = 'آواتار';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    const btn = el('button', {
+      class: 'avatar-opt' + (a === selected ? ' selected' : ''),
+      type: 'button',
+      title: 'انتخاب این عکس'
+    }, [img]);
+    btn.onclick = () => {
+      selected = a;
+      [...avRow.children].forEach(c => c.classList.remove('selected'));
+      btn.classList.add('selected');
+    };
+    avRow.appendChild(btn);
+  });
+  form.appendChild(el('div', { class:'field' }, [el('label', { text:'عکس پروفایل' }), avRow]));
+  form.appendChild(el('div', { class:'modal-actions' }, [
+    el('button', { class:'btn btn-primary', onclick: async () => {
+      try {
+        const p = Object.assign({}, profile, { avatar: selected });
+        await Auth.update(p);
+        if (State.activeProfile && State.activeProfile.id === p.id) State.activeProfile = p;
+        closeModal();
+        renderTopbar();
+        toast('عکس پروفایل عوض شد', 'success');
+        navigate('profile');
+      } catch (e) { toast((e && e.message) || 'ذخیره نشد', 'error'); }
+    }, text:'ذخیره' }),
+    el('button', { class:'btn btn-outline', onclick: closeModal, text:'انصراف' })
+  ]));
+  openModal(form);
 }
 
 /* ============ PROFILE ============ */
@@ -75,7 +126,9 @@ async function renderProfile(root) {
   const profiles = await Auth.getAll();
   root.appendChild(el('div', { class:'card mb-3' }, [
     el('div', { class:'card-title' }, [el('div', { class:'card-title-icon', text:'👥' }), el('span', { text:'پروفایل‌ها' })]),
-    el('p', { class:'text-sm text-muted', text:'هر نفر فقط یک پروفایل دارد. اگر بخواهید پروفایل جدید بسازید، اول باید همین پروفایل را حذف کنید.' }),
+    el('p', { class:'text-sm text-muted', text: isManagedStudentSession()
+      ? 'پروفایل شما را ادمین یا مدیر مدرسه ساخته است؛ نام نمایشی را آن‌ها تعیین می‌کنند و شما فقط عکس پروفایل را می‌توانید عوض کنید.'
+      : 'هر نفر فقط یک پروفایل دارد. اگر بخواهید پروفایل جدید بسازید، اول باید همین پروفایل را حذف کنید.' }),
     profiles.length ? el('div', { class:'grid grid-auto mt-2 stagger' }, profiles.map(p => {
       const xp = Gamification.totalFor(p.id);
       const active = State.activeProfileId === p.id;
@@ -86,9 +139,10 @@ async function renderProfile(root) {
           el('div', { class:'text-sm text-muted', text:(p.managed ? '' : toPersianDigits(p.age) + ' ساله • ') + 'سطح ' + toPersianDigits(XP.levelFor(xp)) }),
           active ? el('span', { class:'badge badge-success mt-1', text:'✅ فعال' }) : null
         ]),
-        p.managed ? el('div', { class:'text-sm text-muted mt-1', text:'🏫 پروفایل و نام توسط مدیر مدرسه تعیین شده است.' }) : null,
+        p.managed ? el('div', { class:'text-sm text-muted mt-1', text:'🏫 نام نمایشی را مدیر تعیین کرده است. فقط عکس پروفایل را می‌توانید عوض کنید.' }) : null,
         el('div', { class:'flex-gap mt-2', style:'justify-content:center' }, [
           !active ? el('button', { class:'btn btn-primary btn-sm', onclick: () => switchProfile(p.id), text:'انتخاب' }) : null,
+          p.managed ? el('button', { class:'btn btn-outline btn-sm', onclick: () => showAvatarModal(p), text:'🖼 تغییر عکس' }) : null,
           p.managed ? null : el('button', { class:'btn btn-danger btn-sm', onclick: async () => {
             const ok = await confirmDanger(
               `مطمئنی می‌خوای «${p.name}» رو حذف کنی؟ کل اطلاعاتش (تراکنش‌ها، اهداف، امتیازها) پاک می‌شه و قابل برگشت نیست.`,
@@ -104,7 +158,7 @@ async function renderProfile(root) {
     })) : el('div', { class:'empty' }, [el('div', { class:'empty-icon', text:'👤' }), el('div', { class:'empty-text', text:'هنوز پروفایلی نساخته‌اید.' })])
   ]));
 
-  if (profiles.length) {
+  if (profiles.length && !isManagedStudentSession()) {
     root.appendChild(el('div', { class:'card mb-3' }, [
       el('div', { class:'flex-gap', style:'align-items:flex-start' }, [
         el('span', { text:'🔒' }),
