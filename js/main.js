@@ -588,7 +588,7 @@
       '<div class="about-chips">' +
       '<span class="about-chip">🎯 ۸ تا ۱۸ سال</span>' +
       '<span class="about-chip">📚 ' + aboutChapterLabel() + '</span>' +
-      '<span class="about-chip">🎮 ۳ بازی</span>' +
+      '<span class="about-chip">🎮 ۶ بازی</span>' +
       '<span class="about-chip">🎓 آموزش و ابزار مالی</span>' +
       "</div></div>" +
       '<div class="about-scroll">' +
