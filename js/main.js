@@ -371,14 +371,14 @@
   }
 
   /** اعتبارسنجی ورود؛ بر اساس نوع حساب (ادمین / جامع / آموزشی) به بخش مجاز می‌رود */
-  function tryLogin() {
+  async function tryLogin() {
     var scr = $("loginScreen");
     var err = $("loginError");
     var user = ($("loginUser").value || "").trim();
     var pass = $("loginPass").value || "";
     if (err) err.textContent = "";
 
-    var acc = (global.Comm && user && pass) ? Comm.authenticate(user, pass) : null;
+    var acc = (global.Comm && user && pass) ? await Comm.authenticate(user, pass) : null;
     if (acc) {
       Comm.setSession(acc.username, acc.type);
       Comm.touchUser(acc.username, acc.type);
@@ -821,7 +821,9 @@
 
   // ------------------------------------------------------------ راه‌اندازی ----
 
-  function boot() {
+  async function boot() {
+    /* داده‌ها روی سرور هستند؛ پیش از هر کاری وضعیت حساب خوانده می‌شود */
+    if (global.ServerApi) { try { await ServerApi.ready; } catch (e) {} }
     // ناحیهٔ چاپ (PDF از طریق window.print)
     var printArea = document.createElement("div");
     printArea.id = "printArea";

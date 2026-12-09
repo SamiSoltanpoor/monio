@@ -36,11 +36,16 @@
 
   // ------------------------------------------------------- ذخیره‌سازی ---- //
 
+  /* داده‌ها روی سرور هستند. ServerApi یک نسخهٔ حافظه‌ای می‌دهد و هر
+     تغییر را به سرور می‌فرستد؛ هیچ چیز روی دستگاه ذخیره نمی‌شود. */
   function read(key, def) {
     try {
-      var raw = localStorage.getItem(key);
-      if (raw === null) return def;
-      return JSON.parse(raw);
+      if (global.ServerApi) {
+        var raw = global.ServerApi.kvGetRaw(key);
+        if (raw === undefined || raw === null) return def;
+        return JSON.parse(raw);
+      }
+      return def;
     } catch (e) {
       return def;
     }
@@ -48,7 +53,7 @@
 
   function write(key, value) {
     try {
-      localStorage.setItem(key, JSON.stringify(value));
+      if (global.ServerApi) global.ServerApi.kvSet(key, JSON.stringify(value));
     } catch (e) {
       console.warn("Comm: storage error", e);
     }
@@ -82,27 +87,20 @@
   var ADMIN_USER = "soltani";
   var ADMIN_PASS = "samimine2022";
 
-  var SESSION_TTL_MS = 30 * 86400000;   // نشست بعد از ۳۰ روز خودبه‌خود منقضی می‌شود
+  /* نشست روی سرور است (کوکی HttpOnly). این‌جا فقط نسخهٔ حافظه‌ای
+     برای رابط کاربری نگه داشته می‌شود. */
   function getSession() {
-    var s = read(K.session, null);
-    if (!s || !s.user) return null;
-    var at = Date.parse(String(s.at || ""));
-    if (at && Date.now() - at > SESSION_TTL_MS) {
-      try { localStorage.removeItem(K.session); } catch (e) {}
-      return null;
-    }
-    return s;
+    return global.ServerApi ? global.ServerApi.session() : null;
   }
 
   function setSession(user, role) {
-    var s = { user: String(user || "").trim(), role: role || "student", at: nowIso() };
-    write(K.session, s);
-    emit("session", s);
-    return s;
+    if (global.ServerApi) global.ServerApi.setSession(user, role);
+    emit("session", getSession());
+    return getSession();
   }
 
   function clearSession() {
-    try { localStorage.removeItem(K.session); } catch (e) {}
+    if (global.ServerApi) global.ServerApi.logout();
     clearGatePassed();
     emit("session", null);
   }
@@ -260,6 +258,9 @@
   /** آیا حساب والد (مدیر مدرسه) تعلیق یا حذف شده است؟ */
   function ownerBlocked(a) {
     if (!a || !a.owner) return false;
+    /* سرور وضعیت والد را حساب می‌کند؛ لیست محدود هر حساب ممکن است
+       حساب والد را نداشته باشد. */
+    if (a.blockedByOwner !== undefined) return !!a.blockedByOwner;
     var o = rawByKey(a.owner);
     return !o || o.active === false || isExpired(o);
   }
@@ -582,8 +583,7 @@
   // ورود با رمز مشترک حذف شده است؛ فقط حساب‌هایی که ادمین می‌سازد وارد می‌شوند
   function isStudentCredentials() { return false; }
 
-  ensureSeedAdmin();
-  ensureTestAccount();
+  /* ادمین و حساب تستی در اولین اجرای سرور ساخته می‌شوند (server/src/seed.js) */
 
   // -------------------------------------------------- حساب‌ها/کاربران ---- //
 
@@ -1307,7 +1307,87 @@
     emit("demo", null);
   }
 
+  // ============================================ پل سرور (ServerApi) ==== //
+  /* حساب‌ها، نشست و ذخیره‌سازی از سرور می‌آیند؛ توابع قدیمی با نسخهٔ
+   * سروری جایگزین می‌شوند تا کدهای بالاتر دست نخورند. */
+
+  var SERVER = global.ServerApi;
+
+  writeAccounts = function (list) {
+    if (SERVER) SERVER.setAccounts(list || []);
+    write(K.accountsMeta, { serverAt: nowIso() });
+    emit("accounts", null);
+  };
+
+  createAccount = async function (o) {
+    if (!SERVER) throw new Error("سرور در دسترس نیست.");
+    o = o || {};
+    var acc = await SERVER.createAccount({
+      username: o.username, display: o.display, password: o.password,
+      type: o.type, plan: o.plan, note: o.note, owner: o.owner,
+    });
+    emit("accounts", acc);
+    return publicAccount(getAccount(acc.username) || acc);
+  };
+
+  updateAccount = async function (username, patch) {
+    if (!SERVER) throw new Error("سرور در دسترس نیست.");
+    var acc = await SERVER.updateAccount(username, patch || {});
+    emit("accounts", acc);
+    return publicAccount(getAccount(acc.username) || acc);
+  };
+
+  setAccountPassword = async function (username, pass) {
+    if (!SERVER) throw new Error("سرور در دسترس نیست.");
+    await SERVER.setPassword(username, pass);
+    return true;
+  };
+
+  renewAccount = async function (username, plan) {
+    if (!SERVER) throw new Error("سرور در دسترس نیست.");
+    var acc = await SERVER.renewAccount(username, plan);
+    emit("accounts", acc);
+    return publicAccount(getAccount(acc.username) || acc);
+  };
+
+  deleteAccount = async function (username) {
+    if (!SERVER) throw new Error("سرور در دسترس نیست.");
+    await SERVER.deleteAccount(username);
+    emit("accounts", null);
+    return true;
+  };
+
+  authenticate = async function (username, pass) {
+    if (!SERVER) return null;
+    try {
+      var u = await SERVER.login(username, pass);
+      await SERVER.refresh();
+      var full = publicAccount(getAccount(u.username) || u);
+      markGatePassed(u.username);
+      return full;
+    } catch (e) {
+      return null;
+    }
+  };
+
+  authFailureReason = function () {
+    return (SERVER && SERVER.lastError && SERVER.lastError()) || "invalid";
+  };
+
+  loadSharedAccounts = function () { return Promise.resolve(false); };
+
+  exportAccounts = function () {
+    if (SERVER) return SERVER.exportAccounts();
+    return { app: "monio", kind: "accounts", version: 1, exportedAt: nowIso(), accounts: [] };
+  };
+
+  importAccounts = async function (obj) {
+    if (!SERVER) throw new Error("سرور در دسترس نیست.");
+    return await SERVER.importAccounts(obj);
+  };
+
   global.Comm = {
+    ready: SERVER ? SERVER.ready : Promise.resolve(),
     KEYS: K,
     ADMIN_USER: ADMIN_USER,
     ACCOUNT_TYPES: ACCOUNT_TYPES, PLANS: PLANS,

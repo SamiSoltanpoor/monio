@@ -1,0 +1,15 @@
+{
+  "name": "monio-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "سرور و دیتابیس مونیو — Node.js بدون وابستگی بیرونی",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "reset-password": "node src/reset-password.js"
+  }
+}

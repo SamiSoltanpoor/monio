@@ -1519,12 +1519,12 @@
       '<p class="adm-hint">این رمز فقط همین حالا نمایش داده می‌شود.</p></div>';
   }
 
-  function saveAccountModal(m) {
+  async function saveAccountModal(m) {
     try {
       if (m.kind === "acct-new") {
         var ownerBox = $("mOwner");
         var planBox = $("mPlan");
-        var acc = Comm.createAccount({
+        var acc = await Comm.createAccount({
           username: $("mUser").value, display: $("mDisplay").value, password: $("mPass").value,
           type: $("mType").value, plan: planBox ? planBox.value : "forever", note: $("mNote").value,
           owner: ownerBox ? ownerBox.value : ""
@@ -1538,18 +1538,18 @@
         return;
       }
       if (m.kind === "acct-renew") {
-        var ra = Comm.renewAccount(m.ctx.username, $("mPlan").value);
+        var ra = await Comm.renewAccount(m.ctx.username, $("mPlan").value);
         closeModal(); render(); toast("حساب تمدید شد ✅ — " + Comm.PLANS[ra.plan].label);
         return;
       }
       if (m.kind === "acct-edit") {
-        Comm.updateAccount(m.ctx.username, { display: $("mDisplay").value, type: $("mType").value, note: $("mNote").value });
+        await Comm.updateAccount(m.ctx.username, { display: $("mDisplay").value, type: $("mType").value, note: $("mNote").value });
         closeModal(); render(); toast("تغییرات ذخیره شد ✅");
         return;
       }
       if (m.kind === "acct-pass") {
         var np = $("mPass").value;
-        Comm.setAccountPassword(m.ctx.username, np);
+        await Comm.setAccountPassword(m.ctx.username, np);
         closeModal(); render();
         openModal("acct-created", { username: m.ctx.username, password: np, type: (Comm.getAccount(m.ctx.username) || {}).type, reset: true });
         return;
@@ -1560,7 +1560,7 @@
     }
   }
 
-  function handleAccountClick(act, btn) {
+  async function handleAccountClick(act, btn) {
     var user = btn.getAttribute("data-user");
     switch (act) {
       case "acct-new": openModal("acct-new"); return true;
@@ -1574,13 +1574,13 @@
       case "acct-toggle":
         try {
           var a = Comm.getAccount(user);
-          Comm.updateAccount(user, { active: !a.active });
+          await Comm.updateAccount(user, { active: !a.active });
           render(); toast(a.active ? "حساب غیرفعال شد" : "حساب فعال شد");
         } catch (err) { toast(err.message, "warn"); }
         return true;
       case "acct-del":
         if (!window.confirm("حساب «" + user + "» برای همیشه حذف شود؟")) return true;
-        try { Comm.deleteAccount(user); render(); toast("حساب حذف شد"); }
+        try { await Comm.deleteAccount(user); render(); toast("حساب حذف شد"); }
         catch (err) { toast(err.message, "warn"); }
         return true;
       case "acct-export":
@@ -1598,10 +1598,10 @@
           var file = inp.files && inp.files[0];
           if (!file) return;
           var rd = new FileReader();
-          rd.onload = function () {
+          rd.onload = async function () {
             try {
-              var res = Comm.importAccounts(JSON.parse(rd.result));
-              render(); toast(res.added + " حساب تازه و " + res.updated + " حساب به‌روز شد ✅");
+              var res = await Comm.importAccounts(JSON.parse(rd.result));
+              render(); toast(res.added + " حساب تازه و " + (res.updated || 0) + " حساب به‌روز شد ✅");
             } catch (err) { toast(err.message || "فایل معتبر نیست", "warn"); }
           };
           rd.readAsText(file);
@@ -2262,11 +2262,12 @@
     });
   }
 
-  function tryGateLogin() {
+  async function tryGateLogin() {
     var user = ($("admUser").value || "").trim();
     var pass = $("admPass").value || "";
     var err = $("admGateErr");
-    var gateAcc = Comm.authenticate(user, pass);
+    err.textContent = "";
+    var gateAcc = await Comm.authenticate(user, pass);
     if (gateAcc && (gateAcc.type === "admin" || gateAcc.type === "school" || gateAcc.type === "teacher")) {
       Comm.setSession(gateAcc.username, gateAcc.type);
       Comm.touchUser(gateAcc.username, gateAcc.type);
@@ -2293,7 +2294,9 @@
 
   // ===================================================== راه‌اندازی ==== //
 
-  function boot() {
+  async function boot() {
+    /* داده‌ها و نشست روی سرور هستند */
+    if (window.ServerApi) { try { await ServerApi.ready; } catch (e) {} }
     // فصل‌ها و درس‌های ساخته‌شده در پنل، و ویرایش‌های متن/ویدیو، روی داده اعمال شوند
     if (typeof Comm !== "undefined" && Comm.applyContentOverrides) {
       try { Comm.applyContentOverrides(); } catch (e) {}
