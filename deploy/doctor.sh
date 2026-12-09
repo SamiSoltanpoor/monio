@@ -55,7 +55,7 @@ curl -s -m 5 -w '\nstatus=%{http_code}\n' -X POST \
 
 line "users in database"
 if [ -f "$DB_FILE" ] && [ -n "$NODE_BIN" ]; then
-  "$NODE_BIN" -e 'const {DatabaseSync}=require("node:sqlite");const d=new DatabaseSync(process.argv[1]);for(const r of d.prepare("select username,type,is_active,created_at from users").all())console.log(JSON.stringify(r));' "$DB_FILE" 2>&1 | head -20
+  "$NODE_BIN" -e 'const {DatabaseSync}=require("node:sqlite");const d=new DatabaseSync(process.argv[1]);for(const r of d.prepare("select username,type,active,created_at from users").all())console.log(JSON.stringify(r));' "$DB_FILE" 2>&1 | head -20
 else
   echo "skip"
 fi
