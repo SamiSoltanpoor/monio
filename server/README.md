@@ -57,6 +57,41 @@ systemctl restart monio     # ری‌استارت بعد از تغییر .env
 
 پورت پیش‌فرض ۸۰۸۰ است. سایت: `http://IP-سرور:8080`
 
+### اگر سرور systemd ندارد (کانتینر، WSL، پنل)
+
+اگر هنگام اجرای `install.sh` این خطا را دیدید:
+
+```
+System has not been booted with systemd as init system (PID 1). Can't operate.
+```
+
+یعنی سرور شما systemd ندارد. اسکریپت خودش این حالت را می‌فهمد و برنامه را در
+پس‌زمینه اجرا می‌کند. اگر هنوز اجرا نکردید، همین دستورها کافی است:
+
+```bash
+cd /var/www/monio            # پوشهٔ پروژه
+bash deploy/run-monio.sh start
+```
+
+مدیریت برنامه:
+
+```bash
+bash deploy/run-monio.sh status      # وضعیت
+bash deploy/run-monio.sh restart     # ری‌استارت
+bash deploy/run-monio.sh stop        # توقف
+tail -f server/data/logs/monio.log    # لاگ زنده
+```
+
+برای اجرای خودکار بعد از هر ری‌استارت سرور، این خط را یک بار به cron اضافه کنید:
+
+```bash
+( crontab -l 2>/dev/null; echo "@reboot bash $(pwd)/deploy/run-monio.sh start" ) | crontab -
+```
+
+اگر سرور شما پنل دارد، در بخش «Cron Job» پنل یک کار با زمان `@reboot` بسازید
+و همان دستور را بگذارید. اگر cron هم نبود، باید بعد از هر ری‌استارت سرور دستور
+`start` را اجرا کنید.
+
 ### راه دیگر: Docker
 
 اگر Docker دارید:
