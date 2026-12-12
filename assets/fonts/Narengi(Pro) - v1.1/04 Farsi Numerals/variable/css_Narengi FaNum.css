@@ -1,0 +1,134 @@
+/* ============================================================
+   فونت متغیر نارنگی فارسی‌عدد (NarengiFaNum Variable Font)
+   فایل‌ها: NarengiFaNumVF.woff2 و NarengiFaNumVF.woff
+   محدوده وزن: 100 تا 900
+   ============================================================ */
+
+@font-face {
+    font-family: 'NarengiFaNum VF';
+    src: url('NarengiFaNumVF.woff2') format('woff2-variations'),
+         url('NarengiFaNumVF.woff2') format('woff2'),
+         url('NarengiFaNumVF.woff') format('woff-variations'),
+         url('NarengiFaNumVF.woff') format('woff');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ============================================================
+   کلاس‌های کمکی برای وزن‌های مختلف
+   ============================================================ */
+
+.narengi-fanum-vf-thin        { font-family: 'NarengiFaNum VF'; font-weight: 100; }
+.narengi-fanum-vf-extralight  { font-family: 'NarengiFaNum VF'; font-weight: 200; }
+.narengi-fanum-vf-light       { font-family: 'NarengiFaNum VF'; font-weight: 270; }
+.narengi-fanum-vf-regular     { font-family: 'NarengiFaNum VF'; font-weight: 330; }
+.narengi-fanum-vf-medium      { font-family: 'NarengiFaNum VF'; font-weight: 450; }
+.narengi-fanum-vf-semibold    { font-family: 'NarengiFaNum VF'; font-weight: 600; }
+.narengi-fanum-vf-bold        { font-family: 'NarengiFaNum VF'; font-weight: 700; }
+.narengi-fanum-vf-extrabold   { font-family: 'NarengiFaNum VF'; font-weight: 800; }
+.narengi-fanum-vf-black       { font-family: 'NarengiFaNum VF'; font-weight: 900; }
+
+/* ============================================================
+   استایل‌های صفحه نمایش
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'NarengiFaNum VF', Tahoma, sans-serif;
+    font-weight: 330;
+    background: #0d0d0d;
+    color: #e0e0e0;
+    padding: 40px 20px;
+    line-height: 1.8;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    font-weight: 900;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: #fff;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    text-align: center;
+    font-weight: 330;
+    font-size: 1rem;
+    color: #888;
+    margin-bottom: 50px;
+}
+
+h2 {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #ff8c42;
+    margin: 40px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #222;
+}
+
+.weight-row {
+    background: #161616;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    transition: background 0.2s;
+}
+
+.weight-row:hover {
+    background: #1e1e1e;
+}
+
+.weight-label {
+    font-family: 'NarengiFaNum VF', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #ff8c42;
+    background: #2a1a0e;
+    padding: 4px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.weight-number {
+    font-family: 'NarengiFaNum VF', sans-serif;
+    font-weight: 450;
+    font-size: 0.8rem;
+    color: #666;
+    min-width: 40px;
+    text-align: center;
+}
+
+.sample-text {
+    flex: 1;
+    font-size: 1.4rem;
+    min-width: 200px;
+    direction: rtl;
+}
+
+footer {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid #222;
+    font-weight: 330;
+    font-size: 0.85rem;
+    color: #555;
+}

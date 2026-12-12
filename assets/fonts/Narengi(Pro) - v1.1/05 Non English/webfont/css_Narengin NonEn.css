@@ -1,0 +1,338 @@
+/* ============================================================
+   فونت نارنگی بدون اعداد انگلیسی (NarengiNonEn)
+   ۹ وزن در دو نسخه: معمولی و DS2
+   فرمت‌ها: woff2 و woff
+   ============================================================ */
+
+/* ============================================
+   نسخه معمولی (NarengiNonEn)
+   ============================================ */
+
+/* وزن ۱۰۰ - Thin */
+@font-face {
+    font-family: 'NarengiNonEn';
+    src: url('NarengiNonEn-Thin.woff2') format('woff2'),
+         url('NarengiNonEn-Thin.woff') format('woff');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۲۰۰ - ExtraLight */
+@font-face {
+    font-family: 'NarengiNonEn';
+    src: url('NarengiNonEn-ExtraLight.woff2') format('woff2'),
+         url('NarengiNonEn-ExtraLight.woff') format('woff');
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۲۷۰ - Light */
+@font-face {
+    font-family: 'NarengiNonEn';
+    src: url('NarengiNonEn-Light.woff2') format('woff2'),
+         url('NarengiNonEn-Light.woff') format('woff');
+    font-weight: 270;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۳۳۰ - Regular */
+@font-face {
+    font-family: 'NarengiNonEn';
+    src: url('NarengiNonEn-Regular.woff2') format('woff2'),
+         url('NarengiNonEn-Regular.woff') format('woff');
+    font-weight: 330;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۴۵۰ - Medium */
+@font-face {
+    font-family: 'NarengiNonEn';
+    src: url('NarengiNonEn-Medium.woff2') format('woff2'),
+         url('NarengiNonEn-Medium.woff') format('woff');
+    font-weight: 450;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۶۰۰ - SemiBold */
+@font-face {
+    font-family: 'NarengiNonEn';
+    src: url('NarengiNonEn-SemiBold.woff2') format('woff2'),
+         url('NarengiNonEn-SemiBold.woff') format('woff');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۷۰۰ - Bold */
+@font-face {
+    font-family: 'NarengiNonEn';
+    src: url('NarengiNonEn-Bold.woff2') format('woff2'),
+         url('NarengiNonEn-Bold.woff') format('woff');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۸۰۰ - ExtraBold */
+@font-face {
+    font-family: 'NarengiNonEn';
+    src: url('NarengiNonEn-ExtraBold.woff2') format('woff2'),
+         url('NarengiNonEn-ExtraBold.woff') format('woff');
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۹۰۰ - Black */
+@font-face {
+    font-family: 'NarengiNonEn';
+    src: url('NarengiNonEn-Black.woff2') format('woff2'),
+         url('NarengiNonEn-Black.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ============================================
+   نسخه DS2 (NarengiNonEnDS2)
+   ============================================ */
+
+/* وزن ۱۰۰ - Thin DS2 */
+@font-face {
+    font-family: 'NarengiNonEnDS2';
+    src: url('NarengiNonEn-ThinDS2.woff2') format('woff2'),
+         url('NarengiNonEn-ThinDS2.woff') format('woff');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۲۰۰ - ExtraLight DS2 */
+@font-face {
+    font-family: 'NarengiNonEnDS2';
+    src: url('NarengiNonEn-ExtraLightDS2.woff2') format('woff2'),
+         url('NarengiNonEn-ExtraLightDS2.woff') format('woff');
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۲۷۰ - Light DS2 */
+@font-face {
+    font-family: 'NarengiNonEnDS2';
+    src: url('NarengiNonEn-LightDS2.woff2') format('woff2'),
+         url('NarengiNonEn-LightDS2.woff') format('woff');
+    font-weight: 270;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۳۳۰ - Regular DS2 */
+@font-face {
+    font-family: 'NarengiNonEnDS2';
+    src: url('NarengiNonEn-RegularDS2.woff2') format('woff2'),
+         url('NarengiNonEn-RegularDS2.woff') format('woff');
+    font-weight: 330;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۴۵۰ - Medium DS2 */
+@font-face {
+    font-family: 'NarengiNonEnDS2';
+    src: url('NarengiNonEn-MediumDS2.woff2') format('woff2'),
+         url('NarengiNonEn-MediumDS2.woff') format('woff');
+    font-weight: 450;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۶۰۰ - SemiBold DS2 */
+@font-face {
+    font-family: 'NarengiNonEnDS2';
+    src: url('NarengiNonEn-SemiBoldDS2.woff2') format('woff2'),
+         url('NarengiNonEn-SemiBoldDS2.woff') format('woff');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۷۰۰ - Bold DS2 */
+@font-face {
+    font-family: 'NarengiNonEnDS2';
+    src: url('NarengiNonEn-BoldDS2.woff2') format('woff2'),
+         url('NarengiNonEn-BoldDS2.woff') format('woff');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۸۰۰ - ExtraBold DS2 */
+@font-face {
+    font-family: 'NarengiNonEnDS2';
+    src: url('NarengiNonEn-ExtraBoldDS2.woff2') format('woff2'),
+         url('NarengiNonEn-ExtraBoldDS2.woff') format('woff');
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۹۰۰ - Black DS2 */
+@font-face {
+    font-family: 'NarengiNonEnDS2';
+    src: url('NarengiNonEn-BlackDS2.woff2') format('woff2'),
+         url('NarengiNonEn-BlackDS2.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ============================================================
+   کلاس‌های کمکی — نسخه معمولی
+   ============================================================ */
+
+.narengi-nonen-thin        { font-family: 'NarengiNonEn'; font-weight: 100; }
+.narengi-nonen-extralight  { font-family: 'NarengiNonEn'; font-weight: 200; }
+.narengi-nonen-light       { font-family: 'NarengiNonEn'; font-weight: 270; }
+.narengi-nonen-regular     { font-family: 'NarengiNonEn'; font-weight: 330; }
+.narengi-nonen-medium      { font-family: 'NarengiNonEn'; font-weight: 450; }
+.narengi-nonen-semibold    { font-family: 'NarengiNonEn'; font-weight: 600; }
+.narengi-nonen-bold        { font-family: 'NarengiNonEn'; font-weight: 700; }
+.narengi-nonen-extrabold   { font-family: 'NarengiNonEn'; font-weight: 800; }
+.narengi-nonen-black       { font-family: 'NarengiNonEn'; font-weight: 900; }
+
+/* ============================================================
+   کلاس‌های کمکی — نسخه DS2
+   ============================================================ */
+
+.narengi-nonen-ds2-thin        { font-family: 'NarengiNonEnDS2'; font-weight: 100; }
+.narengi-nonen-ds2-extralight  { font-family: 'NarengiNonEnDS2'; font-weight: 200; }
+.narengi-nonen-ds2-light       { font-family: 'NarengiNonEnDS2'; font-weight: 270; }
+.narengi-nonen-ds2-regular     { font-family: 'NarengiNonEnDS2'; font-weight: 330; }
+.narengi-nonen-ds2-medium      { font-family: 'NarengiNonEnDS2'; font-weight: 450; }
+.narengi-nonen-ds2-semibold    { font-family: 'NarengiNonEnDS2'; font-weight: 600; }
+.narengi-nonen-ds2-bold        { font-family: 'NarengiNonEnDS2'; font-weight: 700; }
+.narengi-nonen-ds2-extrabold   { font-family: 'NarengiNonEnDS2'; font-weight: 800; }
+.narengi-nonen-ds2-black       { font-family: 'NarengiNonEnDS2'; font-weight: 900; }
+
+/* ============================================================
+   استایل‌های صفحه نمایش
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'NarengiNonEn', Tahoma, sans-serif;
+    font-weight: 330;
+    background: #0d0d0d;
+    color: #e0e0e0;
+    padding: 40px 20px;
+    line-height: 1.8;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    font-weight: 900;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: #fff;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    text-align: center;
+    font-weight: 330;
+    font-size: 1rem;
+    color: #888;
+    margin-bottom: 50px;
+}
+
+h2 {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #ff8c42;
+    margin: 40px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #222;
+}
+
+.weight-row {
+    background: #161616;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    transition: background 0.2s;
+}
+
+.weight-row:hover {
+    background: #1e1e1e;
+}
+
+.weight-label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #ff8c42;
+    background: #2a1a0e;
+    padding: 4px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.weight-number {
+    font-weight: 450;
+    font-size: 0.8rem;
+    color: #666;
+    min-width: 40px;
+    text-align: center;
+}
+
+.sample-text {
+    flex: 1;
+    font-size: 1.4rem;
+    min-width: 200px;
+    direction: rtl;
+}
+
+/* اعمال وزن‌ها */
+.thin        { font-weight: 100; }
+.extralight  { font-weight: 200; }
+.light       { font-weight: 270; }
+.regular     { font-weight: 330; }
+.medium      { font-weight: 450; }
+.semibold    { font-weight: 600; }
+.bold        { font-weight: 700; }
+.extrabold   { font-weight: 800; }
+.black       { font-weight: 900; }
+
+.ds2-section .sample-text {
+    font-family: 'NarengiNonEnDS2', Tahoma, sans-serif;
+}
+
+footer {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid #222;
+    font-weight: 330;
+    font-size: 0.85rem;
+    color: #555;
+}

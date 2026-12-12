@@ -1,0 +1,218 @@
+/* ============================================================
+   فونت نارنگی (Narengi) — فایل CSS کامل
+   شامل ۹ وزن در دو نسخه: معمولی و DS2
+   ============================================================ */
+
+/* ============================================
+   نسخه معمولی (Narengi)
+   ============================================ */
+
+/* وزن ۱۰۰ - Thin */
+@font-face {
+    font-family: 'Narengi';
+    src: url('Narengi-Thin.woff2') format('woff2'),
+         url('Narengi-Thin.woff') format('woff');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۲۰۰ - ExtraLight */
+@font-face {
+    font-family: 'Narengi';
+    src: url('Narengi-ExtraLight.woff2') format('woff2'),
+         url('Narengi-ExtraLight.woff') format('woff');
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۲۷۰ - Light */
+@font-face {
+    font-family: 'Narengi';
+    src: url('Narengi-Light.woff2') format('woff2'),
+         url('Narengi-Light.woff') format('woff');
+    font-weight: 270;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۳۳۰ - Regular */
+@font-face {
+    font-family: 'Narengi';
+    src: url('Narengi-Regular.woff2') format('woff2'),
+         url('Narengi-Regular.woff') format('woff');
+    font-weight: 330;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۴۵۰ - Medium */
+@font-face {
+    font-family: 'Narengi';
+    src: url('Narengi-Medium.woff2') format('woff2'),
+         url('Narengi-Medium.woff') format('woff');
+    font-weight: 450;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۶۰۰ - SemiBold */
+@font-face {
+    font-family: 'Narengi';
+    src: url('Narengi-SemiBold.woff2') format('woff2'),
+         url('Narengi-SemiBold.woff') format('woff');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۷۰۰ - Bold */
+@font-face {
+    font-family: 'Narengi';
+    src: url('Narengi-Bold.woff2') format('woff2'),
+         url('Narengi-Bold.woff') format('woff');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۸۰۰ - ExtraBold */
+@font-face {
+    font-family: 'Narengi';
+    src: url('Narengi-ExtraBold.woff2') format('woff2'),
+         url('Narengi-ExtraBold.woff') format('woff');
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۹۰۰ - Black */
+@font-face {
+    font-family: 'Narengi';
+    src: url('Narengi-Black.woff2') format('woff2'),
+         url('Narengi-Black.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ============================================
+   نسخه DS2 (NarengiDS2)
+   ============================================ */
+
+/* وزن ۱۰۰ - Thin DS2 */
+@font-face {
+    font-family: 'NarengiDS2';
+    src: url('Narengi-ThinDS2.woff2') format('woff2'),
+         url('Narengi-ThinDS2.woff') format('woff');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۲۰۰ - ExtraLight DS2 */
+@font-face {
+    font-family: 'NarengiDS2';
+    src: url('Narengi-ExtraLightDS2.woff2') format('woff2'),
+         url('Narengi-ExtraLightDS2.woff') format('woff');
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۲۷۰ - Light DS2 */
+@font-face {
+    font-family: 'NarengiDS2';
+    src: url('Narengi-LightDS2.woff2') format('woff2'),
+         url('Narengi-LightDS2.woff') format('woff');
+    font-weight: 270;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۳۳۰ - Regular DS2 */
+@font-face {
+    font-family: 'NarengiDS2';
+    src: url('Narengi-RegularDS2.woff2') format('woff2'),
+         url('Narengi-RegularDS2.woff') format('woff');
+    font-weight: 330;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۴۵۰ - Medium DS2 */
+@font-face {
+    font-family: 'NarengiDS2';
+    src: url('Narengi-MediumDS2.woff2') format('woff2'),
+         url('Narengi-MediumDS2.woff') format('woff');
+    font-weight: 450;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۶۰۰ - SemiBold DS2 */
+@font-face {
+    font-family: 'NarengiDS2';
+    src: url('Narengi-SemiBoldDS2.woff2') format('woff2'),
+         url('Narengi-SemiBoldDS2.woff') format('woff');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۷۰۰ - Bold DS2 */
+@font-face {
+    font-family: 'NarengiDS2';
+    src: url('Narengi-BoldDS2.woff2') format('woff2'),
+         url('Narengi-BoldDS2.woff') format('woff');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۸۰۰ - ExtraBold DS2 */
+@font-face {
+    font-family: 'NarengiDS2';
+    src: url('Narengi-ExtraBoldDS2.woff2') format('woff2'),
+         url('Narengi-ExtraBoldDS2.woff') format('woff');
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* وزن ۹۰۰ - Black DS2 */
+@font-face {
+    font-family: 'NarengiDS2';
+    src: url('Narengi-BlackDS2.woff2') format('woff2'),
+         url('Narengi-BlackDS2.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ============================================================
+   کلاس‌های کمکی برای اعمال وزن‌ها
+   ============================================================ */
+
+/* نسخه معمولی */
+.narengi-thin        { font-family: 'Narengi'; font-weight: 100; }
+.narengi-extralight  { font-family: 'Narengi'; font-weight: 200; }
+.narengi-light       { font-family: 'Narengi'; font-weight: 270; }
+.narengi-regular     { font-family: 'Narengi'; font-weight: 330; }
+.narengi-medium      { font-family: 'Narengi'; font-weight: 450; }
+.narengi-semibold    { font-family: 'Narengi'; font-weight: 600; }
+.narengi-bold        { font-family: 'Narengi'; font-weight: 700; }
+.narengi-extrabold   { font-family: 'Narengi'; font-weight: 800; }
+.narengi-black       { font-family: 'Narengi'; font-weight: 900; }
+
+/* نسخه DS2 */
+.narengi-ds2-thin        { font-family: 'NarengiDS2'; font-weight: 100; }
+.narengi-ds2-extralight  { font-family: 'NarengiDS2'; font-weight: 200; }
+.narengi-ds2-light       { font-family: 'NarengiDS2'; font-weight: 270; }
+.narengi-ds2-regular     { font-family: 'NarengiDS2'; font-weight: 330; }
+.narengi-ds2-medium      { font-family: 'NarengiDS2'; font-weight: 450; }
+.narengi-ds2-semibold    { font-family: 'NarengiDS2'; font-weight: 600; }
+.narengi-ds2-bold        { font-family: 'NarengiDS2'; font-weight: 700; }
+.narengi-ds2-extrabold   { font-family: 'NarengiDS2'; font-weight: 800; }
+.narengi-ds2-black       { font-family: 'NarengiDS2'; font-weight: 900; }
